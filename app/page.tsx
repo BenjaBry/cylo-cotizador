@@ -3,6 +3,7 @@ import React, { useState, useEffect, useMemo, useRef } from 'react';
 import Image from 'next/image';
 import { Search, Plus, Trash2, FileDown, LogOut, Package, X, Moon, Sun, Filter, Save, MessageCircle, FileSpreadsheet } from 'lucide-react';
 import productosData from '@/data/productos.json';
+import ofertasData from '@/data/ofertas.json';
 import { generatePDF } from '@/utils/generatePDF';
 import { PdfTemplate } from '@/components/PdfTemplate';
 
@@ -13,6 +14,11 @@ interface Producto {
   precio_unitario: number;
   precio_interior?: number;
   precio_ciudad?: number;
+  descuento_ciudad?: number;
+  unidades?: number;
+  imagen?: string;
+  esOferta?: boolean;
+  disponible?: number;
 }
 
 interface CartItem {
@@ -33,6 +39,7 @@ export default function Home() {
   const [client, setClient] = useState({ name: '', nit: '', address: '', deliveryTime: '' });
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [toast, setToast] = useState<{ msg: string, visible: boolean }>({ msg: '', visible: false });
+  const [showPreviewModal, setShowPreviewModal] = useState(false);
 
   // --- INIT & PERSISTENCE ---
   useEffect(() => {
@@ -70,38 +77,52 @@ export default function Home() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  // --- DATA PROCESSING ---
   const productos: Producto[] = useMemo(() => {
-    return productosData.map(p => ({
+    const catalogo = (productosData as any[]).map(p => ({
       ...p,
-      // SIMULACIÓN DE COLUMNAS HASTA QUE SE ACTUALICE EL EXCEL
       precio_interior: p.precio_interior || p.precio_unitario,
-      precio_ciudad: p.precio_ciudad || (p.precio_unitario * 0.95), // 5% descuento aprox simulado
+      precio_ciudad: p.precio_ciudad || p.precio_unitario,
+      descuento_ciudad: p.descuento_ciudad || 0,
+      unidades: p.unidades || 1,
     }));
+    const ofertas = (ofertasData as any[]).map(o => ({
+      codigo: o.codigo,
+      producto: o.producto,
+      precio_unitario: o.precio_unitario,
+      precio_interior: o.precio_unitario,
+      precio_ciudad: o.precio_unitario,
+      descuento_ciudad: 0,
+      unidades: 1,
+      disponible: o.disponible,
+      imagen: o.imagen,
+      esOferta: true,
+    }));
+    return [...ofertas, ...catalogo];
   }, []);
 
-  const categories = useMemo(() => {
-    const cats = new Set(['TODO']);
-    productos.forEach(p => {
-      const name = p.producto.toUpperCase();
-      if (name.includes('VASO')) cats.add('VASOS');
-      else if (name.includes('CONTENEDOR')) cats.add('CONTENEDORES');
-      else if (name.includes('PLATO')) cats.add('PLATOS');
-      else if (name.includes('CUBIERTO') || name.includes('CUCHARA') || name.includes('TENEDOR')) cats.add('CUBIERTOS');
-      else if (name.includes('BOLSA')) cats.add('BOLSAS');
-      else cats.add('OTROS');
-    });
-    return Array.from(cats);
-  }, [productos]);
+  const categories = ['OFERTAS', 'TODO', 'VASOS', 'CONTENEDORES', 'PLATOS', 'CUBIERTOS', 'BOLSAS', 'OTROS'];
 
   const filteredProducts = useMemo(() => {
     return productos.filter(p => {
-      const matchSearch = p.producto.toLowerCase().includes(search.toLowerCase()) || p.codigo.toLowerCase().includes(search.toLowerCase());
-      if (categoryFilter === 'TODO') return matchSearch;
-      if (categoryFilter === 'OTROS') return matchSearch && !['VASO','CONTENEDOR','PLATO','CUBIERTO','CUCHARA','TENEDOR','BOLSA'].some(kw => p.producto.toUpperCase().includes(kw));
-      // Truncar la 'S' final para buscar
-      const kw = categoryFilter.replace(/S$/, '');
-      return matchSearch && p.producto.toUpperCase().includes(kw);
+      const prodStr = (p.producto || '').toLowerCase();
+      const codStr = (p.codigo || '').toLowerCase();
+      const searchStr = search.toLowerCase();
+      const matchesSearch = prodStr.includes(searchStr) || codStr.includes(searchStr);
+      
+      let matchesCategory = false;
+      if (categoryFilter === 'TODO') matchesCategory = true;
+      else if (categoryFilter === 'OFERTAS' && p.esOferta) matchesCategory = true;
+      else if (categoryFilter === 'VASOS' && prodStr.includes('vaso')) matchesCategory = true;
+      else if (categoryFilter === 'CONTENEDORES' && prodStr.includes('contenedor')) matchesCategory = true;
+      else if (categoryFilter === 'PLATOS' && prodStr.includes('plato')) matchesCategory = true;
+      else if (categoryFilter === 'CUBIERTOS' && (prodStr.includes('cubierto') || prodStr.includes('cuchara') || prodStr.includes('tenedor') || prodStr.includes('cuchillo'))) matchesCategory = true;
+      else if (categoryFilter === 'BOLSAS' && prodStr.includes('bolsa')) matchesCategory = true;
+      else if (categoryFilter === 'OTROS') {
+        const isKnown = prodStr.includes('vaso') || prodStr.includes('contenedor') || prodStr.includes('plato') || prodStr.includes('cubierto') || prodStr.includes('cuchara') || prodStr.includes('tenedor') || prodStr.includes('cuchillo') || prodStr.includes('bolsa');
+        matchesCategory = !isKnown && !p.esOferta;
+      }
+      
+      return matchesSearch && matchesCategory;
     });
   }, [productos, search, categoryFilter]);
 
@@ -128,29 +149,55 @@ export default function Home() {
     return `https://res.cloudinary.com/dhew6sfwc/image/upload/v1/${formattedCode}_${formattedName}.jpg`;
   };
 
+  const getProductImage = (p: Producto) => p.imagen || getCloudinaryUrl(p.codigo, p.producto);
+
   // --- FINANCIAL CALCS ---
-  const subtotal = cart.reduce((sum, item) => sum + (item.unitPrice * item.cantidad), 0);
+  const subtotal = cart.reduce((sum, item) => {
+    const freshProduct = productos.find(p => p.codigo === item.producto.codigo) || item.producto;
+    const basePrice = freshProduct.precio_interior || item.unitPrice;
+    return sum + (basePrice * item.cantidad);
+  }, 0);
   
-  // Descuento solo aplica si se elige CIUDAD
   let discount = 0;
   if (shippingType === 'ciudad') {
     discount = cart.reduce((sum, item) => {
-      const discountPerUnit = item.producto.precio_interior! - item.producto.precio_ciudad!;
-      return sum + (discountPerUnit > 0 ? discountPerUnit * item.cantidad : 0);
+      const freshProduct = productos.find(p => p.codigo === item.producto.codigo) || item.producto;
+      const discountPerUnit = freshProduct.descuento_ciudad || 0;
+      return sum + (discountPerUnit * item.cantidad);
     }, 0);
   }
-  
+
   const total = subtotal - discount;
-  const cotNumber = `COT-${new Date().getTime().toString().slice(-8)}`;
+
+  const cotNumber = useMemo(() => {
+    const d = new Date();
+    const dd = String(d.getDate()).padStart(2, '0');
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const aaaa = d.getFullYear();
+    const num = String(Math.floor(Math.random() * 9000) + 1000); // 4 dígitos
+    return `COT-${dd}${mm}${aaaa}${num}`;
+  }, []);
 
   // --- EXPORTS ---
   const exportToCSV = () => {
-    let csv = "Codigo,Producto,Cantidad,Precio Unitario,Subtotal\n";
+    let csv = "DETALLES DE COTIZACION\n\n";
+    csv += `No. Cotizacion:,"${cotNumber}"\n`;
+    csv += `Cliente:,"${client.name || 'Cliente de Mostrador'}"\n`;
+    csv += `NIT:,"${client.nit || 'C/F'}"\n`;
+    csv += `Direccion:,"${client.address || 'N/A'}"\n`;
+    csv += `Tiempo de entrega:,"${client.deliveryTime || 'Inmediato'}"\n`;
+    csv += `Tipo de envio:,"${shippingType === 'ciudad' ? 'Ciudad Capital' : 'Interior de la Republica'}"\n\n`;
+
+    csv += "Codigo,Producto,Cantidad,Precio Unitario,Subtotal\n";
     cart.forEach(item => {
-      csv += `${item.producto.codigo},"${item.producto.producto}",${item.cantidad},${item.unitPrice},${item.unitPrice * item.cantidad}\n`;
+      csv += `${item.producto.codigo},"${item.producto.producto}",${item.cantidad},Q${item.unitPrice.toFixed(2)},Q${(item.unitPrice * item.cantidad).toFixed(2)}\n`;
     });
-    csv += `,,,,Total,${total}`;
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+
+    csv += `\n,,,Subtotal Base:,Q${subtotal.toFixed(2)}\n`;
+    csv += `,,,Descuento:,-Q${discount.toFixed(2)}\n`;
+    csv += `,,,TOTAL FINAL:,Q${total.toFixed(2)}\n`;
+
+    const blob = new Blob([new Uint8Array([0xEF, 0xBB, 0xBF]), csv], { type: 'text/csv;charset=utf-8;' }); // BOM para Excel UTF-8
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
@@ -197,16 +244,29 @@ export default function Home() {
   return (
     <div className={`min-h-screen font-sans transition-colors duration-300 ${darkMode ? 'bg-slate-900 text-slate-200' : 'bg-[#F8FAFC] text-slate-800'}`}>
       
-      {/* HEADER */}
-      <header className={`${darkMode ? 'bg-slate-950 border-slate-800' : 'bg-white border-slate-200'} border-b sticky top-0 z-30 transition-colors`}>
-        <div className="max-w-[1800px] mx-auto px-6 h-16 flex justify-between items-center">
-          <div className="flex items-center gap-3">
-            <div className="bg-indigo-600 p-1.5 rounded-lg">
-              <Package className="w-5 h-5 text-white" />
-            </div>
-            <h1 className="text-lg font-bold tracking-wide">CYLO <span className="font-light opacity-70">TopMundial</span></h1>
+      {/* HEADER PRINCIPAL */}
+      <header className={`h-16 border-b flex items-center justify-between px-6 sticky top-0 z-50 gap-8 ${darkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
+        <div className="flex items-center gap-3 shrink-0">
+          <div className="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center shadow-lg shadow-indigo-500/30">
+            <Package className="w-5 h-5 text-white" />
           </div>
-          <div className="flex items-center gap-6">
+          <h1 className="text-xl font-black tracking-tight">CYLO <span className="font-light text-slate-400">TopMundial</span></h1>
+        </div>
+
+        {/* BUSCADOR EN EL HEADER */}
+        <div className="flex-1 max-w-2xl relative">
+          <Search className="w-5 h-5 absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-400" />
+          <input 
+            ref={searchInputRef}
+            type="text" 
+            placeholder="Buscar SKU o nombre del producto..." 
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className={`w-full pl-12 pr-4 py-2 text-sm border rounded-full focus:ring-2 focus:ring-indigo-500 outline-none transition-all shadow-sm ${darkMode ? 'bg-slate-950/50 border-slate-700 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'}`}
+          />
+        </div>
+
+        <div className="flex items-center gap-4 shrink-0">
             <div className="flex items-center gap-2 px-3 py-1 bg-slate-100 dark:bg-slate-800 rounded-full text-xs font-semibold">
               <kbd className="font-mono text-indigo-500">/</kbd> <span className="opacity-70">para buscar</span>
             </div>
@@ -217,73 +277,72 @@ export default function Home() {
               <LogOut className="w-5 h-5" />
             </button>
           </div>
-        </div>
       </header>
 
       {/* MAIN LAYOUT */}
-      <div className="max-w-[1800px] mx-auto p-6 flex flex-col xl:flex-row gap-6 h-[calc(100vh-4rem)]">
+      <div className="max-w-[1800px] mx-auto p-2 sm:p-6 flex flex-col xl:flex-row gap-6 xl:h-[calc(100vh-4rem)]">
         
         {/* LEFT COLUMN: DataGrid */}
-        <div className={`flex-1 flex flex-col rounded-2xl border shadow-sm overflow-hidden ${darkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
+        <div className={`flex-1 flex flex-col rounded-2xl border shadow-sm overflow-hidden min-h-[500px] xl:min-h-0 ${darkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
+
           
-          {/* Toolbar */}
-          <div className={`p-4 border-b flex gap-4 ${darkMode ? 'bg-slate-950/50 border-slate-800' : 'bg-slate-50 border-slate-200'}`}>
-            <div className="relative flex-1 max-w-md">
-              <Search className="w-5 h-5 absolute left-3 top-1/2 transform -translate-y-1/2 opacity-50" />
-              <input 
-                ref={searchInputRef}
-                type="text" 
-                placeholder="Buscar SKU o nombre..." 
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                className={`w-full pl-10 pr-4 py-2 text-sm border rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition-all ${darkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-300'}`}
-              />
-            </div>
-            <div className="flex gap-2 overflow-x-auto pb-2 custom-scrollbar">
+          {/* Toolbar de Categorías */}
+          <div className={`p-4 border-b flex gap-2 overflow-x-auto custom-scrollbar ${darkMode ? 'bg-slate-950/50 border-slate-800' : 'bg-slate-50 border-slate-200'}`}>
               {categories.map(cat => (
                 <button 
                   key={cat} 
                   onClick={() => setCategoryFilter(cat)}
-                  className={`px-4 py-2 text-xs font-bold rounded-xl whitespace-nowrap transition-colors ${categoryFilter === cat ? 'bg-indigo-600 text-white shadow-md' : (darkMode ? 'bg-slate-800 hover:bg-slate-700' : 'bg-slate-100 hover:bg-slate-200')}`}
+                  className={`px-4 py-2 text-xs font-bold rounded-xl whitespace-nowrap transition-colors ${categoryFilter === cat ? (cat === 'OFERTAS' ? 'bg-amber-500 text-white shadow-md' : 'bg-indigo-600 text-white shadow-md') : (darkMode ? 'bg-slate-800 hover:bg-slate-700' : 'bg-slate-100 hover:bg-slate-200')}`}
                 >
                   {cat}
                 </button>
               ))}
             </div>
-          </div>
 
           {/* Table */}
           <div className="flex-1 overflow-auto custom-scrollbar relative">
             <table className="w-full text-left text-sm whitespace-nowrap">
               <thead className={`sticky top-0 z-10 backdrop-blur-md ${darkMode ? 'bg-slate-900/90 text-slate-400' : 'bg-white/90 text-slate-500'}`}>
                 <tr>
-                  <th className="px-6 py-4 font-semibold w-16">Img</th>
-                  <th className="px-6 py-4 font-semibold w-32">SKU</th>
-                  <th className="px-6 py-4 font-semibold">Producto</th>
-                  <th className="px-6 py-4 font-semibold w-32 text-right">Precio Base</th>
-                  <th className="px-6 py-4 font-semibold w-24 text-center">Acción</th>
+                  <th className="px-4 py-3 font-semibold w-12">Img</th>
+                  <th className="px-4 py-3 font-semibold w-28">SKU</th>
+                  <th className="px-4 py-3 font-semibold">Producto</th>
+                  <th className="px-4 py-3 font-semibold w-24 text-center">Unids / Stock</th>
+                  <th className="px-4 py-3 font-semibold w-28 text-right">Precio Base</th>
+                  <th className="px-4 py-3 font-semibold w-16 text-center">Acción</th>
                 </tr>
               </thead>
               <tbody className={`divide-y ${darkMode ? 'divide-slate-800' : 'divide-slate-100'}`}>
                 {filteredProducts.slice(0, 150).map((p, i) => (
                   <tr key={i} className={`group transition-colors ${darkMode ? 'hover:bg-slate-800/50' : 'hover:bg-slate-50'}`}>
-                    <td className="px-6 py-3">
+                    <td className="px-4 py-2">
                       <div 
-                        className={`w-12 h-12 rounded-xl flex items-center justify-center overflow-hidden relative cursor-pointer border ${darkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200'}`}
-                        onClick={() => setSelectedImage(getCloudinaryUrl(p.codigo, p.producto))}
+                        className={`w-10 h-10 rounded-lg flex items-center justify-center overflow-hidden relative cursor-pointer border shadow-sm ${p.esOferta ? 'ring-2 ring-amber-400 border-amber-300' : (darkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200')}`}
+                        onClick={() => setSelectedImage(getProductImage(p))}
                       >
-                        <Image src={getCloudinaryUrl(p.codigo, p.producto)} alt="IMG" fill style={{ objectFit: 'contain' }} unoptimized className="opacity-80 group-hover:opacity-100 transition-opacity group-hover:scale-110 duration-300" />
+                        <Image src={getProductImage(p)} alt="IMG" fill style={{ objectFit: 'contain' }} unoptimized className="opacity-80 group-hover:opacity-100 transition-opacity group-hover:scale-110 duration-300" />
                       </div>
                     </td>
-                    <td className="px-6 py-3 font-mono text-xs opacity-70">{p.codigo}</td>
-                    <td className="px-6 py-3 font-medium whitespace-normal min-w-[250px]">{p.producto}</td>
-                    <td className="px-6 py-3 font-bold text-right">Q{p.precio_interior?.toFixed(2)}</td>
-                    <td className="px-6 py-3 text-center">
+                    <td className="px-4 py-2 font-mono text-[11px] opacity-70">
+                      <span className="block">{p.codigo}</span>
+                      {p.esOferta && <span className="inline-block mt-1 px-1.5 py-0.5 rounded bg-amber-100 text-amber-700 text-[9px] font-bold tracking-wide">OFERTA</span>}
+                    </td>
+                    <td className="px-4 py-2 font-medium whitespace-normal min-w-[200px] text-xs leading-snug">{p.producto}</td>
+                    <td className="px-4 py-2 text-center text-xs">
+                      {p.esOferta
+                        ? <span className="text-amber-600 font-bold">{p.disponible} disp.</span>
+                        : <span className="opacity-70">{p.unidades}</span>}
+                    </td>
+                    <td className="px-4 py-2 font-bold text-right text-xs">
+                      Q{p.precio_interior?.toFixed(2)}
+                      {p.esOferta && <span className="block text-[9px] font-normal opacity-60">c/u</span>}
+                    </td>
+                    <td className="px-4 py-2 text-center">
                       <button 
                         onClick={() => addToCart(p)}
-                        className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 hover:bg-indigo-600 hover:text-white transition-all shadow-sm"
+                        className="inline-flex items-center justify-center w-7 h-7 rounded-md bg-indigo-50 text-indigo-600 hover:bg-indigo-600 hover:text-white transition-all shadow-sm"
                       >
-                        <Plus className="w-4 h-4" />
+                        <Plus className="w-3 h-3" />
                       </button>
                     </td>
                   </tr>
@@ -294,7 +353,7 @@ export default function Home() {
         </div>
 
         {/* RIGHT COLUMN: Quotation Builder */}
-        <div className={`w-full xl:w-[450px] flex flex-col rounded-2xl border shadow-lg ${darkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
+        <div className={`w-full xl:w-[450px] xl:flex-shrink-0 flex flex-col rounded-2xl border shadow-lg ${darkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
           
           {/* Tabs Envio */}
           <div className="flex p-2 gap-2 border-b border-slate-200 dark:border-slate-800">
@@ -362,24 +421,25 @@ export default function Home() {
           {/* Checkout Footer */}
           <div className={`p-5 rounded-b-2xl border-t ${darkMode ? 'bg-slate-950 border-slate-800' : 'bg-slate-50 border-slate-200'}`}>
             
-            {shippingType === 'ciudad' && discount > 0 && (
-              <>
-                <div className="flex justify-between items-center mb-1 text-sm opacity-70">
-                  <span>Subtotal Base</span>
-                  <span>Q{subtotal.toFixed(2)}</span>
-                </div>
-                <div className="flex justify-between items-center mb-3 text-sm text-green-500 font-bold">
-                  <span>Descuento (Capital)</span>
+            <div className="space-y-2 text-sm mb-4">
+              <div className="flex justify-between font-medium">
+                <span className="text-slate-500">Subtotal</span>
+                <span>Q{subtotal.toFixed(2)}</span>
+              </div>
+              {discount > 0 && (
+                <div className="flex justify-between font-bold text-green-500">
+                  <span>Descuento</span>
                   <span>- Q{discount.toFixed(2)}</span>
                 </div>
-              </>
-            )}
-
-            <div className="flex justify-between items-end border-t border-slate-200 dark:border-slate-800 pt-3 mb-6">
-              <div>
-                <span className="text-2xl font-black">Q{total.toFixed(2)}</span>
-                <p className="text-[10px] text-green-500 font-bold uppercase tracking-wider">Impuestos Incluidos</p>
+              )}
+              <div className="flex justify-between text-lg font-black pt-2 border-t border-slate-200 dark:border-slate-700">
+                <span>TOTAL</span>
+                <span className="text-indigo-600 dark:text-indigo-400">Q{total.toFixed(2)}</span>
               </div>
+            </div>
+
+            <div className="flex justify-between items-center mb-6">
+              <p className="text-[10px] text-green-500 font-bold uppercase tracking-wider">Impuestos Incluidos</p>
               <div className="flex gap-2">
                 <button onClick={exportToCSV} title="Exportar CSV" className="p-2 rounded-lg bg-green-100 text-green-700 hover:bg-green-200 transition"><FileSpreadsheet className="w-5 h-5"/></button>
                 <button onClick={sendWhatsApp} title="Enviar WhatsApp" className="p-2 rounded-lg bg-green-500 text-white hover:bg-green-600 transition"><MessageCircle className="w-5 h-5"/></button>
@@ -388,14 +448,13 @@ export default function Home() {
 
             <button 
               onClick={() => {
-                showToast("Generando PDF Pixel-Perfect...");
-                setTimeout(() => generatePDF('pdf-template', client.name), 100);
+                setShowPreviewModal(true);
               }}
               disabled={cart.length === 0}
               className="w-full py-3.5 bg-indigo-600 hover:bg-indigo-500 disabled:bg-slate-500 disabled:opacity-50 text-white font-black rounded-xl shadow-lg shadow-indigo-500/30 flex items-center justify-center gap-2 transition-all"
             >
               <FileDown className="w-5 h-5" />
-              Generar Cotización PDF Oficial
+              Ver Vista Previa y Exportar PDF
             </button>
           </div>
         </div>
@@ -403,10 +462,60 @@ export default function Home() {
 
       {/* LIGHTBOX MODAL */}
       {selectedImage && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4 animate-in fade-in duration-200" onClick={() => setSelectedImage(null)}>
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 backdrop-blur-md p-4 animate-in fade-in duration-200" onClick={() => setSelectedImage(null)}>
           <div className="relative w-full max-w-4xl aspect-square md:aspect-video bg-white/5 rounded-2xl overflow-hidden shadow-2xl" onClick={e => e.stopPropagation()}>
             <button onClick={() => setSelectedImage(null)} className="absolute top-4 right-4 z-10 p-2 bg-black/50 hover:bg-black text-white rounded-full transition-colors"><X className="w-6 h-6" /></button>
             <Image src={selectedImage} alt="Zoom" fill style={{ objectFit: 'contain' }} unoptimized className="animate-in zoom-in-95 duration-300" />
+          </div>
+        </div>
+      )}
+
+      {/* PDF PREVIEW MODAL */}
+      {showPreviewModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 md:p-8 animate-in fade-in duration-200">
+          <div className="bg-slate-900 border border-slate-700 w-full max-w-[900px] h-full max-h-[95vh] rounded-3xl shadow-2xl flex flex-col overflow-hidden animate-in zoom-in-95 duration-200">
+            {/* Header Modal */}
+            <div className="flex justify-between items-center p-6 border-b border-slate-800 bg-slate-950/50">
+              <div>
+                <h3 className="text-xl font-bold text-white">Vista Previa de Cotización</h3>
+                <p className="text-sm text-slate-400">Verifica el diseño premium antes de exportar</p>
+              </div>
+              <button onClick={() => setShowPreviewModal(false)} className="p-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-full transition-colors">
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            
+            {/* Contenedor del PDF con Zoom escalado */}
+            <div className="flex-1 overflow-auto bg-slate-800/50 p-8 flex justify-center custom-scrollbar">
+              <div id="pdf-scale-wrapper" className="transform scale-[0.6] md:scale-75 lg:scale-90 origin-top bg-transparent relative transition-transform duration-300">
+                <PdfTemplate 
+                  client={client} 
+                  cart={cart} 
+                  subtotal={subtotal} 
+                  discount={discount} 
+                  total={total} 
+                  shippingType={shippingType}
+                  cotNumber={cotNumber}
+                />
+              </div>
+            </div>
+            
+            {/* Footer Modal */}
+            <div className="p-6 border-t border-slate-800 bg-slate-950 flex justify-end gap-4">
+              <button onClick={() => setShowPreviewModal(false)} className="px-6 py-3 font-semibold text-slate-300 hover:text-white transition-colors">
+                Cancelar
+              </button>
+              <button onClick={() => {
+                showToast("Generando PDF Premium...");
+                setTimeout(async () => {
+                  await generatePDF('pdf-template', cotNumber);
+                  setShowPreviewModal(false);
+                }, 100);
+              }} className="px-8 py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl shadow-lg shadow-indigo-500/30 flex items-center gap-2 transition-transform active:scale-95">
+                <FileDown className="w-5 h-5" />
+                Confirmar y Descargar PDF
+              </button>
+            </div>
           </div>
         </div>
       )}
@@ -417,24 +526,6 @@ export default function Home() {
         <span className="text-sm font-semibold">{toast.msg}</span>
       </div>
 
-      {/* HIDDEN PDF TEMPLATE */}
-      <PdfTemplate 
-        client={client} 
-        cart={cart} 
-        subtotal={subtotal} 
-        discount={discount} 
-        total={total} 
-        shippingType={shippingType}
-        cotNumber={cotNumber}
-      />
-      
-      {/* GLOBAL STYLES */}
-      <style jsx global>{`
-        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
-        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
-        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
-        .dark .custom-scrollbar::-webkit-scrollbar-thumb { background: #475569; }
-      `}</style>
     </div>
   );
 }

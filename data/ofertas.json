@@ -1,0 +1,72 @@
+[
+  {
+    "codigo": "OF-01",
+    "producto": "BANDEJA 3 DIVISIONES REUTILIZABLE (OFERTA)",
+    "precio_unitario": 3.29,
+    "disponible": 300,
+    "imagen": "/ofertas/bandeja-3-divisiones-reutilizable.webp"
+  },
+  {
+    "codigo": "OF-02",
+    "producto": "EMPAQUE RECTANGULAR TRANSPARENTE 1000 ML HONDO (OFERTA)",
+    "precio_unitario": 1.66,
+    "disponible": 300,
+    "imagen": "/ofertas/empaque-rectangular-1000ml.webp"
+  },
+  {
+    "codigo": "OF-03",
+    "producto": "BOWL DE CARTÓN 1000 ML CON TAPADERA (OFERTA)",
+    "precio_unitario": 2.25,
+    "disponible": 600,
+    "imagen": "/ofertas/bowl-carton-1000ml.webp"
+  },
+  {
+    "codigo": "OF-04",
+    "producto": "VASO TRANSPARENTE 24 OZ (OFERTA)",
+    "precio_unitario": 1.38,
+    "disponible": 500,
+    "imagen": "/ofertas/vaso-24oz.webp"
+  },
+  {
+    "codigo": "OF-05",
+    "producto": "VASO TRANSPARENTE 16 OZ (OFERTA)",
+    "precio_unitario": 1.28,
+    "disponible": 500,
+    "imagen": "/ofertas/vaso-16oz.webp"
+  },
+  {
+    "codigo": "OF-06",
+    "producto": "BANDEJA 4 DIVISIONES REUTILIZABLE (OFERTA)",
+    "precio_unitario": 2.85,
+    "disponible": 300,
+    "imagen": "/ofertas/bandeja-4-divisiones-reutilizable.webp"
+  },
+  {
+    "codigo": "OF-07",
+    "producto": "EMPAQUE REDONDO 1250 ML / 42 OZ (OFERTA)",
+    "precio_unitario": 2.31,
+    "disponible": 360,
+    "imagen": "/ofertas/empaque-redondo-1250ml.webp"
+  },
+  {
+    "codigo": "OF-08",
+    "producto": "BOWL DE CARTÓN 1300 ML CON TAPADERA (OFERTA)",
+    "precio_unitario": 2.43,
+    "disponible": 600,
+    "imagen": "/ofertas/bowl-carton-1300ml.webp"
+  },
+  {
+    "codigo": "OF-09",
+    "producto": "BANDEJA 2 DIVISIONES REUTILIZABLE (OFERTA)",
+    "precio_unitario": 2.77,
+    "disponible": 300,
+    "imagen": "/ofertas/bandeja-2-divisiones-reutilizable.webp"
+  },
+  {
+    "codigo": "OF-10",
+    "producto": "EMPAQUE RECTANGULAR NEGRO / TRANSPARENTE 1000 ML (OFERTA)",
+    "precio_unitario": 2.21,
+    "disponible": 300,
+    "imagen": "/ofertas/empaque-rectangular-negro-1000ml.webp"
+  }
+]
