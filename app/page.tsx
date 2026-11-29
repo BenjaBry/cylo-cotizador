@@ -307,7 +307,7 @@ export default function Home() {
                   <th className="px-4 py-3 font-semibold w-12">Img</th>
                   <th className="px-4 py-3 font-semibold w-28">SKU</th>
                   <th className="px-4 py-3 font-semibold">Producto</th>
-                  <th className="px-4 py-3 font-semibold w-24 text-center">Unids / Stock</th>
+                   <th className="px-4 py-3 font-semibold w-24 text-center">Unids/Caja</th>
                   <th className="px-4 py-3 font-semibold w-28 text-right">Precio Base</th>
                   <th className="px-4 py-3 font-semibold w-16 text-center">Acción</th>
                 </tr>
