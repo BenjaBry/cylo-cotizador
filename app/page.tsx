@@ -3,6 +3,7 @@ import React, { useState, useEffect, useMemo, useRef } from 'react';
 import Image from 'next/image';
 import { Search, Plus, Trash2, FileDown, LogOut, Package, X, Moon, Sun, Filter, Save, MessageCircle, FileSpreadsheet } from 'lucide-react';
 import productosData from '@/data/productos.json';
+import ofertasData from '@/data/ofertas.json';
 import { generatePDF } from '@/utils/generatePDF';
 import { PdfTemplate } from '@/components/PdfTemplate';
 
@@ -15,6 +16,9 @@ interface Producto {
   precio_ciudad?: number;
   descuento_ciudad?: number;
   unidades?: number;
+  imagen?: string;
+  esOferta?: boolean;
+  disponible?: number;
 }
 
 interface CartItem {
@@ -74,16 +78,29 @@ export default function Home() {
   }, []);
 
   const productos: Producto[] = useMemo(() => {
-    return (productosData as any[]).map(p => ({
+    const catalogo = (productosData as any[]).map(p => ({
       ...p,
       precio_interior: p.precio_interior || p.precio_unitario,
       precio_ciudad: p.precio_ciudad || p.precio_unitario,
       descuento_ciudad: p.descuento_ciudad || 0,
       unidades: p.unidades || 1,
     }));
+    const ofertas = (ofertasData as any[]).map(o => ({
+      codigo: o.codigo,
+      producto: o.producto,
+      precio_unitario: o.precio_unitario,
+      precio_interior: o.precio_unitario,
+      precio_ciudad: o.precio_unitario,
+      descuento_ciudad: 0,
+      unidades: 1,
+      disponible: o.disponible,
+      imagen: o.imagen,
+      esOferta: true,
+    }));
+    return [...ofertas, ...catalogo];
   }, []);
 
-  const categories = ['TODO', 'VASOS', 'CONTENEDORES', 'PLATOS', 'CUBIERTOS', 'BOLSAS', 'OTROS'];
+  const categories = ['OFERTAS', 'TODO', 'VASOS', 'CONTENEDORES', 'PLATOS', 'CUBIERTOS', 'BOLSAS', 'OTROS'];
 
   const filteredProducts = useMemo(() => {
     return productos.filter(p => {
@@ -94,6 +111,7 @@ export default function Home() {
       
       let matchesCategory = false;
       if (categoryFilter === 'TODO') matchesCategory = true;
+      else if (categoryFilter === 'OFERTAS' && p.esOferta) matchesCategory = true;
       else if (categoryFilter === 'VASOS' && prodStr.includes('vaso')) matchesCategory = true;
       else if (categoryFilter === 'CONTENEDORES' && prodStr.includes('contenedor')) matchesCategory = true;
       else if (categoryFilter === 'PLATOS' && prodStr.includes('plato')) matchesCategory = true;
@@ -101,7 +119,7 @@ export default function Home() {
       else if (categoryFilter === 'BOLSAS' && prodStr.includes('bolsa')) matchesCategory = true;
       else if (categoryFilter === 'OTROS') {
         const isKnown = prodStr.includes('vaso') || prodStr.includes('contenedor') || prodStr.includes('plato') || prodStr.includes('cubierto') || prodStr.includes('cuchara') || prodStr.includes('tenedor') || prodStr.includes('cuchillo') || prodStr.includes('bolsa');
-        matchesCategory = !isKnown;
+        matchesCategory = !isKnown && !p.esOferta;
       }
       
       return matchesSearch && matchesCategory;
@@ -130,6 +148,8 @@ export default function Home() {
     const formattedName = producto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
     return `https://res.cloudinary.com/dhew6sfwc/image/upload/v1/${formattedCode}_${formattedName}.jpg`;
   };
+
+  const getProductImage = (p: Producto) => p.imagen || getCloudinaryUrl(p.codigo, p.producto);
 
   // --- FINANCIAL CALCS ---
   const subtotal = cart.reduce((sum, item) => {
@@ -272,7 +292,7 @@ export default function Home() {
                 <button 
                   key={cat} 
                   onClick={() => setCategoryFilter(cat)}
-                  className={`px-4 py-2 text-xs font-bold rounded-xl whitespace-nowrap transition-colors ${categoryFilter === cat ? 'bg-indigo-600 text-white shadow-md' : (darkMode ? 'bg-slate-800 hover:bg-slate-700' : 'bg-slate-100 hover:bg-slate-200')}`}
+                  className={`px-4 py-2 text-xs font-bold rounded-xl whitespace-nowrap transition-colors ${categoryFilter === cat ? (cat === 'OFERTAS' ? 'bg-amber-500 text-white shadow-md' : 'bg-indigo-600 text-white shadow-md') : (darkMode ? 'bg-slate-800 hover:bg-slate-700' : 'bg-slate-100 hover:bg-slate-200')}`}
                 >
                   {cat}
                 </button>
@@ -287,7 +307,7 @@ export default function Home() {
                   <th className="px-4 py-3 font-semibold w-12">Img</th>
                   <th className="px-4 py-3 font-semibold w-28">SKU</th>
                   <th className="px-4 py-3 font-semibold">Producto</th>
-                  <th className="px-4 py-3 font-semibold w-24 text-center">Unids/Caja</th>
+                  <th className="px-4 py-3 font-semibold w-24 text-center">Unids / Stock</th>
                   <th className="px-4 py-3 font-semibold w-28 text-right">Precio Base</th>
                   <th className="px-4 py-3 font-semibold w-16 text-center">Acción</th>
                 </tr>
@@ -297,16 +317,26 @@ export default function Home() {
                   <tr key={i} className={`group transition-colors ${darkMode ? 'hover:bg-slate-800/50' : 'hover:bg-slate-50'}`}>
                     <td className="px-4 py-2">
                       <div 
-                        className={`w-10 h-10 rounded-lg flex items-center justify-center overflow-hidden relative cursor-pointer border shadow-sm ${darkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200'}`}
-                        onClick={() => setSelectedImage(getCloudinaryUrl(p.codigo, p.producto))}
+                        className={`w-10 h-10 rounded-lg flex items-center justify-center overflow-hidden relative cursor-pointer border shadow-sm ${p.esOferta ? 'ring-2 ring-amber-400 border-amber-300' : (darkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200')}`}
+                        onClick={() => setSelectedImage(getProductImage(p))}
                       >
-                        <Image src={getCloudinaryUrl(p.codigo, p.producto)} alt="IMG" fill style={{ objectFit: 'contain' }} unoptimized className="opacity-80 group-hover:opacity-100 transition-opacity group-hover:scale-110 duration-300" />
+                        <Image src={getProductImage(p)} alt="IMG" fill style={{ objectFit: 'contain' }} unoptimized className="opacity-80 group-hover:opacity-100 transition-opacity group-hover:scale-110 duration-300" />
                       </div>
                     </td>
-                    <td className="px-4 py-2 font-mono text-[11px] opacity-70">{p.codigo}</td>
+                    <td className="px-4 py-2 font-mono text-[11px] opacity-70">
+                      <span className="block">{p.codigo}</span>
+                      {p.esOferta && <span className="inline-block mt-1 px-1.5 py-0.5 rounded bg-amber-100 text-amber-700 text-[9px] font-bold tracking-wide">OFERTA</span>}
+                    </td>
                     <td className="px-4 py-2 font-medium whitespace-normal min-w-[200px] text-xs leading-snug">{p.producto}</td>
-                    <td className="px-4 py-2 text-center text-xs opacity-70">{p.unidades}</td>
-                    <td className="px-4 py-2 font-bold text-right text-xs">Q{p.precio_interior?.toFixed(2)}</td>
+                    <td className="px-4 py-2 text-center text-xs">
+                      {p.esOferta
+                        ? <span className="text-amber-600 font-bold">{p.disponible} disp.</span>
+                        : <span className="opacity-70">{p.unidades}</span>}
+                    </td>
+                    <td className="px-4 py-2 font-bold text-right text-xs">
+                      Q{p.precio_interior?.toFixed(2)}
+                      {p.esOferta && <span className="block text-[9px] font-normal opacity-60">c/u</span>}
+                    </td>
                     <td className="px-4 py-2 text-center">
                       <button 
                         onClick={() => addToCart(p)}
