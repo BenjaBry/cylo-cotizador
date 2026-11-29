@@ -8791,5 +8791,15 @@
     "precio_interior": 479.45205479452056,
     "precio_ciudad": 423.07692307692304,
     "descuento_ciudad": 56.375131717597526
+  },
+  {
+    "codigo": "REP-CU-ABRE-0001",
+    "producto": "REP CUCHILLA ABRELATAS MESA",
+    "unidades": 1,
+    "precio_unitario_ref": 445.21,
+    "precio_interior": 445.21,
+    "precio_ciudad": 342.47,
+    "descuento_ciudad": 102.74,
+    "imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/rep_cu_abre_0001.jpg"
   }
 ]
