@@ -20,6 +20,20 @@ export const PdfTemplate: React.FC<PdfTemplateProps> = ({ client, cart, subtotal
     return `https://res.cloudinary.com/dhew6sfwc/image/upload/v1/${formattedCode}_${formattedName}.jpg`;
   };
 
+  const getProductImage = (producto: any) => {
+    // Ofertas usan imagen local (webp) en /ofertas/*
+    if (typeof producto?.imagen === 'string' && producto.imagen.trim().length > 0) {
+      return producto.imagen;
+    }
+
+    // Fallback para catálogo normal
+    if (typeof producto?.codigo === 'string' && typeof producto?.producto === 'string') {
+      return getCloudinaryUrl(producto.codigo, producto.producto);
+    }
+
+    return '';
+  };
+
   // SISTEMA DE PAGINACIÓN INTELIGENTE Y SEGURO
   const ITEMS_FIRST_ONLY_PAGE = 7; // Si solo hay 1 página (tiene header grande, totales y footer)
   const ITEMS_FIRST_PAGE = 12; // Si hay múltiples páginas, la primera tiene header grande pero NO footer
@@ -232,19 +246,29 @@ export const PdfTemplate: React.FC<PdfTemplateProps> = ({ client, cart, subtotal
           </div>
 
           {/* GRID DE IMÁGENES GRANDES */}
-          <div className="px-10 py-10 flex-grow">
-            <div className="grid grid-cols-2 gap-x-10 gap-y-12">
-              {chunk.map((item, idx) => (
-                <div key={idx} className="flex flex-col items-center">
-                  <div className="h-56 w-full bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex items-center justify-center mb-4 relative">
-                    <img src={getCloudinaryUrl(item.producto.codigo, item.producto.producto)} alt="" className="max-h-full max-w-full object-contain mix-blend-multiply" crossOrigin="anonymous" />
-                  </div>
-                  <p className="text-sm font-bold text-slate-800 text-center uppercase tracking-wide leading-snug">{item.producto.producto}</p>
-                  <p className="text-xs font-mono text-slate-500 mt-2">{item.producto.codigo}</p>
-                </div>
-              ))}
+            <div className="px-10 py-10 flex-grow">
+              <div className="grid grid-cols-2 gap-x-10 gap-y-12">
+                {chunk.map((item, idx) => {
+                  const imgSrc = getProductImage(item.producto);
+                  const isRemote = typeof imgSrc === 'string' && imgSrc.startsWith('http');
+
+                  return (
+                    <div key={idx} className="flex flex-col items-center">
+                      <div className="h-56 w-full bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex items-center justify-center mb-4 relative">
+                        <img
+                          src={imgSrc}
+                          alt=""
+                          className="max-h-full max-w-full object-contain mix-blend-multiply"
+                          crossOrigin={isRemote ? 'anonymous' : undefined}
+                        />
+                      </div>
+                      <p className="text-sm font-bold text-slate-800 text-center uppercase tracking-wide leading-snug">{item.producto.producto}</p>
+                      <p className="text-xs font-mono text-slate-500 mt-2">{item.producto.codigo}</p>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
-          </div>
 
           <div className="mt-auto bg-slate-900 h-6 w-full shrink-0"></div>
         </div>
