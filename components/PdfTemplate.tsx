@@ -5,12 +5,13 @@ interface PdfTemplateProps {
   cart: any[];
   subtotal: number;
   discount: number;
+  iva: number;
   total: number;
   shippingType: 'ciudad' | 'interior';
   cotNumber: string;
 }
 
-export const PdfTemplate: React.FC<PdfTemplateProps> = ({ client, cart, subtotal, discount, total, shippingType, cotNumber }) => {
+export const PdfTemplate: React.FC<PdfTemplateProps> = ({ client, cart, subtotal, discount, iva, total, shippingType, cotNumber }) => {
   const getCloudinaryUrl = (codigo: string, producto: string) => {
     const formattedCode = codigo.toLowerCase().replace(/-/g, '_');
     const formattedName = producto.toLowerCase()
@@ -166,18 +167,25 @@ export const PdfTemplate: React.FC<PdfTemplateProps> = ({ client, cart, subtotal
                         <div className="flex justify-between py-1 text-xs">
                           <span className="text-slate-500">Subtotal</span>
                           <span className="font-semibold">Q{subtotal.toFixed(2)}</span>
-                        </div>
-                        <div className="flex justify-between py-1 text-xs text-emerald-600">
+                        </div><div className="flex justify-between py-1 text-xs text-emerald-600">
                           <span className="font-bold">Descuento</span>
                           <span className="font-bold">- Q{discount.toFixed(2)}</span>
                         </div>
                       </>
                     )}
+                    {iva > 0 && (
+                      <div className="flex justify-between py-1 text-xs">
+                        <span className="text-slate-500">IVA (5%)</span>
+                        <span className="font-semibold">Q{iva.toFixed(2)}</span>
+                      </div>
+                    )}
                     <div className="flex justify-between pt-3 mt-2 border-t border-slate-300 text-lg font-black text-slate-900">
                       <span>TOTAL</span>
                       <span>Q{total.toFixed(2)}</span>
                     </div>
-                    <p className="text-[9px] text-right text-slate-400 mt-1 uppercase">* Impuestos incluidos</p>
+                    <p className="text-[9px] text-right text-slate-400 mt-1 uppercase">
+                      {iva > 0 ? '* Factura con IVA 5% - Env\u00EDo gratis' : '* Env\u00EDo gratis incluido'}
+                    </p>
                   </div>
                 </div>
               )}

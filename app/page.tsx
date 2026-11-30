@@ -167,7 +167,11 @@ export default function Home() {
     }, 0);
   }
 
-  const total = subtotal - discount;
+  const neto = subtotal - discount;
+  // Si el cliente tiene NIT -> requiere factura -> se agrega 5% de IVA (Pequeno Contribuyente).
+  const hasNit = String(client.nit || '').replace(/[^0-9A-Za-z]/g, '').length >= 6;
+  const iva = hasNit ? neto * 0.05 : 0;
+  const total = neto + iva;
 
   const cotNumber = useMemo(() => {
     const d = new Date();
@@ -193,8 +197,9 @@ export default function Home() {
       csv += `${item.producto.codigo},"${item.producto.producto}",${item.cantidad},Q${item.unitPrice.toFixed(2)},Q${(item.unitPrice * item.cantidad).toFixed(2)}\n`;
     });
 
-    csv += `\n,,,Subtotal Base:,Q${subtotal.toFixed(2)}\n`;
-    csv += `,,,Descuento:,-Q${discount.toFixed(2)}\n`;
+    csv += `\n,,,Subtotal (sin IVA):,Q${neto.toFixed(2)}\n`;
+    if (iva > 0) csv += `,,,IVA (5%):,Q${iva.toFixed(2)}\n`;
+    csv += `,,,Envio:,GRATIS\n`;
     csv += `,,,TOTAL FINAL:,Q${total.toFixed(2)}\n`;
 
     const blob = new Blob([new Uint8Array([0xEF, 0xBB, 0xBF]), csv], { type: 'text/csv;charset=utf-8;' }); // BOM para Excel UTF-8
@@ -211,7 +216,10 @@ export default function Home() {
     cart.forEach(item => {
       text += `• ${item.cantidad}x ${item.producto.codigo} - Q${(item.unitPrice * item.cantidad).toFixed(2)}\n`;
     });
-    text += `\n*TOTAL: Q${total.toFixed(2)}*\n\n*Envío:* ${shippingType === 'ciudad' ? 'Capital (Descuento Aplicado)' : 'Interior'}`;
+    if (iva > 0) {
+      text += `\n*Subtotal (sin IVA): Q${neto.toFixed(2)}*\n*IVA (5%): Q${iva.toFixed(2)}*`;
+    }
+    text += `\n*TOTAL: Q${total.toFixed(2)}*\n\n*Envío:* GRATIS, incluido en todos los pedidos. ${shippingType === 'ciudad' ? 'Despacho en la capital' : 'Entrega en interior'}`;
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
   };
 
@@ -432,6 +440,12 @@ export default function Home() {
                   <span>- Q{discount.toFixed(2)}</span>
                 </div>
               )}
+              {iva > 0 && (
+                <div className="flex justify-between font-medium">
+                  <span className="text-slate-500">IVA (5%)</span>
+                  <span>Q{iva.toFixed(2)}</span>
+                </div>
+              )}
               <div className="flex justify-between text-lg font-black pt-2 border-t border-slate-200 dark:border-slate-700">
                 <span>TOTAL</span>
                 <span className="text-indigo-600 dark:text-indigo-400">Q{total.toFixed(2)}</span>
@@ -439,7 +453,9 @@ export default function Home() {
             </div>
 
             <div className="flex justify-between items-center mb-6">
-              <p className="text-[10px] text-green-500 font-bold uppercase tracking-wider">Impuestos Incluidos</p>
+              <p className="text-[10px] text-green-500 font-bold uppercase tracking-wider">
+                {iva > 0 ? 'Factura con IVA 5%' : 'Env\u00EDo gratis en todo pedido'}
+              </p>
               <div className="flex gap-2">
                 <button onClick={exportToCSV} title="Exportar CSV" className="p-2 rounded-lg bg-green-100 text-green-700 hover:bg-green-200 transition"><FileSpreadsheet className="w-5 h-5"/></button>
                 <button onClick={sendWhatsApp} title="Enviar WhatsApp" className="p-2 rounded-lg bg-green-500 text-white hover:bg-green-600 transition"><MessageCircle className="w-5 h-5"/></button>
@@ -491,9 +507,10 @@ export default function Home() {
                 <PdfTemplate 
                   client={client} 
                   cart={cart} 
-                  subtotal={subtotal} 
-                  discount={discount} 
-                  total={total} 
+                  subtotal={subtotal}
+                  discount={discount}
+                  iva={iva}
+                  total={total}
                   shippingType={shippingType}
                   cotNumber={cotNumber}
                 />
