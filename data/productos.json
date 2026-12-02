@@ -8805,189 +8805,189 @@
 {
 "codigo": "DISP-PAPE-0008",
 "producto": "PAPEL HIGIENICO CONVENCIONAL ELITE (HOTEL) 250HD",
-"unidades": 24,
+"unidades": 10,
 "precio_unitario": 1193.55,
 "precio_unitario_ref": 1193.55,
 "precio_interior": 958.82,
 "precio_ciudad": 1193.55,
 "descuento_ciudad": -234.73,
-"imagen": "/productos/disp_pape_0008_papel_higienico_convencional_elite_hotel_250hd_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/disp_pape_0008_papel_higienico_convencional_elite_hotel_250hd_2.png"
 },
 {
 "codigo": "DISP-PAPE-0009",
 "producto": "PAPEL HIGIENICO MINI TORK 200 mts  2HJ (CAJA 6 ROLLOS)",
-"unidades": 6,
+"unidades": 3,
 "precio_unitario": 915.32,
 "precio_unitario_ref": 915.32,
 "precio_interior": 755.88,
 "precio_ciudad": 915.32,
 "descuento_ciudad": -159.44,
-"imagen": "/productos/disp_pape_0009_papel_higienico_mini_tork_200_mts_2hj_caja_6_rollos_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/disp_pape_0009_papel_higienico_mini_tork_200_mts_2hj_caja_6_rollos_2.jpg"
 },
 {
 "codigo": "DISP-PAPE-0010",
 "producto": "PAPEL HIGIENICO MINI TORK 350 mts 1HJ (CAJA 6 ROLLOS)",
-"unidades": 6,
+"unidades": 3,
 "precio_unitario": 915.32,
 "precio_unitario_ref": 915.32,
 "precio_interior": 755.88,
 "precio_ciudad": 915.32,
 "descuento_ciudad": -159.44,
-"imagen": "/productos/disp_pape_0010_papel_higienico_mini_tork_350_mts_1hj_caja_6_rollos_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/disp_pape_0010_papel_higienico_mini_tork_350_mts_1hj_caja_6_rollos_2.jpg"
 },
 {
 "codigo": "DISP-PAPE-0011",
 "producto": "PAPEL HIGIENICO INTERFOLIADO SCOTT",
-"unidades": 36,
+"unidades": 2,
 "precio_unitario": 854.84,
 "precio_unitario_ref": 854.84,
 "precio_interior": 711.76,
 "precio_ciudad": 854.84,
 "descuento_ciudad": -143.08,
-"imagen": "/productos/disp_pape_0011_papel_higienico_interfoliado_scott_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/disp_pape_0011_papel_higienico_interfoliado_scott_2.jpg"
 },
 {
 "codigo": "DISP-PAPE-0012",
 "producto": "PAPEL HIGIENICO SMARTONE MINI 12X625/H",
-"unidades": 12,
+"unidades": 1,
 "precio_unitario": 574.77,
 "precio_unitario_ref": 574.77,
 "precio_interior": 507.48,
 "precio_ciudad": 574.77,
 "descuento_ciudad": -67.29,
-"imagen": "/productos/disp_pape_0012_papel_higienico_smartone_mini_12x625_h_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/disp_pape_0012_papel_higienico_smartone_mini_12x625_h_2.jpg"
 },
 {
 "codigo": "DISP-PAPE-0013",
 "producto": "PAPEL HIGIENICO SMARTONE MAXI 6X1150/H",
-"unidades": 6,
+"unidades": 1,
 "precio_unitario": 570.32,
 "precio_unitario_ref": 570.32,
 "precio_interior": 504.24,
 "precio_ciudad": 570.32,
 "descuento_ciudad": -66.08,
-"imagen": "/productos/disp_pape_0013_papel_higienico_smartone_maxi_6x1150_h_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/disp_pape_0013_papel_higienico_smartone_maxi_6x1150_h_2.jpg"
 },
 {
 "codigo": "DISP-PAPE-0014",
 "producto": "PAPEL HIGIENICO MINI TORK 200 mts  2HJ  (CAJA 12 ROLLOS)",
-"unidades": 12,
+"unidades": 1,
 "precio_unitario": 570.32,
 "precio_unitario_ref": 570.32,
 "precio_interior": 504.24,
 "precio_ciudad": 570.32,
 "descuento_ciudad": -66.08,
-"imagen": "/productos/disp_pape_0014_papel_higienico_mini_tork_200_mts_2hj_caja_12_rollos_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/disp_pape_0014_papel_higienico_mini_tork_200_mts_2hj_caja_12_rollos_2.jpg"
 },
 {
 "codigo": "DISP-DISP-0015",
 "producto": "DISPENSADOR DE PAPEL JUMBO SANI TISU",
-"unidades": 1,
+"unidades": 3,
 "precio_unitario": 915.32,
 "precio_unitario_ref": 915.32,
 "precio_interior": 755.88,
 "precio_ciudad": 915.32,
 "descuento_ciudad": -159.44,
-"imagen": "/productos/disp_disp_0015_dispensador_de_papel_jumbo_sani_tisu_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/disp_disp_0015_dispensador_de_papel_jumbo_sani_tisu_2.jpg"
 },
 {
 "codigo": "DISP-DISP-0025",
 "producto": "DISPENSADOR DE PAPEL HIGIÉNICO SMARTONE MAXI",
-"unidades": 1,
+"unidades": 2,
 "precio_unitario": 887.1,
 "precio_unitario_ref": 887.1,
 "precio_interior": 735.29,
 "precio_ciudad": 887.1,
 "descuento_ciudad": -151.81,
-"imagen": "/productos/disp_disp_0025_dispensador_de_papel_higienico_smartone_maxi_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/disp_disp_0025_dispensador_de_papel_higienico_smartone_maxi_2.jpg"
 },
 {
 "codigo": "DISP-DISP-0026",
 "producto": "DISPENSADOR DE PAPEL HIGIÉNICO SMARTONE MINI",
-"unidades": 1,
+"unidades": 2,
 "precio_unitario": 725.81,
 "precio_unitario_ref": 725.81,
 "precio_interior": 617.65,
 "precio_ciudad": 725.81,
 "descuento_ciudad": -108.16,
-"imagen": "/productos/disp_disp_0026_dispensador_de_papel_higienico_smartone_mini_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/disp_disp_0026_dispensador_de_papel_higienico_smartone_mini_2.jpg"
 },
 {
 "codigo": "DISP-DISP-0027",
 "producto": "DISPENSADOR DE PAPEL HIGIÉNICO MINI",
-"unidades": 1,
+"unidades": 2,
 "precio_unitario": 887.1,
 "precio_unitario_ref": 887.1,
 "precio_interior": 735.29,
 "precio_ciudad": 887.1,
 "descuento_ciudad": -151.81,
-"imagen": "/productos/disp_disp_0027_dispensador_de_papel_higienico_mini_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/disp_disp_0027_dispensador_de_papel_higienico_mini_2.jpg"
 },
 {
 "codigo": "DISP-TOAL-0028",
 "producto": "TOALLA INTERDOBLADA SCOTT 25X150 H/S",
-"unidades": 25,
+"unidades": 1,
 "precio_unitario": 1435.48,
 "precio_unitario_ref": 1435.48,
 "precio_interior": 1135.29,
 "precio_ciudad": 1435.48,
 "descuento_ciudad": -300.19,
-"imagen": "/productos/disp_toal_0028_toalla_interdoblada_scott_25x150_h_s_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/disp_toal_0028_toalla_interdoblada_scott_25x150_h_s_2.png"
 },
 {
 "codigo": "DISP-TOAL-0032",
 "producto": "TOALLA INTERDOBLADA TORK ADVANCED 12X250 H/D",
-"unidades": 12,
+"unidades": 1,
 "precio_unitario": 1153.48,
 "precio_unitario_ref": 1153.48,
 "precio_interior": 929.6,
 "precio_ciudad": 1153.48,
 "descuento_ciudad": -223.88,
-"imagen": "/productos/disp_toal_0032_toalla_interdoblada_tork_advanced_12x250_h_d_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/disp_toal_0032_toalla_interdoblada_tork_advanced_12x250_h_d_2.jpg"
 },
 {
 "codigo": "DISP-TOAL-0033",
 "producto": "TOALLA INTERDOBLADA TORK PREMIUM 21X100 H/D",
-"unidades": 21,
+"unidades": 1,
 "precio_unitario": 1360.48,
 "precio_unitario_ref": 1360.48,
 "precio_interior": 1080.59,
 "precio_ciudad": 1360.48,
 "descuento_ciudad": -279.89,
-"imagen": "/productos/disp_toal_0033_toalla_interdoblada_tork_premium_21x100_h_d_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/disp_toal_0033_toalla_interdoblada_tork_premium_21x100_h_d_2.png"
 },
 {
 "codigo": "DISP-TOAL-0034",
 "producto": "TOALLA INTERDOBLADA TORK HOJA SENCILLA  8X250 H/S",
-"unidades": 8,
+"unidades": 2,
 "precio_unitario": 881.94,
 "precio_unitario_ref": 881.94,
 "precio_interior": 731.53,
 "precio_ciudad": 881.94,
 "descuento_ciudad": -150.41,
-"imagen": "/productos/disp_toal_0034_toalla_interdoblada_tork_hoja_sencilla_8x250_h_s_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/disp_toal_0034_toalla_interdoblada_tork_hoja_sencilla_8x250_h_s_2.jpg"
 },
 {
 "codigo": "DISP-DISP-0037",
 "producto": "DISPENSADOR MANUAL 500 ml",
-"unidades": 1,
+"unidades": 3,
 "precio_unitario": 951.61,
 "precio_unitario_ref": 951.61,
 "precio_interior": 782.35,
 "precio_ciudad": 951.61,
 "descuento_ciudad": -169.26,
-"imagen": "/productos/disp_disp_0037_dispensador_manual_500_ml_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/disp_disp_0037_dispensador_manual_500_ml_2.jpg"
 },
 {
 "codigo": "DISP-DISP-0038",
 "producto": "DISPENSADOR MANUAL PURELL NXT",
-"unidades": 1,
+"unidades": 2,
 "precio_unitario": 887.1,
 "precio_unitario_ref": 887.1,
 "precio_interior": 735.29,
 "precio_ciudad": 887.1,
 "descuento_ciudad": -151.81,
-"imagen": "/productos/disp_disp_0038_dispensador_manual_purell_nxt_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/disp_disp_0038_dispensador_manual_purell_nxt_2.jpg"
 },
 {
 "codigo": "DISP-DISP-0039",
@@ -8998,7 +8998,7 @@
 "precio_interior": 735.29,
 "precio_ciudad": 887.1,
 "descuento_ciudad": -151.81,
-"imagen": "/productos/disp_disp_0039_dispensador_automatico_gojo_ltx_1200_ml_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/disp_disp_0039_dispensador_automatico_gojo_ltx_1200_ml_2.jpg"
 },
 {
 "codigo": "DISP-DISP-0040",
@@ -9009,7 +9009,7 @@
 "precio_interior": 735.29,
 "precio_ciudad": 887.1,
 "descuento_ciudad": -151.81,
-"imagen": "/productos/disp_disp_0040_dispensador_automatico_purell_1200_ml_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/disp_disp_0040_dispensador_automatico_purell_1200_ml_2.jpg"
 },
 {
 "codigo": "DISP-DISP-0041",
@@ -9020,18 +9020,18 @@
 "precio_interior": 558.82,
 "precio_ciudad": 645.16,
 "descuento_ciudad": -86.34,
-"imagen": "/productos/disp_disp_0041_dispensador_manual_gojo_fmx_1250_ml_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/disp_disp_0041_dispensador_manual_gojo_fmx_1250_ml_2.jpg"
 },
 {
 "codigo": "DISP-DISP-0042",
 "producto": "DISPENSADOR MANUAL GOJO 1000 ml",
-"unidades": 1,
+"unidades": 2,
 "precio_unitario": 887.1,
 "precio_unitario_ref": 887.1,
 "precio_interior": 735.29,
 "precio_ciudad": 887.1,
 "descuento_ciudad": -151.81,
-"imagen": "/productos/disp_disp_0042_dispensador_manual_gojo_1000_ml_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/disp_disp_0042_dispensador_manual_gojo_1000_ml_2.jpg"
 },
 {
 "codigo": "DISP-DISP-0043",
@@ -9042,7 +9042,7 @@
 "precio_interior": 852.94,
 "precio_ciudad": 1048.39,
 "descuento_ciudad": -195.45,
-"imagen": "/productos/disp_disp_0043_dispensador_automatico_alcohol_purell_es8_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/disp_disp_0043_dispensador_automatico_alcohol_purell_es8_2.jpg"
 },
 {
 "codigo": "DISP-DISP-0044",
@@ -9053,95 +9053,95 @@
 "precio_interior": 852.94,
 "precio_ciudad": 1048.39,
 "descuento_ciudad": -195.45,
-"imagen": "/productos/disp_disp_0044_dispensador_automatico_jabon_purell_es8_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/disp_disp_0044_dispensador_automatico_jabon_purell_es8_2.png"
 },
 {
 "codigo": "DISP-DISP-0045",
 "producto": "DISPENSADOR DE JABON MANUAL TORK",
-"unidades": 1,
+"unidades": 3,
 "precio_unitario": 927.42,
 "precio_unitario_ref": 927.42,
 "precio_interior": 764.71,
 "precio_ciudad": 927.42,
 "descuento_ciudad": -162.71,
-"imagen": "/productos/disp_disp_0045_dispensador_de_jabon_manual_tork_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/disp_disp_0045_dispensador_de_jabon_manual_tork_2.jpg"
 },
 {
 "codigo": "DISP-PAPE-0046",
 "producto": "PAPEL HIGIENICO JUMBO TORK 500 mts 1 HJ",
-"unidades": 6,
+"unidades": 3,
 "precio_unitario": 879.03,
 "precio_unitario_ref": 879.03,
 "precio_interior": 729.41,
 "precio_ciudad": 879.03,
 "descuento_ciudad": -149.62,
-"imagen": "/productos/disp_pape_0046_papel_higienico_jumbo_tork_500_mts_1_hj_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/disp_pape_0046_papel_higienico_jumbo_tork_500_mts_1_hj_2.jpg"
 },
 {
 "codigo": "DISP-PAPE-0047",
 "producto": "PAPEL HIGIENICO JUMBO TORK 250 mts 2 HJ",
-"unidades": 6,
+"unidades": 3,
 "precio_unitario": 728.31,
 "precio_unitario_ref": 728.31,
 "precio_interior": 619.47,
 "precio_ciudad": 728.31,
 "descuento_ciudad": -108.84,
-"imagen": "/productos/disp_pape_0047_papel_higienico_jumbo_tork_250_mts_2_hj_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/disp_pape_0047_papel_higienico_jumbo_tork_250_mts_2_hj_2.jpg"
 },
 {
 "codigo": "DISP-PAPE-0048",
 "producto": "PAPEL HIGIENICO JUMBO TORK 400 mts 1 HJ",
-"unidades": 6,
+"unidades": 3,
 "precio_unitario": 612.9,
 "precio_unitario_ref": 612.9,
 "precio_interior": 535.29,
 "precio_ciudad": 612.9,
 "descuento_ciudad": -77.61,
-"imagen": "/productos/disp_pape_0048_papel_higienico_jumbo_tork_400_mts_1_hj_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/disp_pape_0048_papel_higienico_jumbo_tork_400_mts_1_hj_2.jpg"
 },
 {
 "codigo": "DISP-PAPE-0049",
 "producto": "PAPEL HIGIENICO JUMBO ELITE 400 mts 1 HJ",
-"unidades": 6,
+"unidades": 3,
 "precio_unitario": 612.9,
 "precio_unitario_ref": 612.9,
 "precio_interior": 535.29,
 "precio_ciudad": 612.9,
 "descuento_ciudad": -77.61,
-"imagen": "/productos/disp_pape_0049_papel_higienico_jumbo_elite_400_mts_1_hj_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/disp_pape_0049_papel_higienico_jumbo_elite_400_mts_1_hj_2.jpg"
 },
 {
 "codigo": "DISP-TOAL-0050",
 "producto": "TOALLA PARA SECADO DE MANOS TORK PRECORTE 180 mts DIFERENCIADA",
-"unidades": 6,
+"unidades": 1,
 "precio_unitario": 799.19,
 "precio_unitario_ref": 799.19,
 "precio_interior": 671.18,
 "precio_ciudad": 799.19,
 "descuento_ciudad": -128.01,
-"imagen": "/productos/disp_toal_0050_toalla_para_secado_de_manos_tork_precorte_180_mts_diferenciada_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/disp_toal_0050_toalla_para_secado_de_manos_tork_precorte_180_mts_diferenciada_2.jpg"
 },
 {
 "codigo": "DISP-TOAL-0051",
 "producto": "TOALLA PARA SECADO DE MANOS TORK 240 mts",
-"unidades": 6,
+"unidades": 1,
 "precio_unitario": 588.71,
 "precio_unitario_ref": 588.71,
 "precio_interior": 517.65,
 "precio_ciudad": 588.71,
 "descuento_ciudad": -71.06,
-"imagen": "/productos/disp_toal_0051_toalla_para_secado_de_manos_tork_240_mts_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/disp_toal_0051_toalla_para_secado_de_manos_tork_240_mts_2.jpg"
 },
 {
 "codigo": "DISP-TOAL-0052",
 "producto": "TOALLA TORK 300 mts FLUIDO CENTRICO",
-"unidades": 6,
+"unidades": 1,
 "precio_unitario": 866.94,
 "precio_unitario_ref": 866.94,
 "precio_interior": 720.59,
 "precio_ciudad": 866.94,
 "descuento_ciudad": -146.35,
-"imagen": "/productos/disp_toal_0052_toalla_tork_300_mts_fluido_centrico_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/disp_toal_0052_toalla_tork_300_mts_fluido_centrico_2.jpg"
 },
 {
 "codigo": "DISP-DISP-0053",
@@ -9152,18 +9152,18 @@
 "precio_interior": 801.0,
 "precio_ciudad": 977.18,
 "descuento_ciudad": -176.18,
-"imagen": "/productos/disp_disp_0053_dispensador_de_toalla_fluido_centrico_center_pull_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/disp_disp_0053_dispensador_de_toalla_fluido_centrico_center_pull_2.webp"
 },
 {
 "codigo": "DISP-DISP-0054",
 "producto": "DISPENSADOR PORTATIL TORK DE TOALLA REFLEX (FLUIDO CENTRICO)",
-"unidades": 1,
+"unidades": 2,
 "precio_unitario": 806.45,
 "precio_unitario_ref": 806.45,
 "precio_interior": 676.47,
 "precio_ciudad": 806.45,
 "descuento_ciudad": -129.98,
-"imagen": "/productos/disp_disp_0054_dispensador_portatil_tork_de_toalla_reflex_fluido_centrico_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/disp_disp_0054_dispensador_portatil_tork_de_toalla_reflex_fluido_centrico_2.jpg"
 },
 {
 "codigo": "DISP-DISP-0055",
@@ -9174,18 +9174,18 @@
 "precio_interior": 708.24,
 "precio_ciudad": 850.0,
 "descuento_ciudad": -141.76,
-"imagen": "/productos/disp_disp_0055_dispensador_de_toalla_extender_sani_tisu_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/disp_disp_0055_dispensador_de_toalla_extender_sani_tisu_2.jpg"
 },
 {
 "codigo": "DISP-DISP-0056",
 "producto": "DISPENSADOR DE TOALLA INTERFOLIADA SANI TISU",
-"unidades": 1,
+"unidades": 2,
 "precio_unitario": 733.87,
 "precio_unitario_ref": 733.87,
 "precio_interior": 623.53,
 "precio_ciudad": 733.87,
 "descuento_ciudad": -110.34,
-"imagen": "/productos/disp_disp_0056_dispensador_de_toalla_interfoliada_sani_tisu_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/disp_disp_0056_dispensador_de_toalla_interfoliada_sani_tisu_2.jpg"
 },
 {
 "codigo": "DISP-DISP-0057",
@@ -9196,18 +9196,18 @@
 "precio_interior": 641.18,
 "precio_ciudad": 758.06,
 "descuento_ciudad": -116.88,
-"imagen": "/productos/disp_disp_0057_dispensador_tork_matic_precorte_para_toalla_en_rollo_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/disp_disp_0057_dispensador_tork_matic_precorte_para_toalla_en_rollo_2.jpg"
 },
 {
 "codigo": "DISP-SERV-0058",
 "producto": "SERVILLETA NUBE BLANCA 300 uni",
-"unidades": 300,
+"unidades": 25,
 "precio_unitario": 937.5,
 "precio_unitario_ref": 937.5,
 "precio_interior": 772.06,
 "precio_ciudad": 937.5,
 "descuento_ciudad": -165.44,
-"imagen": "/productos/disp_serv_0058_servilleta_nube_blanca_300_uni_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/disp_serv_0058_servilleta_nube_blanca_300_uni_2.jpg"
 },
 {
 "codigo": "DISP-SERV-0059",
@@ -9218,7 +9218,7 @@
 "precio_interior": 764.71,
 "precio_ciudad": 927.42,
 "descuento_ciudad": -162.71,
-"imagen": "/productos/disp_serv_0059_servilleta_de_papel_white_cotton_100_215_1_cuadrada_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/disp_serv_0059_servilleta_de_papel_white_cotton_100_215_1_cuadrada_2.jpg"
 },
 {
 "codigo": "DISP-SERV-0060",
@@ -9229,62 +9229,62 @@
 "precio_interior": 694.12,
 "precio_ciudad": 830.65,
 "descuento_ciudad": -136.53,
-"imagen": "/productos/disp_serv_0060_servilleta_white_cotton_rectangular_100x1_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/disp_serv_0060_servilleta_white_cotton_rectangular_100x1_2.jpg"
 },
 {
 "codigo": "DISP-SERV-0061",
 "producto": "SERVILLETA DE PAPEL WHITE COTTON 500&#215;1 CUADRADA",
-"unidades": 500,
+"unidades": 25,
 "precio_unitario": 1139.11,
 "precio_unitario_ref": 1139.11,
 "precio_interior": 919.12,
 "precio_ciudad": 1139.11,
 "descuento_ciudad": -219.99,
-"imagen": "/productos/disp_serv_0061_servilleta_de_papel_white_cotton_500_215_1_cuadrada_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/disp_serv_0061_servilleta_de_papel_white_cotton_500_215_1_cuadrada_2.jpg"
 },
 {
 "codigo": "DISP-SERV-0062",
 "producto": "SERVILLETA TORK RECTANGULAR COLOR NATURAL",
-"unidades": 250,
+"unidades": 25,
 "precio_unitario": 975.81,
 "precio_unitario_ref": 975.81,
 "precio_interior": 800.0,
 "precio_ciudad": 975.81,
 "descuento_ciudad": -175.81,
-"imagen": "/productos/disp_serv_0062_servilleta_tork_rectangular_color_natural_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/disp_serv_0062_servilleta_tork_rectangular_color_natural_2.jpg"
 },
 {
 "codigo": "DISP-SERV-0063",
 "producto": "SERVILLETA KIMBERLY CLARK POP UP 125 HJS",
-"unidades": 18,
+"unidades": 3,
 "precio_unitario": 818.79,
 "precio_unitario_ref": 818.79,
 "precio_interior": 685.47,
 "precio_ciudad": 818.79,
 "descuento_ciudad": -133.32,
-"imagen": "/productos/disp_serv_0063_servilleta_kimberly_clark_pop_up_125_hjs_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/disp_serv_0063_servilleta_kimberly_clark_pop_up_125_hjs_2.jpg"
 },
 {
 "codigo": "DISP-SERV-0064",
 "producto": "SERVILLETA CUADRADA TORK BLANCA",
-"unidades": 500,
+"unidades": 20,
 "precio_unitario": 1133.87,
 "precio_unitario_ref": 1133.87,
 "precio_interior": 915.29,
 "precio_ciudad": 1133.87,
 "descuento_ciudad": -218.58,
-"imagen": "/productos/disp_serv_0064_servilleta_cuadrada_tork_blanca_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/disp_serv_0064_servilleta_cuadrada_tork_blanca_2.jpg"
 },
 {
 "codigo": "DISP-SERV-0065",
 "producto": "SERVILLETA CUADRADA TORK NATURAL",
-"unidades": 500,
+"unidades": 20,
 "precio_unitario": 1090.32,
 "precio_unitario_ref": 1090.32,
 "precio_interior": 883.53,
 "precio_ciudad": 1090.32,
 "descuento_ciudad": -206.79,
-"imagen": "/productos/disp_serv_0065_servilleta_cuadrada_tork_natural_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/disp_serv_0065_servilleta_cuadrada_tork_natural_2.jpg"
 },
 {
 "codigo": "DISP-SERV-0066",
@@ -9295,359 +9295,359 @@
 "precio_interior": 658.82,
 "precio_ciudad": 782.26,
 "descuento_ciudad": -123.44,
-"imagen": "/productos/disp_serv_0066_servilleta_cuadrada_soft_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/disp_serv_0066_servilleta_cuadrada_soft_2.jpg"
 },
 {
 "codigo": "DISP-SERV-0067",
 "producto": "SERVILLETA TORK RECTANGULAR XPRESSNAP COLOR  BLANCO",
-"unidades": 500,
+"unidades": 10,
 "precio_unitario": 766.94,
 "precio_unitario_ref": 766.94,
 "precio_interior": 647.65,
 "precio_ciudad": 766.94,
 "descuento_ciudad": -119.29,
-"imagen": "/productos/disp_serv_0067_servilleta_tork_rectangular_xpressnap_color_blanco_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/disp_serv_0067_servilleta_tork_rectangular_xpressnap_color_blanco_2.jpg"
 },
 {
 "codigo": "DISP-MAYO-0068",
 "producto": "MAYORDOMO ELITE 180 HOJAS",
-"unidades": 1,
+"unidades": 50,
 "precio_unitario": 1048.39,
 "precio_unitario_ref": 1048.39,
 "precio_interior": 852.94,
 "precio_ciudad": 1048.39,
 "descuento_ciudad": -195.45,
-"imagen": "/productos/disp_mayo_0068_mayordomo_elite_180_hojas_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/disp_mayo_0068_mayordomo_elite_180_hojas_2.jpg"
 },
 {
 "codigo": "LIMP-CART-0002",
 "producto": "CARTUCHO ALCOHOL GEL PURELL 1200ml",
-"unidades": 1,
+"unidades": 3,
 "precio_unitario": 995.16,
 "precio_unitario_ref": 995.16,
 "precio_interior": 814.12,
 "precio_ciudad": 995.16,
 "descuento_ciudad": -181.04,
-"imagen": "/productos/limp_cart_0002_cartucho_alcohol_gel_purell_1200ml_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_cart_0002_cartucho_alcohol_gel_purell_1200ml_2.jpg"
 },
 {
 "codigo": "LIMP-ALCO-0003",
 "producto": "ALCOHOL ETILICO 70%",
-"unidades": 1,
+"unidades": 10,
 "precio_unitario": 1268.55,
 "precio_unitario_ref": 1268.55,
 "precio_interior": 1013.53,
 "precio_ciudad": 1268.55,
 "descuento_ciudad": -255.02,
-"imagen": "/productos/limp_alco_0003_alcohol_etilico_70_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_alco_0003_alcohol_etilico_70_2.jpg"
 },
 {
 "codigo": "LIMP-REPU-0004",
 "producto": "REPUESTO ALCOHOL GEL PURELL 1000ml",
-"unidades": 1,
+"unidades": 3,
 "precio_unitario": 806.45,
 "precio_unitario_ref": 806.45,
 "precio_interior": 676.47,
 "precio_ciudad": 806.45,
 "descuento_ciudad": -129.98,
-"imagen": "/productos/limp_repu_0004_repuesto_alcohol_gel_purell_1000ml_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_repu_0004_repuesto_alcohol_gel_purell_1000ml_2.jpg"
 },
 {
 "codigo": "LIMP-ALCO-0007",
 "producto": "ALCOHOL EN AEROSOL 210ml",
-"unidades": 1,
+"unidades": 25,
 "precio_unitario": 1290.32,
 "precio_unitario_ref": 1290.32,
 "precio_interior": 1029.41,
 "precio_ciudad": 1290.32,
 "descuento_ciudad": -260.91,
-"imagen": "/productos/limp_alco_0007_alcohol_en_aerosol_210ml_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_alco_0007_alcohol_en_aerosol_210ml_2.jpg"
 },
 {
 "codigo": "LIMP-ALCO-0008",
 "producto": "ALCOHOL EN GEL OLIMPO 460ml",
-"unidades": 1,
+"unidades": 25,
 "precio_unitario": 967.74,
 "precio_unitario_ref": 967.74,
 "precio_interior": 794.12,
 "precio_ciudad": 967.74,
 "descuento_ciudad": -173.62,
-"imagen": "/productos/limp_alco_0008_alcohol_en_gel_olimpo_460ml_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_alco_0008_alcohol_en_gel_olimpo_460ml_2.jpg"
 },
 {
 "codigo": "LIMP-ALCO-0009",
 "producto": "ALCOHOL ETILICO 95%",
-"unidades": 1,
+"unidades": 5,
 "precio_unitario": 735.08,
 "precio_unitario_ref": 735.08,
 "precio_interior": 624.41,
 "precio_ciudad": 735.08,
 "descuento_ciudad": -110.67,
-"imagen": "/productos/limp_alco_0009_alcohol_etilico_95_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_alco_0009_alcohol_etilico_95_2.jpg"
 },
 {
 "codigo": "LIMP-CART-0010",
 "producto": "CARTUCHO DE ALCOHOL GEL PURELL ES8",
-"unidades": 1,
+"unidades": 2,
 "precio_unitario": 725.81,
 "precio_unitario_ref": 725.81,
 "precio_interior": 617.65,
 "precio_ciudad": 725.81,
 "descuento_ciudad": -108.16,
-"imagen": "/productos/limp_cart_0010_cartucho_de_alcohol_gel_purell_es8_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_cart_0010_cartucho_de_alcohol_gel_purell_es8_2.jpg"
 },
 {
 "codigo": "LIMP-AMBI-0013",
 "producto": "AMBIENTAL GLADE MANZANA CANELA 400ml",
-"unidades": 1,
+"unidades": 25,
 "precio_unitario": 1181.45,
 "precio_unitario_ref": 1181.45,
 "precio_interior": 950.0,
 "precio_ciudad": 1181.45,
 "descuento_ciudad": -231.45,
-"imagen": "/productos/limp_ambi_0013_ambiental_glade_manzana_canela_400ml_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_ambi_0013_ambiental_glade_manzana_canela_400ml_2.jpg"
 },
 {
 "codigo": "LIMP-AMBI-0014",
 "producto": "AMBIENTAL GLADE FLORAL Y FRUTOS ROJOS 400ML",
-"unidades": 1,
+"unidades": 25,
 "precio_unitario": 1181.45,
 "precio_unitario_ref": 1181.45,
 "precio_interior": 950.0,
 "precio_ciudad": 1181.45,
 "descuento_ciudad": -231.45,
-"imagen": "/productos/limp_ambi_0014_ambiental_glade_floral_y_frutos_rojos_400ml_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_ambi_0014_ambiental_glade_floral_y_frutos_rojos_400ml_2.jpg"
 },
 {
 "codigo": "LIMP-AMBI-0015",
 "producto": "AMBIENTAL GLADE HAWAIIAN BREEZE 400ml",
-"unidades": 1,
+"unidades": 25,
 "precio_unitario": 1181.45,
 "precio_unitario_ref": 1181.45,
 "precio_interior": 950.0,
 "precio_ciudad": 1181.45,
 "descuento_ciudad": -231.45,
-"imagen": "/productos/limp_ambi_0015_ambiental_glade_hawaiian_breeze_400ml_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_ambi_0015_ambiental_glade_hawaiian_breeze_400ml_2.jpg"
 },
 {
 "codigo": "LIMP-AMBI-0016",
 "producto": "AMBIENTAL GLADE LAVANDA 400ml",
-"unidades": 1,
+"unidades": 25,
 "precio_unitario": 1181.45,
 "precio_unitario_ref": 1181.45,
 "precio_interior": 950.0,
 "precio_ciudad": 1181.45,
 "descuento_ciudad": -231.45,
-"imagen": "/productos/limp_ambi_0016_ambiental_glade_lavanda_400ml_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_ambi_0016_ambiental_glade_lavanda_400ml_2.jpg"
 },
 {
 "codigo": "LIMP-AMBI-0018",
 "producto": "AMBIENTAL GLADE PARAISO AZUL 400ml",
-"unidades": 1,
+"unidades": 25,
 "precio_unitario": 1181.45,
 "precio_unitario_ref": 1181.45,
 "precio_interior": 950.0,
 "precio_ciudad": 1181.45,
 "descuento_ciudad": -231.45,
-"imagen": "/productos/limp_ambi_0018_ambiental_glade_paraiso_azul_400ml_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_ambi_0018_ambiental_glade_paraiso_azul_400ml_2.jpg"
 },
 {
 "codigo": "LIMP-REPU-0019",
 "producto": "REPUESTO AUTOMATICO GLADE HAWAIIAN BREEZE 270ml",
-"unidades": 1,
+"unidades": 5,
 "precio_unitario": 884.68,
 "precio_unitario_ref": 884.68,
 "precio_interior": 733.53,
 "precio_ciudad": 884.68,
 "descuento_ciudad": -151.15,
-"imagen": "/productos/limp_repu_0019_repuesto_automatico_glade_hawaiian_breeze_270ml_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_repu_0019_repuesto_automatico_glade_hawaiian_breeze_270ml_2.jpg"
 },
 {
 "codigo": "LIMP-REPU-0020",
 "producto": "REPUESTO AUTOMÁTICO GLADE PARAISO AZUL 270ml",
-"unidades": 1,
+"unidades": 5,
 "precio_unitario": 884.68,
 "precio_unitario_ref": 884.68,
 "precio_interior": 733.53,
 "precio_ciudad": 884.68,
 "descuento_ciudad": -151.15,
-"imagen": "/productos/limp_repu_0020_repuesto_automatico_glade_paraiso_azul_270ml_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_repu_0020_repuesto_automatico_glade_paraiso_azul_270ml_2.jpg"
 },
 {
 "codigo": "LIMP-REPU-0021",
 "producto": "REPUESTO AUTOMATICO GLADE LAVANDA VAINILLA 270ml",
-"unidades": 1,
+"unidades": 5,
 "precio_unitario": 884.68,
 "precio_unitario_ref": 884.68,
 "precio_interior": 733.53,
 "precio_ciudad": 884.68,
 "descuento_ciudad": -151.15,
-"imagen": "/productos/limp_repu_0021_repuesto_automatico_glade_lavanda_vainilla_270ml_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_repu_0021_repuesto_automatico_glade_lavanda_vainilla_270ml_2.jpg"
 },
 {
 "codigo": "LIMP-REPU-0022",
 "producto": "REPUESTO AIROMA P/DISPENSADOR AUTOMÁTICO",
-"unidades": 1,
+"unidades": 10,
 "precio_unitario": 975.81,
 "precio_unitario_ref": 975.81,
 "precio_interior": 800.0,
 "precio_ciudad": 975.81,
 "descuento_ciudad": -175.81,
-"imagen": "/productos/limp_repu_0022_repuesto_airoma_p_dispensador_automatico_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_repu_0022_repuesto_airoma_p_dispensador_automatico_2.jpg"
 },
 {
 "codigo": "LIMP-AMBI-0023",
 "producto": "AMBIENTAL GLADE LIMON 400ml",
-"unidades": 1,
+"unidades": 25,
 "precio_unitario": 1181.45,
 "precio_unitario_ref": 1181.45,
 "precio_interior": 950.0,
 "precio_ciudad": 1181.45,
 "descuento_ciudad": -231.45,
-"imagen": "/productos/limp_ambi_0023_ambiental_glade_limon_400ml_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_ambi_0023_ambiental_glade_limon_400ml_2.jpg"
 },
 {
 "codigo": "LIMP-JABO-0026",
 "producto": "JABÓN EN GEL ANTIBACTERIAL OLIMPO GAL",
-"unidades": 1,
+"unidades": 10,
 "precio_unitario": 804.03,
 "precio_unitario_ref": 804.03,
 "precio_interior": 674.71,
 "precio_ciudad": 804.03,
 "descuento_ciudad": -129.32,
-"imagen": "/productos/limp_jabo_0026_jabon_en_gel_antibacterial_olimpo_gal_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_jabo_0026_jabon_en_gel_antibacterial_olimpo_gal_2.jpg"
 },
 {
 "codigo": "LIMP-JABO-0027",
 "producto": "JABÓN EN GEL ANTIBACTERIAL OLIMPO 460ml",
-"unidades": 1,
+"unidades": 100,
 "precio_unitario": 1612.9,
 "precio_unitario_ref": 1612.9,
 "precio_interior": 1264.71,
 "precio_ciudad": 1612.9,
 "descuento_ciudad": -348.19,
-"imagen": "/productos/limp_jabo_0027_jabon_en_gel_antibacterial_olimpo_460ml_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_jabo_0027_jabon_en_gel_antibacterial_olimpo_460ml_2.jpg"
 },
 {
 "codigo": "LIMP-PLUS-0028",
 "producto": "PLUS CREAM AVENA LECHE 500 ml",
-"unidades": 1,
+"unidades": 50,
 "precio_unitario": 1354.84,
 "precio_unitario_ref": 1354.84,
 "precio_interior": 1076.47,
 "precio_ciudad": 1354.84,
 "descuento_ciudad": -278.37,
-"imagen": "/productos/limp_plus_0028_plus_cream_avena_leche_500_ml_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_plus_0028_plus_cream_avena_leche_500_ml_2.jpg"
 },
 {
 "codigo": "LIMP-TENS-0029",
 "producto": "TENSOGEL ANTIBACTERIAL AROMA DURAZNO GAL",
-"unidades": 1,
+"unidades": 2,
 "precio_unitario": 854.35,
 "precio_unitario_ref": 854.35,
 "precio_interior": 711.41,
 "precio_ciudad": 854.35,
 "descuento_ciudad": -142.94,
-"imagen": "/productos/limp_tens_0029_tensogel_antibacterial_aroma_durazno_gal_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_tens_0029_tensogel_antibacterial_aroma_durazno_gal_2.jpg"
 },
 {
 "codigo": "LIMP-JABO-0030",
 "producto": "JABON EN BARRA MAYA HOTEL 180gr",
-"unidades": 12,
+"unidades": 100,
 "precio_unitario": 1387.1,
 "precio_unitario_ref": 1387.1,
 "precio_interior": 1100.0,
 "precio_ciudad": 1387.1,
 "descuento_ciudad": -287.1,
-"imagen": "/productos/limp_jabo_0030_jabon_en_barra_maya_hotel_180gr_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_jabo_0030_jabon_en_barra_maya_hotel_180gr_2.jpg"
 },
 {
 "codigo": "LIMP-REPU-0031",
 "producto": "REPUESTO JABÓN ANTIBACTERIAL TORK 1000ml",
-"unidades": 1,
+"unidades": 3,
 "precio_unitario": 622.58,
 "precio_unitario_ref": 622.58,
 "precio_interior": 542.35,
 "precio_ciudad": 622.58,
 "descuento_ciudad": -80.23,
-"imagen": "/productos/limp_repu_0031_repuesto_jabon_antibacterial_tork_1000ml_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_repu_0031_repuesto_jabon_antibacterial_tork_1000ml_2.jpg"
 },
 {
 "codigo": "LIMP-JABO-0032",
 "producto": "JABÓN ANTIBACTERIAL BACTY CLEAN",
-"unidades": 1,
+"unidades": 25,
 "precio_unitario": 1209.68,
 "precio_unitario_ref": 1209.68,
 "precio_interior": 970.59,
 "precio_ciudad": 1209.68,
 "descuento_ciudad": -239.09,
-"imagen": "/productos/limp_jabo_0032_jabon_antibacterial_bacty_clean_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_jabo_0032_jabon_antibacterial_bacty_clean_2.jpg"
 },
 {
 "codigo": "LIMP-JABO-0033",
 "producto": "JABÓN ANTIBACTERIAL DON CLIN GAL",
-"unidades": 1,
+"unidades": 10,
 "precio_unitario": 1048.39,
 "precio_unitario_ref": 1048.39,
 "precio_interior": 852.94,
 "precio_ciudad": 1048.39,
 "descuento_ciudad": -195.45,
-"imagen": "/productos/limp_jabo_0033_jabon_antibacterial_don_clin_gal_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_jabo_0033_jabon_antibacterial_don_clin_gal_2.jpg"
 },
 {
 "codigo": "LIMP-PALA-0034",
 "producto": "PALA PLASTICA CON PALO DE MADERA",
-"unidades": 1,
+"unidades": 50,
 "precio_unitario": 1241.94,
 "precio_unitario_ref": 1241.94,
 "precio_interior": 994.12,
 "precio_ciudad": 1241.94,
 "descuento_ciudad": -247.82,
-"imagen": "/productos/limp_pala_0034_pala_plastica_con_palo_de_madera_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_pala_0034_pala_plastica_con_palo_de_madera_2.jpg"
 },
 {
 "codigo": "LIMP-PALA-0035",
 "producto": "PALA ALTA TONKITA DOBLABLE",
-"unidades": 1,
+"unidades": 10,
 "precio_unitario": 1144.35,
 "precio_unitario_ref": 1144.35,
 "precio_interior": 922.94,
 "precio_ciudad": 1144.35,
 "descuento_ciudad": -221.41,
-"imagen": "/productos/limp_pala_0035_pala_alta_tonkita_doblable_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_pala_0035_pala_alta_tonkita_doblable_2.jpg"
 },
 {
 "codigo": "LIMP-BASU-0036",
 "producto": "BASURERO VAIVEN 20 lts",
-"unidades": 1,
+"unidades": 3,
 "precio_unitario": 584.84,
 "precio_unitario_ref": 584.84,
 "precio_interior": 514.82,
 "precio_ciudad": 584.84,
 "descuento_ciudad": -70.02,
-"imagen": "/productos/limp_basu_0036_basurero_vaiven_20_lts_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_basu_0036_basurero_vaiven_20_lts_2.jpg"
 },
 {
 "codigo": "LIMP-PALA-0037",
 "producto": "PALA DE BASURA PENDULAR CON TAPA (NEGRO)",
-"unidades": 1,
+"unidades": 3,
 "precio_unitario": 901.29,
 "precio_unitario_ref": 901.29,
 "precio_interior": 745.65,
 "precio_ciudad": 901.29,
 "descuento_ciudad": -155.64,
-"imagen": "/productos/limp_pala_0037_pala_de_basura_pendular_con_tapa_negro_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_pala_0037_pala_de_basura_pendular_con_tapa_negro_2.jpg"
 },
 {
 "codigo": "LIMP-BASU-0038",
 "producto": "BASURERO DE METAL TIPO CESTO 12.5 lts",
-"unidades": 1,
+"unidades": 3,
 "precio_unitario": 697.58,
 "precio_unitario_ref": 697.58,
 "precio_interior": 597.06,
 "precio_ciudad": 697.58,
 "descuento_ciudad": -100.52,
-"imagen": "/productos/limp_basu_0038_basurero_de_metal_tipo_cesto_12_5_lts_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_basu_0038_basurero_de_metal_tipo_cesto_12_5_lts_2.jpg"
 },
 {
 "codigo": "LIMP-CARR-0039",
@@ -9658,7 +9658,7 @@
 "precio_interior": 844.18,
 "precio_ciudad": 1036.37,
 "descuento_ciudad": -192.19,
-"imagen": "/productos/limp_carr_0039_carrito_exprimidor_15_lts_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_carr_0039_carrito_exprimidor_15_lts_2.jpg"
 },
 {
 "codigo": "LIMP-CARR-0040",
@@ -9669,282 +9669,282 @@
 "precio_interior": 942.12,
 "precio_ciudad": 1170.65,
 "descuento_ciudad": -228.53,
-"imagen": "/productos/limp_carr_0040_carrito_exprimidor_36_lts_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_carr_0040_carrito_exprimidor_36_lts_2.jpg"
 },
 {
 "codigo": "LIMP-CART-0041",
 "producto": "CARTUCHO DE JABON EN ESPUMA KIMBERLY CLARK 800ml",
-"unidades": 1,
+"unidades": 3,
 "precio_unitario": 842.74,
 "precio_unitario_ref": 842.74,
 "precio_interior": 702.94,
 "precio_ciudad": 842.74,
 "descuento_ciudad": -139.8,
-"imagen": "/productos/limp_cart_0041_cartucho_de_jabon_en_espuma_kimberly_clark_800ml_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_cart_0041_cartucho_de_jabon_en_espuma_kimberly_clark_800ml_2.jpg"
 },
 {
 "codigo": "LIMP-CART-0042",
 "producto": "CARTUCHO DE JABON EN ESPUMA KIMBERLY CLARK 400ml",
-"unidades": 1,
+"unidades": 10,
 "precio_unitario": 1096.77,
 "precio_unitario_ref": 1096.77,
 "precio_interior": 888.24,
 "precio_ciudad": 1096.77,
 "descuento_ciudad": -208.53,
-"imagen": "/productos/limp_cart_0042_cartucho_de_jabon_en_espuma_kimberly_clark_400ml_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_cart_0042_cartucho_de_jabon_en_espuma_kimberly_clark_400ml_2.jpg"
 },
 {
 "codigo": "LIMP-CART-0043",
 "producto": "CARTUCHO JABÓN ANTIBACTERIAL GOJO 1250ml.",
-"unidades": 1,
+"unidades": 3,
 "precio_unitario": 724.19,
 "precio_unitario_ref": 724.19,
 "precio_interior": 616.47,
 "precio_ciudad": 724.19,
 "descuento_ciudad": -107.72,
-"imagen": "/productos/limp_cart_0043_cartucho_jabon_antibacterial_gojo_1250ml_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_cart_0043_cartucho_jabon_antibacterial_gojo_1250ml_2.jpg"
 },
 {
 "codigo": "LIMP-CART-0044",
 "producto": "CARTUCHO JABÓN LIQUIDO PARA CUERPO Y CABELLO TORK",
-"unidades": 1,
+"unidades": 3,
 "precio_unitario": 748.39,
 "precio_unitario_ref": 748.39,
 "precio_interior": 634.12,
 "precio_ciudad": 748.39,
 "descuento_ciudad": -114.27,
-"imagen": "/productos/limp_cart_0044_cartucho_jabon_liquido_para_cuerpo_y_cabello_tork_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_cart_0044_cartucho_jabon_liquido_para_cuerpo_y_cabello_tork_2.jpg"
 },
 {
 "codigo": "LIMP-CART-0045",
 "producto": "CARTUCHO JABÓN ANTIBACTERIAL GOJO 1200 ml",
-"unidades": 1,
+"unidades": 3,
 "precio_unitario": 975.81,
 "precio_unitario_ref": 975.81,
 "precio_interior": 800.0,
 "precio_ciudad": 975.81,
 "descuento_ciudad": -175.81,
-"imagen": "/productos/limp_cart_0045_cartucho_jabon_antibacterial_gojo_1200_ml_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_cart_0045_cartucho_jabon_antibacterial_gojo_1200_ml_2.jpg"
 },
 {
 "codigo": "LIMP-CART-0046",
 "producto": "CARTUCHO DE JABÓN ANTIBACTERIAL PURELL ES8",
-"unidades": 1,
+"unidades": 3,
 "precio_unitario": 951.61,
 "precio_unitario_ref": 951.61,
 "precio_interior": 782.35,
 "precio_ciudad": 951.61,
 "descuento_ciudad": -169.26,
-"imagen": "/productos/limp_cart_0046_cartucho_de_jabon_antibacterial_purell_es8_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_cart_0046_cartucho_de_jabon_antibacterial_purell_es8_2.jpg"
 },
 {
 "codigo": "LIMP-REPU-0047",
 "producto": "REPUESTO JABÓN ANTIBACTERIAL GOJO 1000ml",
-"unidades": 1,
+"unidades": 10,
 "precio_unitario": 1169.35,
 "precio_unitario_ref": 1169.35,
 "precio_interior": 941.18,
 "precio_ciudad": 1169.35,
 "descuento_ciudad": -228.17,
-"imagen": "/productos/limp_repu_0047_repuesto_jabon_antibacterial_gojo_1000ml_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_repu_0047_repuesto_jabon_antibacterial_gojo_1000ml_2.jpg"
 },
 {
 "codigo": "LIMP-CERA-0048",
 "producto": "CERA OLIMPO ALMENDRA GAL",
-"unidades": 1,
+"unidades": 10,
 "precio_unitario": 825.81,
 "precio_unitario_ref": 825.81,
 "precio_interior": 690.59,
 "precio_ciudad": 825.81,
 "descuento_ciudad": -135.22,
-"imagen": "/productos/limp_cera_0048_cera_olimpo_almendra_gal_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_cera_0048_cera_olimpo_almendra_gal_2.png"
 },
 {
 "codigo": "LIMP-CERA-0049",
 "producto": "CERA OLIMPO LAVANDA GAL",
-"unidades": 1,
+"unidades": 10,
 "precio_unitario": 825.81,
 "precio_unitario_ref": 825.81,
 "precio_interior": 690.59,
 "precio_ciudad": 825.81,
 "descuento_ciudad": -135.22,
-"imagen": "/productos/limp_cera_0049_cera_olimpo_lavanda_gal_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_cera_0049_cera_olimpo_lavanda_gal_2.png"
 },
 {
 "codigo": "LIMP-DESI-0056",
 "producto": "DESINFECTANTE FABULOSO GAL",
-"unidades": 1,
+"unidades": 10,
 "precio_unitario": 1243.55,
 "precio_unitario_ref": 1243.55,
 "precio_interior": 995.29,
 "precio_ciudad": 1243.55,
 "descuento_ciudad": -248.26,
-"imagen": "/productos/limp_desi_0056_desinfectante_fabuloso_gal_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_desi_0056_desinfectante_fabuloso_gal_2.png"
 },
 {
 "codigo": "LIMP-AZIS-0057",
 "producto": "AZISTIN MANZANA VERDE GAL",
-"unidades": 1,
+"unidades": 10,
 "precio_unitario": 1345.16,
 "precio_unitario_ref": 1345.16,
 "precio_interior": 1069.41,
 "precio_ciudad": 1345.16,
 "descuento_ciudad": -275.75,
-"imagen": "/productos/limp_azis_0057_azistin_manzana_verde_gal_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_azis_0057_azistin_manzana_verde_gal_2.png"
 },
 {
 "codigo": "LIMP-DESI-0058",
 "producto": "DESINFECTANTE EN AEROSOL JUMBO LYSOL 539ml",
-"unidades": 1,
+"unidades": 3,
 "precio_unitario": 564.52,
 "precio_unitario_ref": 564.52,
 "precio_interior": 500.0,
 "precio_ciudad": 564.52,
 "descuento_ciudad": -64.52,
-"imagen": "/productos/limp_desi_0058_desinfectante_en_aerosol_jumbo_lysol_539ml_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_desi_0058_desinfectante_en_aerosol_jumbo_lysol_539ml_2.png"
 },
 {
 "codigo": "LIMP-CLOR-0059",
 "producto": "CLORO MAGIA BLANCA ORIGINAL GAL",
-"unidades": 1,
+"unidades": 20,
 "precio_unitario": 1062.9,
 "precio_unitario_ref": 1062.9,
 "precio_interior": 863.53,
 "precio_ciudad": 1062.9,
 "descuento_ciudad": -199.37,
-"imagen": "/productos/limp_clor_0059_cloro_magia_blanca_original_gal_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_clor_0059_cloro_magia_blanca_original_gal_2.png"
 },
 {
 "codigo": "LIMP-CLOR-0060",
 "producto": "CLORO MAGIA BLANCA CAMPOS DE LIMON GAL",
-"unidades": 1,
+"unidades": 20,
 "precio_unitario": 1095.16,
 "precio_unitario_ref": 1095.16,
 "precio_interior": 887.06,
 "precio_ciudad": 1095.16,
 "descuento_ciudad": -208.1,
-"imagen": "/productos/limp_clor_0060_cloro_magia_blanca_campos_de_limon_gal_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_clor_0060_cloro_magia_blanca_campos_de_limon_gal_2.png"
 },
 {
 "codigo": "LIMP-DESI-0062",
 "producto": "DESINFECTANTE FABULOSO 5 lts",
-"unidades": 1,
+"unidades": 5,
 "precio_unitario": 746.13,
 "precio_unitario_ref": 746.13,
 "precio_interior": 632.47,
 "precio_ciudad": 746.13,
 "descuento_ciudad": -113.66,
-"imagen": "/productos/limp_desi_0062_desinfectante_fabuloso_5_lts_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_desi_0062_desinfectante_fabuloso_5_lts_2.png"
 },
 {
 "codigo": "LIMP-CREO-0063",
 "producto": "CREOLINA GALON",
-"unidades": 1,
+"unidades": 20,
 "precio_unitario": 1266.13,
 "precio_unitario_ref": 1266.13,
 "precio_interior": 1011.76,
 "precio_ciudad": 1266.13,
 "descuento_ciudad": -254.37,
-"imagen": "/productos/limp_creo_0063_creolina_galon_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_creo_0063_creolina_galon_2.jpg"
 },
 {
 "codigo": "LIMP-LYSO-0064",
 "producto": "LYSOL MULTISUPERFICIES LIMON 6.21 lts",
-"unidades": 1,
+"unidades": 3,
 "precio_unitario": 987.66,
 "precio_unitario_ref": 987.66,
 "precio_interior": 808.65,
 "precio_ciudad": 987.66,
 "descuento_ciudad": -179.01,
-"imagen": "/productos/limp_lyso_0064_lysol_multisuperficies_limon_6_21_lts_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_lyso_0064_lysol_multisuperficies_limon_6_21_lts_2.png"
 },
 {
 "codigo": "LIMP-DESI-0065",
 "producto": "DESINFECTANTE CANELA POLANCO GALON",
-"unidades": 1,
+"unidades": 50,
 "precio_unitario": 1673.39,
 "precio_unitario_ref": 1673.39,
 "precio_interior": 1308.82,
 "precio_ciudad": 1673.39,
 "descuento_ciudad": -364.57,
-"imagen": "/productos/limp_desi_0065_desinfectante_canela_polanco_galon_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_desi_0065_desinfectante_canela_polanco_galon_2.png"
 },
 {
 "codigo": "LIMP-DESI-0066",
 "producto": "DESINFECTANTE LAVANDA POLANCO GALON",
-"unidades": 1,
+"unidades": 50,
 "precio_unitario": 1673.39,
 "precio_unitario_ref": 1673.39,
 "precio_interior": 1308.82,
 "precio_ciudad": 1673.39,
 "descuento_ciudad": -364.57,
-"imagen": "/productos/limp_desi_0066_desinfectante_lavanda_polanco_galon_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_desi_0066_desinfectante_lavanda_polanco_galon_2.png"
 },
 {
 "codigo": "LIMP-DESI-0067",
 "producto": "DESINFECTANTE FRUTAL POLANCO GALON",
-"unidades": 1,
+"unidades": 50,
 "precio_unitario": 1673.39,
 "precio_unitario_ref": 1673.39,
 "precio_interior": 1308.82,
 "precio_ciudad": 1673.39,
 "descuento_ciudad": -364.57,
-"imagen": "/productos/limp_desi_0067_desinfectante_frutal_polanco_galon_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_desi_0067_desinfectante_frutal_polanco_galon_2.png"
 },
 {
 "codigo": "LIMP-DESI-0068",
 "producto": "DESINFECTANTE MANZANA POLANCO GALON",
-"unidades": 1,
+"unidades": 50,
 "precio_unitario": 1673.39,
 "precio_unitario_ref": 1673.39,
 "precio_interior": 1308.82,
 "precio_ciudad": 1673.39,
 "descuento_ciudad": -364.57,
-"imagen": "/productos/limp_desi_0068_desinfectante_manzana_polanco_galon_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_desi_0068_desinfectante_manzana_polanco_galon_2.png"
 },
 {
 "codigo": "LIMP-DESI-0069",
 "producto": "DESINFECTANTE LLUVIA FRESCA POLANCO GALON",
-"unidades": 1,
+"unidades": 50,
 "precio_unitario": 1673.39,
 "precio_unitario_ref": 1673.39,
 "precio_interior": 1308.82,
 "precio_ciudad": 1673.39,
 "descuento_ciudad": -364.57,
-"imagen": "/productos/limp_desi_0069_desinfectante_lluvia_fresca_polanco_galon_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_desi_0069_desinfectante_lluvia_fresca_polanco_galon_2.png"
 },
 {
 "codigo": "LIMP-DESI-0070",
 "producto": "DESINFECTANTE CITRONELA POLANCO GALON",
-"unidades": 1,
+"unidades": 50,
 "precio_unitario": 1673.39,
 "precio_unitario_ref": 1673.39,
 "precio_interior": 1308.82,
 "precio_ciudad": 1673.39,
 "descuento_ciudad": -364.57,
-"imagen": "/productos/limp_desi_0070_desinfectante_citronela_polanco_galon_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_desi_0070_desinfectante_citronela_polanco_galon_2.png"
 },
 {
 "codigo": "LIMP-CLOR-0071",
 "producto": "CLORO POLANCO GALON",
-"unidades": 1,
+"unidades": 50,
 "precio_unitario": 1588.71,
 "precio_unitario_ref": 1588.71,
 "precio_interior": 1247.06,
 "precio_ciudad": 1588.71,
 "descuento_ciudad": -341.65,
-"imagen": "/productos/limp_clor_0071_cloro_polanco_galon_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_clor_0071_cloro_polanco_galon_2.png"
 },
 {
 "codigo": "LIMP-CLOR-0072",
 "producto": "CLORO POLANCO CANECA 10 LTS",
-"unidades": 1,
+"unidades": 10,
 "precio_unitario": 861.29,
 "precio_unitario_ref": 861.29,
 "precio_interior": 716.47,
 "precio_ciudad": 861.29,
 "descuento_ciudad": -144.82,
-"imagen": "/productos/limp_clor_0072_cloro_polanco_caneca_10_lts_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_clor_0072_cloro_polanco_caneca_10_lts_2.png"
 },
 {
 "codigo": "LIMP-CLOR-0073",
@@ -9955,29 +9955,29 @@
 "precio_interior": 647.94,
 "precio_ciudad": 767.34,
 "descuento_ciudad": -119.4,
-"imagen": "/productos/limp_clor_0073_cloro_polanco_caneca_5_gal_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_clor_0073_cloro_polanco_caneca_5_gal_2.png"
 },
 {
 "codigo": "LIMP-DESI-0074",
 "producto": "DESINFECTANTE POLANCO 5 lts",
-"unidades": 1,
+"unidades": 25,
 "precio_unitario": 1014.52,
 "precio_unitario_ref": 1014.52,
 "precio_interior": 828.24,
 "precio_ciudad": 1014.52,
 "descuento_ciudad": -186.28,
-"imagen": "/productos/limp_desi_0074_desinfectante_polanco_5_lts_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_desi_0074_desinfectante_polanco_5_lts_2.png"
 },
 {
 "codigo": "LIMP-AMON-0075",
 "producto": "AMONIO CUATERNARIO 5TA GENERACION",
-"unidades": 1,
+"unidades": 20,
 "precio_unitario": 1109.68,
 "precio_unitario_ref": 1109.68,
 "precio_interior": 897.65,
 "precio_ciudad": 1109.68,
 "descuento_ciudad": -212.03,
-"imagen": "/productos/limp_amon_0075_amonio_cuaternario_5ta_generacion_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_amon_0075_amonio_cuaternario_5ta_generacion_2.png"
 },
 {
 "codigo": "LIMP-DESI-0076",
@@ -9988,557 +9988,557 @@
 "precio_interior": 671.76,
 "precio_ciudad": 800.0,
 "descuento_ciudad": -128.24,
-"imagen": "/productos/limp_desi_0076_desinfectante_polanco_caneca_5_gal_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_desi_0076_desinfectante_polanco_caneca_5_gal_2.png"
 },
 {
 "codigo": "LIMP-DETE-0077",
 "producto": "DETERGENTE EN POLVO ESPUMIL 1000grs",
-"unidades": 1,
+"unidades": 25,
 "precio_unitario": 951.61,
 "precio_unitario_ref": 951.61,
 "precio_interior": 782.35,
 "precio_ciudad": 951.61,
 "descuento_ciudad": -169.26,
-"imagen": "/productos/limp_dete_0077_detergente_en_polvo_espumil_1000grs_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_dete_0077_detergente_en_polvo_espumil_1000grs_2.jpg"
 },
 {
 "codigo": "LIMP-DETE-0078",
 "producto": "DETERGENTE EN POLVO BLANCA NIEVES 2000gr",
-"unidades": 1,
+"unidades": 10,
 "precio_unitario": 949.19,
 "precio_unitario_ref": 949.19,
 "precio_interior": 780.59,
 "precio_ciudad": 949.19,
 "descuento_ciudad": -168.6,
-"imagen": "/productos/limp_dete_0078_detergente_en_polvo_blanca_nieves_2000gr_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_dete_0078_detergente_en_polvo_blanca_nieves_2000gr_2.jpg"
 },
 {
 "codigo": "LIMP-DETE-0079",
 "producto": "DETERGENTE EN POLVO BLANCA NIEVES 1000gr",
-"unidades": 1,
+"unidades": 25,
 "precio_unitario": 1139.11,
 "precio_unitario_ref": 1139.11,
 "precio_interior": 919.12,
 "precio_ciudad": 1139.11,
 "descuento_ciudad": -219.99,
-"imagen": "/productos/limp_dete_0079_detergente_en_polvo_blanca_nieves_1000gr_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_dete_0079_detergente_en_polvo_blanca_nieves_1000gr_2.jpg"
 },
 {
 "codigo": "LIMP-DETE-0080",
 "producto": "DETERGENTE EN POLVO LARIANSA CON AROMA 9K",
-"unidades": 1,
+"unidades": 5,
 "precio_unitario": 866.94,
 "precio_unitario_ref": 866.94,
 "precio_interior": 720.59,
 "precio_ciudad": 866.94,
 "descuento_ciudad": -146.35,
-"imagen": "/productos/limp_dete_0080_detergente_en_polvo_lariansa_con_aroma_9k_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_dete_0080_detergente_en_polvo_lariansa_con_aroma_9k_2.jpg"
 },
 {
 "codigo": "LIMP-DETE-0081",
 "producto": "DETERGENTE EN POLVO LARIANSA SIN AROMA 9K",
-"unidades": 1,
+"unidades": 5,
 "precio_unitario": 866.94,
 "precio_unitario_ref": 866.94,
 "precio_interior": 720.59,
 "precio_ciudad": 866.94,
 "descuento_ciudad": -146.35,
-"imagen": "/productos/limp_dete_0081_detergente_en_polvo_lariansa_sin_aroma_9k_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_dete_0081_detergente_en_polvo_lariansa_sin_aroma_9k_2.jpg"
 },
 {
 "codigo": "LIMP-DETE-0082",
 "producto": "DETERGENTE LIQUIDO CON TOQUE DE SUAVIDAD POLANCO CANECA 5 gal",
-"unidades": 5,
+"unidades": 3,
 "precio_unitario": 767.74,
 "precio_unitario_ref": 767.74,
 "precio_interior": 648.24,
 "precio_ciudad": 767.74,
 "descuento_ciudad": -119.5,
-"imagen": "/productos/limp_dete_0082_detergente_liquido_con_toque_de_suavidad_polanco_caneca_5_gal_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_dete_0082_detergente_liquido_con_toque_de_suavidad_polanco_caneca_5_gal_2.jpg"
 },
 {
 "codigo": "LIMP-DETE-0083",
 "producto": "DETERGENTE EN POLVO 123 800grs",
-"unidades": 1,
+"unidades": 50,
 "precio_unitario": 1072.58,
 "precio_unitario_ref": 1072.58,
 "precio_interior": 870.59,
 "precio_ciudad": 1072.58,
 "descuento_ciudad": -201.99,
-"imagen": "/productos/limp_dete_0083_detergente_en_polvo_123_800grs_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_dete_0083_detergente_en_polvo_123_800grs_2.jpg"
 },
 {
 "codigo": "LIMP-DETE-0084",
 "producto": "DETERGENTE EN POLVO LARIANSA CON AROMA 15K",
-"unidades": 1,
+"unidades": 3,
 "precio_unitario": 799.19,
 "precio_unitario_ref": 799.19,
 "precio_interior": 671.18,
 "precio_ciudad": 799.19,
 "descuento_ciudad": -128.01,
-"imagen": "/productos/limp_dete_0084_detergente_en_polvo_lariansa_con_aroma_15k_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_dete_0084_detergente_en_polvo_lariansa_con_aroma_15k_2.jpg"
 },
 {
 "codigo": "LIMP-DETE-0085",
 "producto": "DETERGENTE LIQUIDO POLANCO AZUL MULTIUSOS CANECA 5 GAL",
-"unidades": 5,
+"unidades": 3,
 "precio_unitario": 767.74,
 "precio_unitario_ref": 767.74,
 "precio_interior": 648.24,
 "precio_ciudad": 767.74,
 "descuento_ciudad": -119.5,
-"imagen": "/productos/limp_dete_0085_detergente_liquido_polanco_azul_multiusos_caneca_5_gal_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_dete_0085_detergente_liquido_polanco_azul_multiusos_caneca_5_gal_2.jpg"
 },
 {
 "codigo": "LIMP-DETE-0086",
 "producto": "DETERGENTE LIQUIDO POLANCO MANZANA CANECA 5 GAL",
-"unidades": 5,
+"unidades": 3,
 "precio_unitario": 767.74,
 "precio_unitario_ref": 767.74,
 "precio_interior": 648.24,
 "precio_ciudad": 767.74,
 "descuento_ciudad": -119.5,
-"imagen": "/productos/limp_dete_0086_detergente_liquido_polanco_manzana_caneca_5_gal_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_dete_0086_detergente_liquido_polanco_manzana_caneca_5_gal_2.jpg"
 },
 {
 "codigo": "LIMP-DETE-0087",
 "producto": "DETERGENTE EN POLVO LARIANSA SIN AROMA 15K",
-"unidades": 1,
+"unidades": 3,
 "precio_unitario": 799.19,
 "precio_unitario_ref": 799.19,
 "precio_interior": 671.18,
 "precio_ciudad": 799.19,
 "descuento_ciudad": -128.01,
-"imagen": "/productos/limp_dete_0087_detergente_en_polvo_lariansa_sin_aroma_15k_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_dete_0087_detergente_en_polvo_lariansa_sin_aroma_15k_2.jpg"
 },
 {
 "codigo": "LIMP-JABO-0088",
 "producto": "JABON XTRA VERDE 3PACK",
-"unidades": 3,
+"unidades": 20,
 "precio_unitario": 1158.06,
 "precio_unitario_ref": 1158.06,
 "precio_interior": 932.94,
 "precio_ciudad": 1158.06,
 "descuento_ciudad": -225.12,
-"imagen": "/productos/limp_jabo_0088_jabon_xtra_verde_3pack_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_jabo_0088_jabon_xtra_verde_3pack_2.jpg"
 },
 {
 "codigo": "LIMP-JABO-0089",
 "producto": "JABON AMBAR BOLA 3PACK",
-"unidades": 3,
+"unidades": 50,
 "precio_unitario": 1625.0,
 "precio_unitario_ref": 1625.0,
 "precio_interior": 1273.53,
 "precio_ciudad": 1625.0,
 "descuento_ciudad": -351.47,
-"imagen": "/productos/limp_jabo_0089_jabon_ambar_bola_3pack_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_jabo_0089_jabon_ambar_bola_3pack_2.jpg"
 },
 {
 "codigo": "LIMP-JABO-0090",
 "producto": "JABON XTRA BLANCO 3PACK",
-"unidades": 3,
+"unidades": 20,
 "precio_unitario": 1158.06,
 "precio_unitario_ref": 1158.06,
 "precio_interior": 932.94,
 "precio_ciudad": 1158.06,
 "descuento_ciudad": -225.12,
-"imagen": "/productos/limp_jabo_0090_jabon_xtra_blanco_3pack_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_jabo_0090_jabon_xtra_blanco_3pack_2.jpg"
 },
 {
 "codigo": "LIMP-TRAP-0091",
 "producto": "TRAPEADOR DE MADERA SENCILLO",
-"unidades": 1,
+"unidades": 50,
 "precio_unitario": 1471.77,
 "precio_unitario_ref": 1471.77,
 "precio_interior": 1161.76,
 "precio_ciudad": 1471.77,
 "descuento_ciudad": -310.01,
-"imagen": "/productos/limp_trap_0091_trapeador_de_madera_sencillo_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_trap_0091_trapeador_de_madera_sencillo_2.jpg"
 },
 {
 "codigo": "LIMP-MOPA-0092",
 "producto": "MOPA COMPLETA PROFESIONAL 36 plg",
-"unidades": 1,
+"unidades": 2,
 "precio_unitario": 859.19,
 "precio_unitario_ref": 859.19,
 "precio_interior": 714.94,
 "precio_ciudad": 859.19,
 "descuento_ciudad": -144.25,
-"imagen": "/productos/limp_mopa_0092_mopa_completa_profesional_36_plg_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_mopa_0092_mopa_completa_profesional_36_plg_2.jpg"
 },
 {
 "codigo": "LIMP-ATOM-0093",
 "producto": "ATOMIZADOR BLANCO 32 onz",
-"unidades": 1,
+"unidades": 50,
 "precio_unitario": 1290.32,
 "precio_unitario_ref": 1290.32,
 "precio_interior": 1029.41,
 "precio_ciudad": 1290.32,
 "descuento_ciudad": -260.91,
-"imagen": "/productos/limp_atom_0093_atomizador_blanco_32_onz_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_atom_0093_atomizador_blanco_32_onz_2.jpg"
 },
 {
 "codigo": "LIMP-TRAP-0094",
 "producto": "TRAPEADOR DE TORNILLO YELLOW BEST",
-"unidades": 1,
+"unidades": 10,
 "precio_unitario": 758.06,
 "precio_unitario_ref": 758.06,
 "precio_interior": 641.18,
 "precio_ciudad": 758.06,
 "descuento_ciudad": -116.88,
-"imagen": "/productos/limp_trap_0094_trapeador_de_tornillo_yellow_best_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_trap_0094_trapeador_de_tornillo_yellow_best_2.jpg"
 },
 {
 "codigo": "LIMP-ESCO-0095",
 "producto": "ESCOBON DE 60 CM C/MANGO DE METAL  1.35mts",
-"unidades": 1,
+"unidades": 2,
 "precio_unitario": 996.77,
 "precio_unitario_ref": 996.77,
 "precio_interior": 815.29,
 "precio_ciudad": 996.77,
 "descuento_ciudad": -181.48,
-"imagen": "/productos/limp_esco_0095_escobon_de_60_cm_c_mango_de_metal_1_35mts_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_esco_0095_escobon_de_60_cm_c_mango_de_metal_1_35mts_2.jpg"
 },
 {
 "codigo": "LIMP-JALA-0096",
 "producto": "JALADOR INDUSTRIAL DE AGUA  55 cms (cabeza esponja)",
-"unidades": 1,
+"unidades": 3,
 "precio_unitario": 1024.19,
 "precio_unitario_ref": 1024.19,
 "precio_interior": 835.29,
 "precio_ciudad": 1024.19,
 "descuento_ciudad": -188.9,
-"imagen": "/productos/limp_jala_0096_jalador_industrial_de_agua_55_cms_cabeza_esponja_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_jala_0096_jalador_industrial_de_agua_55_cms_cabeza_esponja_2.jpg"
 },
 {
 "codigo": "LIMP-JALA-0097",
 "producto": "JALADOR INDUSTRIAL DE AGUA 75cm (cabeza Esponja)",
-"unidades": 1,
+"unidades": 2,
 "precio_unitario": 762.74,
 "precio_unitario_ref": 762.74,
 "precio_interior": 644.59,
 "precio_ciudad": 762.74,
 "descuento_ciudad": -118.15,
-"imagen": "/productos/limp_jala_0097_jalador_industrial_de_agua_75cm_cabeza_esponja_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_jala_0097_jalador_industrial_de_agua_75cm_cabeza_esponja_2.jpg"
 },
 {
 "codigo": "LIMP-MOPA-0098",
 "producto": "MOPA COMPLETA PROFESIONAL 24 plg",
-"unidades": 1,
+"unidades": 3,
 "precio_unitario": 946.05,
 "precio_unitario_ref": 946.05,
 "precio_interior": 778.29,
 "precio_ciudad": 946.05,
 "descuento_ciudad": -167.76,
-"imagen": "/productos/limp_mopa_0098_mopa_completa_profesional_24_plg_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_mopa_0098_mopa_completa_profesional_24_plg_2.jpg"
 },
 {
 "codigo": "LIMP-SENA-0099",
 "producto": "SEÑALIZADOR DE PISO MOJADO",
-"unidades": 1,
+"unidades": 10,
 "precio_unitario": 1075.0,
 "precio_unitario_ref": 1075.0,
 "precio_interior": 872.35,
 "precio_ciudad": 1075.0,
 "descuento_ciudad": -202.65,
-"imagen": "/productos/limp_sena_0099_senalizador_de_piso_mojado_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_sena_0099_senalizador_de_piso_mojado_2.jpg"
 },
 {
 "codigo": "LIMP-ESCO-0100",
 "producto": "ESCOBA SUPER VENECIA",
-"unidades": 1,
+"unidades": 25,
 "precio_unitario": 913.31,
 "precio_unitario_ref": 913.31,
 "precio_interior": 754.41,
 "precio_ciudad": 913.31,
 "descuento_ciudad": -158.9,
-"imagen": "/productos/limp_esco_0100_escoba_super_venecia_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_esco_0100_escoba_super_venecia_2.jpg"
 },
 {
 "codigo": "LIMP-PADP-0101",
 "producto": "PAD/PULIDORA ROJO 20 plg",
-"unidades": 1,
+"unidades": 10,
 "precio_unitario": 1317.74,
 "precio_unitario_ref": 1317.74,
 "precio_interior": 1049.41,
 "precio_ciudad": 1317.74,
 "descuento_ciudad": -268.33,
-"imagen": "/productos/limp_padp_0101_pad_pulidora_rojo_20_plg_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_padp_0101_pad_pulidora_rojo_20_plg_2.jpg"
 },
 {
 "codigo": "LIMP-PADP-0102",
 "producto": "PAD/PULIDORA NEGRO 20 plg",
-"unidades": 1,
+"unidades": 10,
 "precio_unitario": 1317.74,
 "precio_unitario_ref": 1317.74,
 "precio_interior": 1049.41,
 "precio_ciudad": 1317.74,
 "descuento_ciudad": -268.33,
-"imagen": "/productos/limp_padp_0102_pad_pulidora_negro_20_plg_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_padp_0102_pad_pulidora_negro_20_plg_2.jpg"
 },
 {
 "codigo": "LIMP-PADP-0103",
 "producto": "PAD/PULIDORA BLANCO POLISH 20 PULG.",
-"unidades": 1,
+"unidades": 10,
 "precio_unitario": 1317.42,
 "precio_unitario_ref": 1317.42,
 "precio_interior": 1049.18,
 "precio_ciudad": 1317.42,
 "descuento_ciudad": -268.24,
-"imagen": "/productos/limp_padp_0103_pad_pulidora_blanco_polish_20_pulg_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_padp_0103_pad_pulidora_blanco_polish_20_pulg_2.jpg"
 },
 {
 "codigo": "LIMP-TOAL-0104",
 "producto": "TOALLAS DESINFECTANTES CLEAN EXPRESS",
-"unidades": 40,
+"unidades": 50,
 "precio_unitario": 987.9,
 "precio_unitario_ref": 987.9,
 "precio_interior": 808.82,
 "precio_ciudad": 987.9,
 "descuento_ciudad": -179.08,
-"imagen": "/productos/limp_toal_0104_toallas_desinfectantes_clean_express_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_toal_0104_toallas_desinfectantes_clean_express_2.jpg"
 },
 {
 "codigo": "LIMP-LIMP-0107",
 "producto": "LIMPIAVIDRIOS DON CLIN GALON",
-"unidades": 1,
+"unidades": 10,
 "precio_unitario": 838.71,
 "precio_unitario_ref": 838.71,
 "precio_interior": 700.0,
 "precio_ciudad": 838.71,
 "descuento_ciudad": -138.71,
-"imagen": "/productos/limp_limp_0107_limpiavidrios_don_clin_galon_3.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_limp_0107_limpiavidrios_don_clin_galon_3.jpg"
 },
 {
 "codigo": "LIMP-INSE-0108",
 "producto": "INSECTICIDA RAID MAX CUCARACHAS (DORADO) 400ml",
-"unidades": 1,
+"unidades": 10,
 "precio_unitario": 733.87,
 "precio_unitario_ref": 733.87,
 "precio_interior": 623.53,
 "precio_ciudad": 733.87,
 "descuento_ciudad": -110.34,
-"imagen": "/productos/limp_inse_0108_insecticida_raid_max_cucarachas_dorado_400ml_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_inse_0108_insecticida_raid_max_cucarachas_dorado_400ml_2.jpg"
 },
 {
 "codigo": "LIMP-INSE-0109",
 "producto": "INSECTICIDA RAID MAX ACCION TOTAL 400ml",
-"unidades": 1,
+"unidades": 10,
 "precio_unitario": 733.87,
 "precio_unitario_ref": 733.87,
 "precio_interior": 623.53,
 "precio_ciudad": 733.87,
 "descuento_ciudad": -110.34,
-"imagen": "/productos/limp_inse_0109_insecticida_raid_max_accion_total_400ml_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_inse_0109_insecticida_raid_max_accion_total_400ml_2.jpg"
 },
 {
 "codigo": "LIMP-INSE-0110",
 "producto": "INSECTICIDA BAYGON ULTRA VERDE 400ml",
-"unidades": 1,
+"unidades": 20,
 "precio_unitario": 1187.1,
 "precio_unitario_ref": 1187.1,
 "precio_interior": 954.12,
 "precio_ciudad": 1187.1,
 "descuento_ciudad": -232.98,
-"imagen": "/productos/limp_inse_0110_insecticida_baygon_ultra_verde_400ml_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_inse_0110_insecticida_baygon_ultra_verde_400ml_2.jpg"
 },
 {
 "codigo": "LIMP-INSE-0111",
 "producto": "INSECTICIDA RAID CASA Y JARDIN 400ml",
-"unidades": 1,
+"unidades": 10,
 "precio_unitario": 733.87,
 "precio_unitario_ref": 733.87,
 "precio_interior": 623.53,
 "precio_ciudad": 733.87,
 "descuento_ciudad": -110.34,
-"imagen": "/productos/limp_inse_0111_insecticida_raid_casa_y_jardin_400ml_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_inse_0111_insecticida_raid_casa_y_jardin_400ml_2.jpg"
 },
 {
 "codigo": "LIMP-CEBO-0112",
 "producto": "CEBO PARA CUCARACHAS COMBAT GEL 60gr",
-"unidades": 1,
+"unidades": 2,
 "precio_unitario": 806.45,
 "precio_unitario_ref": 806.45,
 "precio_interior": 676.47,
 "precio_ciudad": 806.45,
 "descuento_ciudad": -129.98,
-"imagen": "/productos/limp_cebo_0112_cebo_para_cucarachas_combat_gel_60gr_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_cebo_0112_cebo_para_cucarachas_combat_gel_60gr_2.jpg"
 },
 {
 "codigo": "LIMP-LAVA-0113",
 "producto": "LAVAPLATOS LIQUIDO AXION 400ml",
-"unidades": 1,
+"unidades": 50,
 "precio_unitario": 1661.29,
 "precio_unitario_ref": 1661.29,
 "precio_interior": 1300.0,
 "precio_ciudad": 1661.29,
 "descuento_ciudad": -361.29,
-"imagen": "/productos/limp_lava_0113_lavaplatos_liquido_axion_400ml_3.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_lava_0113_lavaplatos_liquido_axion_400ml_3.jpg"
 },
 {
 "codigo": "LIMP-LAVA-0114",
 "producto": "LAVAPLATOS EN PASTA AXION  1kg",
-"unidades": 1,
+"unidades": 25,
 "precio_unitario": 1149.19,
 "precio_unitario_ref": 1149.19,
 "precio_interior": 926.47,
 "precio_ciudad": 1149.19,
 "descuento_ciudad": -222.72,
-"imagen": "/productos/limp_lava_0114_lavaplatos_en_pasta_axion_1kg_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_lava_0114_lavaplatos_en_pasta_axion_1kg_2.jpg"
 },
 {
 "codigo": "LIMP-LAVA-0115",
 "producto": "LAVAPLATOS EN PASTA 425gr",
-"unidades": 1,
+"unidades": 25,
 "precio_unitario": 933.47,
 "precio_unitario_ref": 933.47,
 "precio_interior": 769.12,
 "precio_ciudad": 933.47,
 "descuento_ciudad": -164.35,
-"imagen": "/productos/limp_lava_0115_lavaplatos_en_pasta_425gr_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_lava_0115_lavaplatos_en_pasta_425gr_2.jpg"
 },
 {
 "codigo": "LIMP-LAVA-0116",
 "producto": "LAVAPLATOS EN PASTA AXION 850gr",
-"unidades": 1,
+"unidades": 50,
 "precio_unitario": 1552.42,
 "precio_unitario_ref": 1552.42,
 "precio_interior": 1220.59,
 "precio_ciudad": 1552.42,
 "descuento_ciudad": -331.83,
-"imagen": "/productos/limp_lava_0116_lavaplatos_en_pasta_axion_850gr_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_lava_0116_lavaplatos_en_pasta_axion_850gr_2.jpg"
 },
 {
 "codigo": "LIMP-LAVA-0117",
 "producto": "LAVAPLATOS LIQUIDO AXION 750ml",
-"unidades": 1,
+"unidades": 25,
 "precio_unitario": 1260.08,
 "precio_unitario_ref": 1260.08,
 "precio_interior": 1007.35,
 "precio_ciudad": 1260.08,
 "descuento_ciudad": -252.73,
-"imagen": "/productos/limp_lava_0117_lavaplatos_liquido_axion_750ml_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_lava_0117_lavaplatos_liquido_axion_750ml_2.jpg"
 },
 {
 "codigo": "LIMP-LAVA-0118",
 "producto": "LAVAPLATOS EN PASTA AXION 425gr",
-"unidades": 1,
+"unidades": 50,
 "precio_unitario": 1012.1,
 "precio_unitario_ref": 1012.1,
 "precio_interior": 826.47,
 "precio_ciudad": 1012.1,
 "descuento_ciudad": -185.63,
-"imagen": "/productos/limp_lava_0118_lavaplatos_en_pasta_axion_425gr_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_lava_0118_lavaplatos_en_pasta_axion_425gr_2.jpg"
 },
 {
 "codigo": "LIMP-LAVA-0119",
 "producto": "LAVAPLATOS LIQUIDO AXION 400ml",
-"unidades": 1,
+"unidades": 25,
 "precio_unitario": 1141.94,
 "precio_unitario_ref": 1141.94,
 "precio_interior": 921.18,
 "precio_ciudad": 1141.94,
 "descuento_ciudad": -220.76,
-"imagen": "/productos/limp_lava_0119_lavaplatos_liquido_axion_400ml_4.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_lava_0119_lavaplatos_liquido_axion_400ml_4.jpg"
 },
 {
 "codigo": "LIMP-LAVA-0120",
 "producto": "LAVAPLATOS LIQUIDO POLANCO GALON",
-"unidades": 1,
+"unidades": 10,
 "precio_unitario": 804.84,
 "precio_unitario_ref": 804.84,
 "precio_interior": 675.29,
 "precio_ciudad": 804.84,
 "descuento_ciudad": -129.55,
-"imagen": "/productos/limp_lava_0120_lavaplatos_liquido_polanco_galon_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_lava_0120_lavaplatos_liquido_polanco_galon_2.jpg"
 },
 {
 "codigo": "LIMP-LIMP-0121",
 "producto": "LIMPIADOR AJAX EN POLVO",
-"unidades": 1,
+"unidades": 25,
 "precio_unitario": 1159.27,
 "precio_unitario_ref": 1159.27,
 "precio_interior": 933.82,
 "precio_ciudad": 1159.27,
 "descuento_ciudad": -225.45,
-"imagen": "/productos/limp_limp_0121_limpiador_ajax_en_polvo_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_limp_0121_limpiador_ajax_en_polvo_2.png"
 },
 {
 "codigo": "LIMP-LIMP-0122",
 "producto": "LIMPIADOR LIQUIDO COCINAS MR MUSCULO 650 ml",
-"unidades": 1,
+"unidades": 10,
 "precio_unitario": 846.77,
 "precio_unitario_ref": 846.77,
 "precio_interior": 705.88,
 "precio_ciudad": 846.77,
 "descuento_ciudad": -140.89,
-"imagen": "/productos/limp_limp_0122_limpiador_liquido_cocinas_mr_musculo_650_ml_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_limp_0122_limpiador_liquido_cocinas_mr_musculo_650_ml_2.png"
 },
 {
 "codigo": "LIMP-LIMP-0123",
 "producto": "LIMPIADOR PLEDGE MULTISUPERFICIES SPRAY 650 ml",
-"unidades": 1,
+"unidades": 10,
 "precio_unitario": 969.35,
 "precio_unitario_ref": 969.35,
 "precio_interior": 795.29,
 "precio_ciudad": 969.35,
 "descuento_ciudad": -174.06,
-"imagen": "/productos/limp_limp_0123_limpiador_pledge_multisuperficies_spray_650_ml_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_limp_0123_limpiador_pledge_multisuperficies_spray_650_ml_2.png"
 },
 {
 "codigo": "LIMP-REPU-0124",
 "producto": "REPUESTO MR MUSCULO COCINA 500 ML",
-"unidades": 1,
+"unidades": 25,
 "precio_unitario": 1100.81,
 "precio_unitario_ref": 1100.81,
 "precio_interior": 891.18,
 "precio_ciudad": 1100.81,
 "descuento_ciudad": -209.63,
-"imagen": "/productos/limp_repu_0124_repuesto_mr_musculo_cocina_500_ml_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_repu_0124_repuesto_mr_musculo_cocina_500_ml_2.png"
 },
 {
 "codigo": "LIMP-LIMP-0125",
 "producto": "LIMPIAMUEBLES PLEDGE ORIGINAL 378 ml",
-"unidades": 1,
+"unidades": 10,
 "precio_unitario": 1036.29,
 "precio_unitario_ref": 1036.29,
 "precio_interior": 844.12,
 "precio_ciudad": 1036.29,
 "descuento_ciudad": -192.17,
-"imagen": "/productos/limp_limp_0125_limpiamuebles_pledge_original_378_ml_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_limp_0125_limpiamuebles_pledge_original_378_ml_2.png"
 },
 {
 "codigo": "LIMP-LIMP-0126",
 "producto": "LIMPIAVIDRIOS DON CLIN SPRAY 720ml",
-"unidades": 1,
+"unidades": 50,
 "precio_unitario": 1452.42,
 "precio_unitario_ref": 1452.42,
 "precio_interior": 1147.65,
 "precio_ciudad": 1452.42,
 "descuento_ciudad": -304.77,
-"imagen": "/productos/limp_limp_0126_limpiavidrios_don_clin_spray_720ml_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_limp_0126_limpiavidrios_don_clin_spray_720ml_2.png"
 },
 {
 "codigo": "LIMP-LIMP-0127",
 "producto": "LIMPIAMUEBLES ACEITE ROJO DON CLIN  720 ml",
-"unidades": 1,
+"unidades": 10,
 "precio_unitario": 820.97,
 "precio_unitario_ref": 820.97,
 "precio_interior": 687.06,
 "precio_ciudad": 820.97,
 "descuento_ciudad": -133.91,
-"imagen": "/productos/limp_limp_0127_limpiamuebles_aceite_rojo_don_clin_720_ml_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_limp_0127_limpiamuebles_aceite_rojo_don_clin_720_ml_2.png"
 },
 {
 "codigo": "LIMP-ACID-0128",
 "producto": "ACIDO MURIATICO GALON",
-"unidades": 1,
+"unidades": 10,
 "precio_unitario": 806.45,
 "precio_unitario_ref": 806.45,
 "precio_interior": 676.47,
 "precio_ciudad": 806.45,
 "descuento_ciudad": -129.98,
-"imagen": "/productos/limp_acid_0128_acido_muriatico_galon_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_acid_0128_acido_muriatico_galon_2.jpg"
 },
 {
 "codigo": "LIMP-LIMP-0129",
@@ -10549,447 +10549,447 @@
 "precio_interior": 588.24,
 "precio_ciudad": 685.48,
 "descuento_ciudad": -97.24,
-"imagen": "/productos/limp_limp_0129_limpiavidrios_samba_5_lts_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_limp_0129_limpiavidrios_samba_5_lts_2.jpg"
 },
 {
 "codigo": "LIMP-PLED-0130",
 "producto": "PLEDGE MULTISUPERFICIES REPUESTO 500 ML",
-"unidades": 1,
+"unidades": 25,
 "precio_unitario": 1250.0,
 "precio_unitario_ref": 1250.0,
 "precio_interior": 1000.0,
 "precio_ciudad": 1250.0,
 "descuento_ciudad": -250.0,
-"imagen": "/productos/limp_pled_0130_pledge_multisuperficies_repuesto_500_ml_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_pled_0130_pledge_multisuperficies_repuesto_500_ml_2.png"
 },
 {
 "codigo": "LIMP-LIMP-0131",
 "producto": "LIMPIAVIDRIOS DON CLIN GALON",
-"unidades": 1,
+"unidades": 10,
 "precio_unitario": 838.71,
 "precio_unitario_ref": 838.71,
 "precio_interior": 700.0,
 "precio_ciudad": 838.71,
 "descuento_ciudad": -138.71,
-"imagen": "/productos/limp_limp_0131_limpiavidrios_don_clin_galon_4.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_limp_0131_limpiavidrios_don_clin_galon_4.jpg"
 },
 {
 "codigo": "LIMP-REPU-0133",
 "producto": "REPUESTO MOPA PREMIUM 36&#8243;",
-"unidades": 1,
+"unidades": 5,
 "precio_unitario": 791.94,
 "precio_unitario_ref": 791.94,
 "precio_interior": 665.88,
 "precio_ciudad": 791.94,
 "descuento_ciudad": -126.06,
-"imagen": "/productos/limp_repu_0133_repuesto_mopa_premium_36_8243_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_repu_0133_repuesto_mopa_premium_36_8243_2.jpg"
 },
 {
 "codigo": "LIMP-LIMP-0134",
 "producto": "LIMPIADOR DE TELA COLOR BLANCO CON FRANJAS",
-"unidades": 1,
+"unidades": 100,
 "precio_unitario": 1532.26,
 "precio_unitario_ref": 1532.26,
 "precio_interior": 1205.88,
 "precio_ciudad": 1532.26,
 "descuento_ciudad": -326.38,
-"imagen": "/productos/limp_limp_0134_limpiador_de_tela_color_blanco_con_franjas_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_limp_0134_limpiador_de_tela_color_blanco_con_franjas_2.jpg"
 },
 {
 "codigo": "LIMP-PANO-0135",
 "producto": "PAÑO DE MICROFIBRA 40X40 cms",
-"unidades": 1,
+"unidades": 100,
 "precio_unitario": 967.74,
 "precio_unitario_ref": 967.74,
 "precio_interior": 794.12,
 "precio_ciudad": 967.74,
 "descuento_ciudad": -173.62,
-"imagen": "/productos/limp_pano_0135_pano_de_microfibra_40x40_cms_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_pano_0135_pano_de_microfibra_40x40_cms_2.jpg"
 },
 {
 "codigo": "LIMP-REPU-0136",
 "producto": "REPUESTO MOPA PREMIUM 24&#8243;",
-"unidades": 1,
+"unidades": 10,
 "precio_unitario": 1191.94,
 "precio_unitario_ref": 1191.94,
 "precio_interior": 957.65,
 "precio_ciudad": 1191.94,
 "descuento_ciudad": -234.29,
-"imagen": "/productos/limp_repu_0136_repuesto_mopa_premium_24_8243_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_repu_0136_repuesto_mopa_premium_24_8243_2.jpg"
 },
 {
 "codigo": "LIMP-MECH-0137",
 "producto": "MECHA PARA TRAPEAR 600 grs",
-"unidades": 1,
+"unidades": 25,
 "precio_unitario": 1139.11,
 "precio_unitario_ref": 1139.11,
 "precio_interior": 919.12,
 "precio_ciudad": 1139.11,
 "descuento_ciudad": -219.99,
-"imagen": "/productos/limp_mech_0137_mecha_para_trapear_600_grs_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_mech_0137_mecha_para_trapear_600_grs_2.jpg"
 },
 {
 "codigo": "LIMP-MECH-0138",
 "producto": "MECHA PARA TRAPEAR  400 grs",
-"unidades": 1,
+"unidades": 50,
 "precio_unitario": 1592.74,
 "precio_unitario_ref": 1592.74,
 "precio_interior": 1250.0,
 "precio_ciudad": 1592.74,
 "descuento_ciudad": -342.74,
-"imagen": "/productos/limp_mech_0138_mecha_para_trapear_400_grs_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_mech_0138_mecha_para_trapear_400_grs_2.jpg"
 },
 {
 "codigo": "LIMP-TOAL-0139",
 "producto": "TOALLA TRAPEADOR ALGODON DOBLE CON AGUJERO 75X38.5 cms",
-"unidades": 1,
+"unidades": 20,
 "precio_unitario": 1070.97,
 "precio_unitario_ref": 1070.97,
 "precio_interior": 869.41,
 "precio_ciudad": 1070.97,
 "descuento_ciudad": -201.56,
-"imagen": "/productos/limp_toal_0139_toalla_trapeador_algodon_doble_con_agujero_75x38_5_cms_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_toal_0139_toalla_trapeador_algodon_doble_con_agujero_75x38_5_cms_2.jpg"
 },
 {
 "codigo": "LIMP-TOAL-0140",
 "producto": "TOALLA TRAPEADOR CON AGUJERO MICROFIBRA 92X18.9 cms",
-"unidades": 1,
+"unidades": 25,
 "precio_unitario": 927.42,
 "precio_unitario_ref": 927.42,
 "precio_interior": 764.71,
 "precio_ciudad": 927.42,
 "descuento_ciudad": -162.71,
-"imagen": "/productos/limp_toal_0140_toalla_trapeador_con_agujero_microfibra_92x18_9_cms_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_toal_0140_toalla_trapeador_con_agujero_microfibra_92x18_9_cms_2.jpg"
 },
 {
 "codigo": "LIMP-HARP-0141",
 "producto": "HARPIC ANTIHONGOS CON CLORO 650 ML",
-"unidades": 1,
+"unidades": 10,
 "precio_unitario": 987.9,
 "precio_unitario_ref": 987.9,
 "precio_interior": 808.82,
 "precio_ciudad": 987.9,
 "descuento_ciudad": -179.08,
-"imagen": "/productos/limp_harp_0141_harpic_antihongos_con_cloro_650_ml_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_harp_0141_harpic_antihongos_con_cloro_650_ml_2.png"
 },
 {
 "codigo": "LIMP-MERC-0142",
 "producto": "MERCIL L-07",
-"unidades": 1,
+"unidades": 10,
 "precio_unitario": 1258.06,
 "precio_unitario_ref": 1258.06,
 "precio_interior": 1005.88,
 "precio_ciudad": 1258.06,
 "descuento_ciudad": -252.18,
-"imagen": "/productos/limp_merc_0142_mercil_l_07_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_merc_0142_mercil_l_07_2.jpg"
 },
 {
 "codigo": "LIMP-HARP-0143",
 "producto": "HARPIC REMOVEDOR DE SARRO 750ml",
-"unidades": 1,
+"unidades": 10,
 "precio_unitario": 1077.42,
 "precio_unitario_ref": 1077.42,
 "precio_interior": 874.12,
 "precio_ciudad": 1077.42,
 "descuento_ciudad": -203.3,
-"imagen": "/productos/limp_harp_0143_harpic_removedor_de_sarro_750ml_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_harp_0143_harpic_removedor_de_sarro_750ml_2.jpg"
 },
 {
 "codigo": "LIMP-PAST-0144",
 "producto": "PASTILLA AROMATIZANTE AROMID 50gr",
-"unidades": 1,
+"unidades": 100,
 "precio_unitario": 887.1,
 "precio_unitario_ref": 887.1,
 "precio_interior": 735.29,
 "precio_ciudad": 887.1,
 "descuento_ciudad": -151.81,
-"imagen": "/productos/limp_past_0144_pastilla_aromatizante_aromid_50gr_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_past_0144_pastilla_aromatizante_aromid_50gr_2.jpg"
 },
 {
 "codigo": "LIMP-APLI-0145",
 "producto": "APLICADOR +REPUESTO DISCOS ACTIVOS BRISA DEL MAR",
-"unidades": 1,
+"unidades": 10,
 "precio_unitario": 1320.97,
 "precio_unitario_ref": 1320.97,
 "precio_interior": 1051.76,
 "precio_ciudad": 1320.97,
 "descuento_ciudad": -269.21,
-"imagen": "/productos/limp_apli_0145_aplicador_repuesto_discos_activos_brisa_del_mar_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_apli_0145_aplicador_repuesto_discos_activos_brisa_del_mar_2.jpg"
 },
 {
 "codigo": "LIMP-PAST-0146",
 "producto": "PASTILLA PATO DUO PACK 40g C/U",
-"unidades": 1,
+"unidades": 10,
 "precio_unitario": 755.65,
 "precio_unitario_ref": 755.65,
 "precio_interior": 639.41,
 "precio_ciudad": 755.65,
 "descuento_ciudad": -116.24,
-"imagen": "/productos/limp_past_0146_pastilla_pato_duo_pack_40g_c_u_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_past_0146_pastilla_pato_duo_pack_40g_c_u_2.jpg"
 },
 {
 "codigo": "LIMP-REPU-0147",
 "producto": "REPUESTO PATO DISCOS ACTIVOS LIMA FRESCA 36ml",
-"unidades": 1,
+"unidades": 10,
 "precio_unitario": 1088.71,
 "precio_unitario_ref": 1088.71,
 "precio_interior": 882.35,
 "precio_ciudad": 1088.71,
 "descuento_ciudad": -206.36,
-"imagen": "/productos/limp_repu_0147_repuesto_pato_discos_activos_lima_fresca_36ml_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_repu_0147_repuesto_pato_discos_activos_lima_fresca_36ml_2.jpg"
 },
 {
 "codigo": "LIMP-TAPE-0148",
 "producto": "TAPETE ANTI SALPICADURAS STORM WIESE",
-"unidades": 1,
+"unidades": 25,
 "precio_unitario": 975.81,
 "precio_unitario_ref": 975.81,
 "precio_interior": 800.0,
 "precio_ciudad": 975.81,
 "descuento_ciudad": -175.81,
-"imagen": "/productos/limp_tape_0148_tapete_anti_salpicaduras_storm_wiese_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_tape_0148_tapete_anti_salpicaduras_storm_wiese_2.jpg"
 },
 {
 "codigo": "LIMP-TAPE-0149",
 "producto": "TAPETE CON CANASTA WIESE",
-"unidades": 1,
+"unidades": 25,
 "precio_unitario": 897.18,
 "precio_unitario_ref": 897.18,
 "precio_interior": 742.65,
 "precio_ciudad": 897.18,
 "descuento_ciudad": -154.53,
-"imagen": "/productos/limp_tape_0149_tapete_con_canasta_wiese_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_tape_0149_tapete_con_canasta_wiese_2.jpg"
 },
 {
 "codigo": "LIMP-REPU-0150",
 "producto": "REPUESTO PATO DISCOS ACTIVOS BRISA DE MAR 38ml",
-"unidades": 1,
+"unidades": 10,
 "precio_unitario": 1088.71,
 "precio_unitario_ref": 1088.71,
 "precio_interior": 882.35,
 "precio_ciudad": 1088.71,
 "descuento_ciudad": -206.36,
-"imagen": "/productos/limp_repu_0150_repuesto_pato_discos_activos_brisa_de_mar_38ml_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_repu_0150_repuesto_pato_discos_activos_brisa_de_mar_38ml_2.jpg"
 },
 {
 "codigo": "LIMP-APLI-0151",
 "producto": "APLICADOR +REPUESTO DISCOS ACTIVOS LIMA FRESCA",
-"unidades": 1,
+"unidades": 10,
 "precio_unitario": 1320.97,
 "precio_unitario_ref": 1320.97,
 "precio_interior": 1051.76,
 "precio_ciudad": 1320.97,
 "descuento_ciudad": -269.21,
-"imagen": "/productos/limp_apli_0151_aplicador_repuesto_discos_activos_lima_fresca_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_apli_0151_aplicador_repuesto_discos_activos_lima_fresca_2.jpg"
 },
 {
 "codigo": "LIMP-SACU-0152",
 "producto": "SACUDIDOR TELESCOPICO BORLA CON MANGO EXTENDIBLE  1.5 mts",
-"unidades": 1,
+"unidades": 3,
 "precio_unitario": 685.0,
 "precio_unitario_ref": 685.0,
 "precio_interior": 587.88,
 "precio_ciudad": 685.0,
 "descuento_ciudad": -97.12,
-"imagen": "/productos/limp_sacu_0152_sacudidor_telescopico_borla_con_mango_extendible_1_5_mts_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_sacu_0152_sacudidor_telescopico_borla_con_mango_extendible_1_5_mts_2.jpg"
 },
 {
 "codigo": "LIMP-SACU-0153",
 "producto": "SACUDIDOR TELESCOPICO GUSANO CON MANERAL EXTENDIBLE 1.5 mts",
-"unidades": 1,
+"unidades": 3,
 "precio_unitario": 685.0,
 "precio_unitario_ref": 685.0,
 "precio_interior": 587.88,
 "precio_ciudad": 685.0,
 "descuento_ciudad": -97.12,
-"imagen": "/productos/limp_sacu_0153_sacudidor_telescopico_gusano_con_maneral_extendible_1_5_mts_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_sacu_0153_sacudidor_telescopico_gusano_con_maneral_extendible_1_5_mts_2.jpg"
 },
 {
 "codigo": "LIMP-LIMP-0154",
 "producto": "LIMPIAVIDRIOS 9PLG C/MANGO EXTENDIBLE TONKITA",
-"unidades": 1,
+"unidades": 10,
 "precio_unitario": 1179.84,
 "precio_unitario_ref": 1179.84,
 "precio_interior": 948.82,
 "precio_ciudad": 1179.84,
 "descuento_ciudad": -231.02,
-"imagen": "/productos/limp_limp_0154_limpiavidrios_9plg_c_mango_extendible_tonkita_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/limp_limp_0154_limpiavidrios_9plg_c_mango_extendible_tonkita_2.jpg"
 },
 {
 "codigo": "PAPE-ALMO-0002",
 "producto": "ALMOHADILLA PARA PIZARRA POINTER",
-"unidades": 1,
+"unidades": 100,
 "precio_unitario": 1201.61,
 "precio_unitario_ref": 1201.61,
 "precio_interior": 964.71,
 "precio_ciudad": 1201.61,
 "descuento_ciudad": -236.9,
-"imagen": "/productos/pape_almo_0002_almohadilla_para_pizarra_pointer_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_almo_0002_almohadilla_para_pizarra_pointer_2.jpg"
 },
 {
 "codigo": "PAPE-ARCH-0004",
 "producto": "ARCHIVADOR CARTA",
-"unidades": 1,
+"unidades": 50,
 "precio_unitario": 1427.42,
 "precio_unitario_ref": 1427.42,
 "precio_interior": 1129.41,
 "precio_ciudad": 1427.42,
 "descuento_ciudad": -298.01,
-"imagen": "/productos/pape_arch_0004_archivador_carta_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_arch_0004_archivador_carta_2.jpg"
 },
 {
 "codigo": "PAPE-ARCH-0005",
 "producto": "ARCHIVADOR OFICIO",
-"unidades": 1,
+"unidades": 50,
 "precio_unitario": 1387.1,
 "precio_unitario_ref": 1387.1,
 "precio_interior": 1100.0,
 "precio_ciudad": 1387.1,
 "descuento_ciudad": -287.1,
-"imagen": "/productos/pape_arch_0005_archivador_oficio_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_arch_0005_archivador_oficio_2.jpg"
 },
 {
 "codigo": "PAPE-BATE-0011",
 "producto": "BATERIA POWERONE 9V",
-"unidades": 1,
+"unidades": 25,
 "precio_unitario": 1048.39,
 "precio_unitario_ref": 1048.39,
 "precio_interior": 852.94,
 "precio_ciudad": 1048.39,
 "descuento_ciudad": -195.45,
-"imagen": "/productos/pape_bate_0011_bateria_powerone_9v_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_bate_0011_bateria_powerone_9v_2.jpg"
 },
 {
 "codigo": "PAPE-BATE-0012",
 "producto": "BATERIA POWERONE AA x4",
-"unidades": 4,
+"unidades": 25,
 "precio_unitario": 1088.71,
 "precio_unitario_ref": 1088.71,
 "precio_interior": 882.35,
 "precio_ciudad": 1088.71,
 "descuento_ciudad": -206.36,
-"imagen": "/productos/pape_bate_0012_bateria_powerone_aa_x4_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_bate_0012_bateria_powerone_aa_x4_2.jpg"
 },
 {
 "codigo": "PAPE-BATE-0013",
 "producto": "BATERIA POWERONE AA x2",
-"unidades": 2,
+"unidades": 50,
 "precio_unitario": 1451.61,
 "precio_unitario_ref": 1451.61,
 "precio_interior": 1147.06,
 "precio_ciudad": 1451.61,
 "descuento_ciudad": -304.55,
-"imagen": "/productos/pape_bate_0013_bateria_powerone_aa_x2_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_bate_0013_bateria_powerone_aa_x2_2.jpg"
 },
 {
 "codigo": "PAPE-BATE-0017",
 "producto": "BATERIA POWERONE AAA x2",
-"unidades": 2,
+"unidades": 50,
 "precio_unitario": 1451.61,
 "precio_unitario_ref": 1451.61,
 "precio_interior": 1147.06,
 "precio_ciudad": 1451.61,
 "descuento_ciudad": -304.55,
-"imagen": "/productos/pape_bate_0017_bateria_powerone_aaa_x2_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_bate_0017_bateria_powerone_aaa_x2_2.jpg"
 },
 {
 "codigo": "PAPE-BATE-0018",
 "producto": "BATERIA POWERONE AAA x4",
-"unidades": 4,
+"unidades": 25,
 "precio_unitario": 1088.71,
 "precio_unitario_ref": 1088.71,
 "precio_interior": 882.35,
 "precio_ciudad": 1088.71,
 "descuento_ciudad": -206.36,
-"imagen": "/productos/pape_bate_0018_bateria_powerone_aaa_x4_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_bate_0018_bateria_powerone_aaa_x4_2.jpg"
 },
 {
 "codigo": "PAPE-BATE-0019",
 "producto": "BATERIA POWERONE TIPO C",
-"unidades": 2,
+"unidades": 10,
 "precio_unitario": 725.81,
 "precio_unitario_ref": 725.81,
 "precio_interior": 617.65,
 "precio_ciudad": 725.81,
 "descuento_ciudad": -108.16,
-"imagen": "/productos/pape_bate_0019_bateria_powerone_tipo_c_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_bate_0019_bateria_powerone_tipo_c_2.jpg"
 },
 {
 "codigo": "PAPE-BATE-0020",
 "producto": "BATERIA POWERONE TIPO D",
-"unidades": 2,
+"unidades": 10,
 "precio_unitario": 887.1,
 "precio_unitario_ref": 887.1,
 "precio_interior": 735.29,
 "precio_ciudad": 887.1,
 "descuento_ciudad": -151.81,
-"imagen": "/productos/pape_bate_0020_bateria_powerone_tipo_d_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_bate_0020_bateria_powerone_tipo_d_2.jpg"
 },
 {
 "codigo": "PAPE-PILA-0021",
 "producto": "PILAS PARA APARATO AUDITIVO HAB 10-6 VARTA",
-"unidades": 6,
+"unidades": 20,
 "precio_unitario": 1145.16,
 "precio_unitario_ref": 1145.16,
 "precio_interior": 923.53,
 "precio_ciudad": 1145.16,
 "descuento_ciudad": -221.63,
-"imagen": "/productos/pape_pila_0021_pilas_para_aparato_auditivo_hab_10_6_varta_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_pila_0021_pilas_para_aparato_auditivo_hab_10_6_varta_2.jpg"
 },
 {
 "codigo": "PAPE-PILA-0022",
 "producto": "PILAS PARA APARATO AUDITIVO HAB 13-6 VARTA",
-"unidades": 6,
+"unidades": 20,
 "precio_unitario": 1145.16,
 "precio_unitario_ref": 1145.16,
 "precio_interior": 923.53,
 "precio_ciudad": 1145.16,
 "descuento_ciudad": -221.63,
-"imagen": "/productos/pape_pila_0022_pilas_para_aparato_auditivo_hab_13_6_varta_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_pila_0022_pilas_para_aparato_auditivo_hab_13_6_varta_2.jpg"
 },
 {
 "codigo": "PAPE-PILA-0023",
 "producto": "PILAS PARA APARATO AUDITIVO HAB 312-6 VARTA",
-"unidades": 6,
+"unidades": 20,
 "precio_unitario": 1145.16,
 "precio_unitario_ref": 1145.16,
 "precio_interior": 923.53,
 "precio_ciudad": 1145.16,
 "descuento_ciudad": -221.63,
-"imagen": "/productos/pape_pila_0023_pilas_para_aparato_auditivo_hab_312_6_varta_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_pila_0023_pilas_para_aparato_auditivo_hab_312_6_varta_2.jpg"
 },
 {
 "codigo": "PAPE-BATE-0024",
 "producto": "BATERIA DE LITIO CR2016 VARTA",
-"unidades": 2,
+"unidades": 25,
 "precio_unitario": 1169.35,
 "precio_unitario_ref": 1169.35,
 "precio_interior": 941.18,
 "precio_ciudad": 1169.35,
 "descuento_ciudad": -228.17,
-"imagen": "/productos/pape_bate_0024_bateria_de_litio_cr2016_varta_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_bate_0024_bateria_de_litio_cr2016_varta_2.jpg"
 },
 {
 "codigo": "PAPE-BATE-0025",
 "producto": "BATERIA DE LITIO CR2025 VARTA",
-"unidades": 2,
+"unidades": 25,
 "precio_unitario": 1169.35,
 "precio_unitario_ref": 1169.35,
 "precio_interior": 941.18,
 "precio_ciudad": 1169.35,
 "descuento_ciudad": -228.17,
-"imagen": "/productos/pape_bate_0025_bateria_de_litio_cr2025_varta_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_bate_0025_bateria_de_litio_cr2025_varta_2.jpg"
 },
 {
 "codigo": "PAPE-BATE-0026",
 "producto": "BATERIA DE LITIO CR2032 VARTA",
-"unidades": 2,
+"unidades": 25,
 "precio_unitario": 1169.35,
 "precio_unitario_ref": 1169.35,
 "precio_interior": 941.18,
 "precio_ciudad": 1169.35,
 "descuento_ciudad": -228.17,
-"imagen": "/productos/pape_bate_0026_bateria_de_litio_cr2032_varta_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_bate_0026_bateria_de_litio_cr2032_varta_2.jpg"
 },
 {
 "codigo": "PAPE-CLIP-0027",
@@ -11000,7 +11000,7 @@
 "precio_interior": 1135.29,
 "precio_ciudad": 1435.48,
 "descuento_ciudad": -300.19,
-"imagen": "/productos/pape_clip_0027_clip_jumbo_de_colores_pointer_50mm_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_clip_0027_clip_jumbo_de_colores_pointer_50mm_2.jpg"
 },
 {
 "codigo": "PAPE-CLIP-0028",
@@ -11011,7 +11011,7 @@
 "precio_interior": 529.41,
 "precio_ciudad": 604.84,
 "descuento_ciudad": -75.43,
-"imagen": "/productos/pape_clip_0028_clip_standar_de_colores_pointer_33mm_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_clip_0028_clip_standar_de_colores_pointer_33mm_2.jpg"
 },
 {
 "codigo": "PAPE-CLIP-0029",
@@ -11022,7 +11022,7 @@
 "precio_interior": 500.0,
 "precio_ciudad": 564.52,
 "descuento_ciudad": -64.52,
-"imagen": "/productos/pape_clip_0029_clip_niquelado_standard_pointer_33mm_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_clip_0029_clip_niquelado_standard_pointer_33mm_2.jpg"
 },
 {
 "codigo": "PAPE-CLIP-0030",
@@ -11033,249 +11033,249 @@
 "precio_interior": 1076.47,
 "precio_ciudad": 1354.84,
 "descuento_ciudad": -278.37,
-"imagen": "/productos/pape_clip_0030_clip_niquelado_jumbo_pointer_50mm_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_clip_0030_clip_niquelado_jumbo_pointer_50mm_2.jpg"
 },
 {
 "codigo": "PAPE-PORT-0031",
 "producto": "PORTA CLIPS PLASTICO POINTER",
-"unidades": 1,
+"unidades": 100,
 "precio_unitario": 1048.39,
 "precio_unitario_ref": 1048.39,
 "precio_interior": 852.94,
 "precio_ciudad": 1048.39,
 "descuento_ciudad": -195.45,
-"imagen": "/productos/pape_port_0031_porta_clips_plastico_pointer_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_port_0031_porta_clips_plastico_pointer_2.jpg"
 },
 {
 "codigo": "PAPE-CORR-0032",
 "producto": "CORRECTOR LIQUIDO POINTER",
-"unidades": 1,
+"unidades": 100,
 "precio_unitario": 693.55,
 "precio_unitario_ref": 693.55,
 "precio_interior": 594.12,
 "precio_ciudad": 693.55,
 "descuento_ciudad": -99.43,
-"imagen": "/productos/pape_corr_0032_corrector_liquido_pointer_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_corr_0032_corrector_liquido_pointer_2.jpg"
 },
 {
 "codigo": "PAPE-CORR-0033",
 "producto": "CORRECTOR DE CINTA",
-"unidades": 1,
+"unidades": 50,
 "precio_unitario": 1350.81,
 "precio_unitario_ref": 1350.81,
 "precio_interior": 1073.53,
 "precio_ciudad": 1350.81,
 "descuento_ciudad": -277.28,
-"imagen": "/productos/pape_corr_0033_corrector_de_cinta_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_corr_0033_corrector_de_cinta_2.jpg"
 },
 {
 "codigo": "PAPE-CINT-0034",
 "producto": "CINTA MAGICA MILAN",
-"unidades": 1,
+"unidades": 50,
 "precio_unitario": 1407.26,
 "precio_unitario_ref": 1407.26,
 "precio_interior": 1114.71,
 "precio_ciudad": 1407.26,
 "descuento_ciudad": -292.55,
-"imagen": "/productos/pape_cint_0034_cinta_magica_milan_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_cint_0034_cinta_magica_milan_2.jpg"
 },
 {
 "codigo": "PAPE-CINT-0035",
 "producto": "CINTA DE EMPAQUE 2&#8243;",
-"unidades": 1,
+"unidades": 50,
 "precio_unitario": 1084.68,
 "precio_unitario_ref": 1084.68,
 "precio_interior": 879.41,
 "precio_ciudad": 1084.68,
 "descuento_ciudad": -205.27,
-"imagen": "/productos/pape_cint_0035_cinta_de_empaque_2_8243_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_cint_0035_cinta_de_empaque_2_8243_2.jpg"
 },
 {
 "codigo": "PAPE-TAPE-0036",
 "producto": "TAPE TRANSPARENTE POINTER",
-"unidades": 1,
+"unidades": 100,
 "precio_unitario": 596.77,
 "precio_unitario_ref": 596.77,
 "precio_interior": 523.53,
 "precio_ciudad": 596.77,
 "descuento_ciudad": -73.24,
-"imagen": "/productos/pape_tape_0036_tape_transparente_pointer_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_tape_0036_tape_transparente_pointer_2.jpg"
 },
 {
 "codigo": "PAPE-STRE-0037",
 "producto": "STRETCH FILM COLOR NEGRO",
-"unidades": 1,
+"unidades": 10,
 "precio_unitario": 1343.55,
 "precio_unitario_ref": 1343.55,
 "precio_interior": 1068.24,
 "precio_ciudad": 1343.55,
 "descuento_ciudad": -275.31,
-"imagen": "/productos/pape_stre_0037_stretch_film_color_negro_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_stre_0037_stretch_film_color_negro_2.jpg"
 },
 {
 "codigo": "PAPE-MASK-0038",
 "producto": "MASKING TAPE 2&#8243;",
-"unidades": 1,
+"unidades": 50,
 "precio_unitario": 887.1,
 "precio_unitario_ref": 887.1,
 "precio_interior": 735.29,
 "precio_ciudad": 887.1,
 "descuento_ciudad": -151.81,
-"imagen": "/productos/pape_mask_0038_masking_tape_2_8243_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_mask_0038_masking_tape_2_8243_2.jpg"
 },
 {
 "codigo": "PAPE-STRE-0039",
 "producto": "STRETCH FILM TRANSPARENTE 13m.",
-"unidades": 1,
+"unidades": 10,
 "precio_unitario": 903.23,
 "precio_unitario_ref": 903.23,
 "precio_interior": 747.06,
 "precio_ciudad": 903.23,
 "descuento_ciudad": -156.17,
-"imagen": "/productos/pape_stre_0039_stretch_film_transparente_13m_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_stre_0039_stretch_film_transparente_13m_2.jpg"
 },
 {
 "codigo": "PAPE-ENGR-0040",
 "producto": "ENGRAPADORA TIRA COMPLETA SWINGLINE NEGRA",
-"unidades": 1,
+"unidades": 5,
 "precio_unitario": 754.84,
 "precio_unitario_ref": 754.84,
 "precio_interior": 638.82,
 "precio_ciudad": 754.84,
 "descuento_ciudad": -116.02,
-"imagen": "/productos/pape_engr_0040_engrapadora_tira_completa_swingline_negra_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_engr_0040_engrapadora_tira_completa_swingline_negra_2.jpg"
 },
 {
 "codigo": "PAPE-GRAP-0041",
 "producto": "GRAPA STANDAR POINTER No. 26/6 (altura 6mm)",
-"unidades": 5000,
+"unidades": 100,
 "precio_unitario": 1524.19,
 "precio_unitario_ref": 1524.19,
 "precio_interior": 1200.0,
 "precio_ciudad": 1524.19,
 "descuento_ciudad": -324.19,
-"imagen": "/productos/pape_grap_0041_grapa_standar_pointer_no_26_6_altura_6mm_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_grap_0041_grapa_standar_pointer_no_26_6_altura_6mm_2.jpg"
 },
 {
 "codigo": "PAPE-CALC-0042",
 "producto": "CALCULADORA CASIO 8 DIGITOS",
-"unidades": 1,
+"unidades": 10,
 "precio_unitario": 1188.71,
 "precio_unitario_ref": 1188.71,
 "precio_interior": 955.29,
 "precio_ciudad": 1188.71,
 "descuento_ciudad": -233.42,
-"imagen": "/productos/pape_calc_0042_calculadora_casio_8_digitos_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_calc_0042_calculadora_casio_8_digitos_2.jpg"
 },
 {
 "codigo": "PAPE-SACA-0043",
 "producto": "SACAGRAPAS POINTER",
-"unidades": 1,
+"unidades": 100,
 "precio_unitario": 854.84,
 "precio_unitario_ref": 854.84,
 "precio_interior": 711.76,
 "precio_ciudad": 854.84,
 "descuento_ciudad": -143.08,
-"imagen": "/productos/pape_saca_0043_sacagrapas_pointer_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_saca_0043_sacagrapas_pointer_2.jpg"
 },
 {
 "codigo": "PAPE-PERF-0044",
 "producto": "PERFORADOR 20 HOJAS POINTER",
-"unidades": 1,
+"unidades": 25,
 "precio_unitario": 1266.13,
 "precio_unitario_ref": 1266.13,
 "precio_interior": 1011.76,
 "precio_ciudad": 1266.13,
 "descuento_ciudad": -254.37,
-"imagen": "/productos/pape_perf_0044_perforador_20_hojas_pointer_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_perf_0044_perforador_20_hojas_pointer_2.jpg"
 },
 {
 "codigo": "PAPE-CALC-0045",
 "producto": "CALCULADORA CASIO 12 DIGITOS",
-"unidades": 1,
+"unidades": 5,
 "precio_unitario": 746.77,
 "precio_unitario_ref": 746.77,
 "precio_interior": 632.94,
 "precio_ciudad": 746.77,
 "descuento_ciudad": -113.83,
-"imagen": "/productos/pape_calc_0045_calculadora_casio_12_digitos_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_calc_0045_calculadora_casio_12_digitos_2.jpg"
 },
 {
 "codigo": "PAPE-ENGR-0046",
 "producto": "ENGRAPADORA TIRA COMPLETA POINTER COLORES",
-"unidades": 1,
+"unidades": 20,
 "precio_unitario": 1237.1,
 "precio_unitario_ref": 1237.1,
 "precio_interior": 990.59,
 "precio_ciudad": 1237.1,
 "descuento_ciudad": -246.51,
-"imagen": "/productos/pape_engr_0046_engrapadora_tira_completa_pointer_colores_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_engr_0046_engrapadora_tira_completa_pointer_colores_2.jpg"
 },
 {
 "codigo": "PAPE-CUEN-0047",
 "producto": "CUENTA FACIL TACTO",
-"unidades": 1,
+"unidades": 100,
 "precio_unitario": 967.74,
 "precio_unitario_ref": 967.74,
 "precio_interior": 794.12,
 "precio_ciudad": 967.74,
 "descuento_ciudad": -173.62,
-"imagen": "/productos/pape_cuen_0047_cuenta_facil_tacto_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_cuen_0047_cuenta_facil_tacto_2.jpg"
 },
 {
 "codigo": "PAPE-SACA-0048",
 "producto": "SACAPUNTAS METALICO MILAN 2 AGUJEROS",
-"unidades": 1,
+"unidades": 100,
 "precio_unitario": 766.13,
 "precio_unitario_ref": 766.13,
 "precio_interior": 647.06,
 "precio_ciudad": 766.13,
 "descuento_ciudad": -119.07,
-"imagen": "/productos/pape_saca_0048_sacapuntas_metalico_milan_2_agujeros_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_saca_0048_sacapuntas_metalico_milan_2_agujeros_2.jpg"
 },
 {
 "codigo": "PAPE-SACA-0049",
 "producto": "SACAPUNTAS METALICO MILAN 1 AGUJERO",
-"unidades": 1,
+"unidades": 100,
 "precio_unitario": 467.74,
 "precio_unitario_ref": 467.74,
 "precio_interior": 429.41,
 "precio_ciudad": 467.74,
 "descuento_ciudad": -38.33,
-"imagen": "/productos/pape_saca_0049_sacapuntas_metalico_milan_1_agujero_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_saca_0049_sacapuntas_metalico_milan_1_agujero_2.jpg"
 },
 {
 "codigo": "PAPE-BORR-0050",
 "producto": "BORRADOR MILAN",
-"unidades": 1,
+"unidades": 500,
 "precio_unitario": 1290.32,
 "precio_unitario_ref": 1290.32,
 "precio_interior": 1029.41,
 "precio_ciudad": 1290.32,
 "descuento_ciudad": -260.91,
-"imagen": "/productos/pape_borr_0050_borrador_milan_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_borr_0050_borrador_milan_2.jpg"
 },
 {
 "codigo": "PAPE-PERF-0051",
 "producto": "PERFORADOR 12 HOJAS POINTER",
-"unidades": 1,
+"unidades": 25,
 "precio_unitario": 1004.03,
 "precio_unitario_ref": 1004.03,
 "precio_interior": 820.59,
 "precio_ciudad": 1004.03,
 "descuento_ciudad": -183.44,
-"imagen": "/productos/pape_perf_0051_perforador_12_hojas_pointer_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_perf_0051_perforador_12_hojas_pointer_2.jpg"
 },
 {
 "codigo": "PAPE-ENGR-0052",
 "producto": "ENGRAPADORA METALICA TIRA COMPLETA NEGRA POINTER ST1914",
-"unidades": 1,
+"unidades": 20,
 "precio_unitario": 1106.45,
 "precio_unitario_ref": 1106.45,
 "precio_interior": 895.29,
 "precio_ciudad": 1106.45,
 "descuento_ciudad": -211.16,
-"imagen": "/productos/pape_engr_0052_engrapadora_metalica_tira_completa_negra_pointer_st1914_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_engr_0052_engrapadora_metalica_tira_completa_negra_pointer_st1914_2.jpg"
 },
 {
 "codigo": "PAPE-FAST-0053",
@@ -11286,7 +11286,7 @@
 "precio_interior": 1088.24,
 "precio_ciudad": 1370.97,
 "descuento_ciudad": -282.73,
-"imagen": "/productos/pape_fast_0053_fasteners_metalico_pointer_80mm_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_fast_0053_fasteners_metalico_pointer_80mm_2.jpg"
 },
 {
 "codigo": "PAPE-FAST-0054",
@@ -11297,595 +11297,595 @@
 "precio_interior": 814.71,
 "precio_ciudad": 995.97,
 "descuento_ciudad": -181.26,
-"imagen": "/productos/pape_fast_0054_fasteners_plasticos_de_colores_80mm_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_fast_0054_fasteners_plasticos_de_colores_80mm_2.jpg"
 },
 {
 "codigo": "PAPE-FOLD-0055",
 "producto": "FOLDER MANILA CARTA",
-"unidades": 1,
+"unidades": 500,
 "precio_unitario": 564.52,
 "precio_unitario_ref": 564.52,
 "precio_interior": 500.0,
 "precio_ciudad": 564.52,
 "descuento_ciudad": -64.52,
-"imagen": "/productos/pape_fold_0055_folder_manila_carta_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_fold_0055_folder_manila_carta_2.jpg"
 },
 {
 "codigo": "PAPE-FOLD-0056",
 "producto": "FOLDER MANILA OFICIO",
-"unidades": 1,
+"unidades": 500,
 "precio_unitario": 645.16,
 "precio_unitario_ref": 645.16,
 "precio_interior": 558.82,
 "precio_ciudad": 645.16,
 "descuento_ciudad": -86.34,
-"imagen": "/productos/pape_fold_0056_folder_manila_oficio_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_fold_0056_folder_manila_oficio_2.jpg"
 },
 {
 "codigo": "PAPE-FOLD-0057",
 "producto": "FOLDER MANILA CARTA DE COLORES",
-"unidades": 1,
+"unidades": 500,
 "precio_unitario": 887.1,
 "precio_unitario_ref": 887.1,
 "precio_interior": 735.29,
 "precio_ciudad": 887.1,
 "descuento_ciudad": -151.81,
-"imagen": "/productos/pape_fold_0057_folder_manila_carta_de_colores_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_fold_0057_folder_manila_carta_de_colores_2.jpg"
 },
 {
 "codigo": "PAPE-FOLD-0058",
 "producto": "FOLDER MANILA OFICIO DE COLORES",
-"unidades": 1,
+"unidades": 500,
 "precio_unitario": 1370.97,
 "precio_unitario_ref": 1370.97,
 "precio_interior": 1088.24,
 "precio_ciudad": 1370.97,
 "descuento_ciudad": -282.73,
-"imagen": "/productos/pape_fold_0058_folder_manila_oficio_de_colores_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_fold_0058_folder_manila_oficio_de_colores_2.jpg"
 },
 {
 "codigo": "PAPE-PAPE-0059",
 "producto": "PAPEL FOTOCOPIA REPORT TAMAÑO CARTA",
-"unidades": 1,
+"unidades": 10,
 "precio_unitario": 1029.03,
 "precio_unitario_ref": 1029.03,
 "precio_interior": 838.82,
 "precio_ciudad": 1029.03,
 "descuento_ciudad": -190.21,
-"imagen": "/productos/pape_pape_0059_papel_fotocopia_report_tamano_carta_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_pape_0059_papel_fotocopia_report_tamano_carta_2.jpg"
 },
 {
 "codigo": "PAPE-PAPE-0060",
 "producto": "PAPEL FOTOCOPIA REPORT TAMAÑO OFICIO",
-"unidades": 1,
+"unidades": 10,
 "precio_unitario": 1096.77,
 "precio_unitario_ref": 1096.77,
 "precio_interior": 888.24,
 "precio_ciudad": 1096.77,
 "descuento_ciudad": -208.53,
-"imagen": "/productos/pape_pape_0060_papel_fotocopia_report_tamano_oficio_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_pape_0060_papel_fotocopia_report_tamano_oficio_2.jpg"
 },
 {
 "codigo": "PAPE-LAPI-0061",
 "producto": "LAPICERO PILOT PUNTO FINO AZUL",
-"unidades": 1,
+"unidades": 100,
 "precio_unitario": 1354.84,
 "precio_unitario_ref": 1354.84,
 "precio_interior": 1076.47,
 "precio_ciudad": 1354.84,
 "descuento_ciudad": -278.37,
-"imagen": "/productos/pape_lapi_0061_lapicero_pilot_punto_fino_azul_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_lapi_0061_lapicero_pilot_punto_fino_azul_2.jpg"
 },
 {
 "codigo": "PAPE-LAPI-0062",
 "producto": "LAPICERO PILOT PUNTO FINO ROJO",
-"unidades": 1,
+"unidades": 100,
 "precio_unitario": 1354.84,
 "precio_unitario_ref": 1354.84,
 "precio_interior": 1076.47,
 "precio_ciudad": 1354.84,
 "descuento_ciudad": -278.37,
-"imagen": "/productos/pape_lapi_0062_lapicero_pilot_punto_fino_rojo_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_lapi_0062_lapicero_pilot_punto_fino_rojo_2.jpg"
 },
 {
 "codigo": "PAPE-LAPI-0063",
 "producto": "LAPICERO PILOT PUNTO FINO NEGRO",
-"unidades": 1,
+"unidades": 100,
 "precio_unitario": 1354.84,
 "precio_unitario_ref": 1354.84,
 "precio_interior": 1076.47,
 "precio_ciudad": 1354.84,
 "descuento_ciudad": -278.37,
-"imagen": "/productos/pape_lapi_0063_lapicero_pilot_punto_fino_negro_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_lapi_0063_lapicero_pilot_punto_fino_negro_2.jpg"
 },
 {
 "codigo": "PAPE-LAPI-0064",
 "producto": "LAPICERO BIC AZUL",
-"unidades": 1,
+"unidades": 500,
 "precio_unitario": 1491.94,
 "precio_unitario_ref": 1491.94,
 "precio_interior": 1176.47,
 "precio_ciudad": 1491.94,
 "descuento_ciudad": -315.47,
-"imagen": "/productos/pape_lapi_0064_lapicero_bic_azul_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_lapi_0064_lapicero_bic_azul_2.jpg"
 },
 {
 "codigo": "PAPE-LAPI-0065",
 "producto": "LAPICERO BIC ROJO",
-"unidades": 1,
+"unidades": 500,
 "precio_unitario": 1491.94,
 "precio_unitario_ref": 1491.94,
 "precio_interior": 1176.47,
 "precio_ciudad": 1491.94,
 "descuento_ciudad": -315.47,
-"imagen": "/productos/pape_lapi_0065_lapicero_bic_rojo_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_lapi_0065_lapicero_bic_rojo_2.jpg"
 },
 {
 "codigo": "PAPE-LAPI-0066",
 "producto": "LAPICERO BIC NEGRO",
-"unidades": 1,
+"unidades": 500,
 "precio_unitario": 1491.94,
 "precio_unitario_ref": 1491.94,
 "precio_interior": 1176.47,
 "precio_ciudad": 1491.94,
 "descuento_ciudad": -315.47,
-"imagen": "/productos/pape_lapi_0066_lapicero_bic_negro_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_lapi_0066_lapicero_bic_negro_2.jpg"
 },
 {
 "codigo": "PAPE-LAPI-0067",
 "producto": "LAPIZ MONGOL",
-"unidades": 1,
+"unidades": 500,
 "precio_unitario": 1693.55,
 "precio_unitario_ref": 1693.55,
 "precio_interior": 1323.53,
 "precio_ciudad": 1693.55,
 "descuento_ciudad": -370.02,
-"imagen": "/productos/pape_lapi_0067_lapiz_mongol_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_lapi_0067_lapiz_mongol_2.jpg"
 },
 {
 "codigo": "PAPE-LAPI-0068",
 "producto": "LAPIZ MILAN",
-"unidades": 1,
+"unidades": 500,
 "precio_unitario": 1411.29,
 "precio_unitario_ref": 1411.29,
 "precio_interior": 1117.65,
 "precio_ciudad": 1411.29,
 "descuento_ciudad": -293.64,
-"imagen": "/productos/pape_lapi_0068_lapiz_milan_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_lapi_0068_lapiz_milan_2.jpg"
 },
 {
 "codigo": "PAPE-GOMA-0069",
 "producto": "GOMA EN BARRA PRITT 42grs",
-"unidades": 1,
+"unidades": 25,
 "precio_unitario": 1256.05,
 "precio_unitario_ref": 1256.05,
 "precio_interior": 1004.41,
 "precio_ciudad": 1256.05,
 "descuento_ciudad": -251.64,
-"imagen": "/productos/pape_goma_0069_goma_en_barra_pritt_42grs_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_goma_0069_goma_en_barra_pritt_42grs_2.jpg"
 },
 {
 "codigo": "PAPE-GOMA-0070",
 "producto": "GOMA EN BARRA MILAN 21gr",
-"unidades": 1,
+"unidades": 100,
 "precio_unitario": 1137.1,
 "precio_unitario_ref": 1137.1,
 "precio_interior": 917.65,
 "precio_ciudad": 1137.1,
 "descuento_ciudad": -219.45,
-"imagen": "/productos/pape_goma_0070_goma_en_barra_milan_21gr_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_goma_0070_goma_en_barra_milan_21gr_2.jpg"
 },
 {
 "codigo": "PAPE-RESI-0071",
 "producto": "RESISTOL ADHESIVO MULTI-PROPOSITO",
-"unidades": 1,
+"unidades": 3,
 "precio_unitario": 632.26,
 "precio_unitario_ref": 632.26,
 "precio_interior": 549.41,
 "precio_ciudad": 632.26,
 "descuento_ciudad": -82.85,
-"imagen": "/productos/pape_resi_0071_resistol_adhesivo_multi_proposito_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_resi_0071_resistol_adhesivo_multi_proposito_2.jpg"
 },
 {
 "codigo": "PAPE-GOMA-0072",
 "producto": "GOMA EN BARRA PRITT 22grs",
-"unidades": 1,
+"unidades": 25,
 "precio_unitario": 897.18,
 "precio_unitario_ref": 897.18,
 "precio_interior": 742.65,
 "precio_ciudad": 897.18,
 "descuento_ciudad": -154.53,
-"imagen": "/productos/pape_goma_0072_goma_en_barra_pritt_22grs_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_goma_0072_goma_en_barra_pritt_22grs_2.jpg"
 },
 {
 "codigo": "PAPE-GOMA-0073",
 "producto": "GOMA EN BARRA MILAN 40gr",
-"unidades": 1,
+"unidades": 50,
 "precio_unitario": 1241.94,
 "precio_unitario_ref": 1241.94,
 "precio_interior": 994.12,
 "precio_ciudad": 1241.94,
 "descuento_ciudad": -247.82,
-"imagen": "/productos/pape_goma_0073_goma_en_barra_milan_40gr_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_goma_0073_goma_en_barra_milan_40gr_2.jpg"
 },
 {
 "codigo": "PAPE-TIJE-0074",
 "producto": "TIJERA POINTER 8.5",
-"unidades": 1,
+"unidades": 50,
 "precio_unitario": 1532.26,
 "precio_unitario_ref": 1532.26,
 "precio_interior": 1205.88,
 "precio_ciudad": 1532.26,
 "descuento_ciudad": -326.38,
-"imagen": "/productos/pape_tije_0074_tijera_pointer_8_5_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_tije_0074_tijera_pointer_8_5_2.jpg"
 },
 {
 "codigo": "PAPE-CUCH-0075",
 "producto": "CUCHILLA POINTER",
-"unidades": 1,
+"unidades": 100,
 "precio_unitario": 677.42,
 "precio_unitario_ref": 677.42,
 "precio_interior": 582.35,
 "precio_ciudad": 677.42,
 "descuento_ciudad": -95.07,
-"imagen": "/productos/pape_cuch_0075_cuchilla_pointer_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_cuch_0075_cuchilla_pointer_2.jpg"
 },
 {
 "codigo": "PAPE-REGL-0076",
 "producto": "REGLA DE ALUMINIO POINTER",
-"unidades": 1,
+"unidades": 100,
 "precio_unitario": 951.61,
 "precio_unitario_ref": 951.61,
 "precio_interior": 782.35,
 "precio_ciudad": 951.61,
 "descuento_ciudad": -169.26,
-"imagen": "/productos/pape_regl_0076_regla_de_aluminio_pointer_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_regl_0076_regla_de_aluminio_pointer_2.jpg"
 },
 {
 "codigo": "PAPE-REGL-0077",
 "producto": "REGLA TRANSPARENTE",
-"unidades": 1,
+"unidades": 500,
 "precio_unitario": 1290.32,
 "precio_unitario_ref": 1290.32,
 "precio_interior": 1029.41,
 "precio_ciudad": 1290.32,
 "descuento_ciudad": -260.91,
-"imagen": "/productos/pape_regl_0077_regla_transparente_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_regl_0077_regla_transparente_2.jpg"
 },
 {
 "codigo": "PAPE-MARC-0078",
 "producto": "MARCADOR PARA PIZARRA PUNTA REDONDA SCHNEIDER",
-"unidades": 1,
+"unidades": 100,
 "precio_unitario": 1270.97,
 "precio_unitario_ref": 1270.97,
 "precio_interior": 1015.29,
 "precio_ciudad": 1270.97,
 "descuento_ciudad": -255.68,
-"imagen": "/productos/pape_marc_0078_marcador_para_pizarra_punta_redonda_schneider_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_marc_0078_marcador_para_pizarra_punta_redonda_schneider_2.jpg"
 },
 {
 "codigo": "PAPE-MARC-0079",
 "producto": "MARCADOR PUNTA BISELADA PERMANENTE SCHNEIDER",
-"unidades": 1,
+"unidades": 100,
 "precio_unitario": 1080.65,
 "precio_unitario_ref": 1080.65,
 "precio_interior": 876.47,
 "precio_ciudad": 1080.65,
 "descuento_ciudad": -204.18,
-"imagen": "/productos/pape_marc_0079_marcador_punta_biselada_permanente_schneider_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_marc_0079_marcador_punta_biselada_permanente_schneider_2.jpg"
 },
 {
 "codigo": "PAPE-NOTA-0080",
 "producto": "NOTAS ADHESIVAS 3X3&#8243;",
-"unidades": 1,
+"unidades": 100,
 "precio_unitario": 1225.81,
 "precio_unitario_ref": 1225.81,
 "precio_interior": 982.35,
 "precio_ciudad": 1225.81,
 "descuento_ciudad": -243.46,
-"imagen": "/productos/pape_nota_0080_notas_adhesivas_3x3_8243_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_nota_0080_notas_adhesivas_3x3_8243_2.jpg"
 },
 {
 "codigo": "PAPE-NOTA-0081",
 "producto": "NOTAS ADHESIVAS 2X2&#8243;",
-"unidades": 1,
+"unidades": 50,
 "precio_unitario": 1008.06,
 "precio_unitario_ref": 1008.06,
 "precio_interior": 823.53,
 "precio_ciudad": 1008.06,
 "descuento_ciudad": -184.53,
-"imagen": "/productos/pape_nota_0081_notas_adhesivas_2x2_8243_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_nota_0081_notas_adhesivas_2x2_8243_2.jpg"
 },
 {
 "codigo": "PAPE-NOTA-0082",
 "producto": "NOTAS ADHESIVAS 3&#215;3&#8243; 6 COLORES",
-"unidades": 1,
+"unidades": 20,
 "precio_unitario": 1303.23,
 "precio_unitario_ref": 1303.23,
 "precio_interior": 1038.82,
 "precio_ciudad": 1303.23,
 "descuento_ciudad": -264.41,
-"imagen": "/productos/pape_nota_0082_notas_adhesivas_3_215_3_8243_6_colores_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_nota_0082_notas_adhesivas_3_215_3_8243_6_colores_2.jpg"
 },
 {
 "codigo": "PAPE-POST-0083",
 "producto": "POST IT NEON MILAN (BANDERITAS)",
-"unidades": 1,
+"unidades": 25,
 "precio_unitario": 927.42,
 "precio_unitario_ref": 927.42,
 "precio_interior": 764.71,
 "precio_ciudad": 927.42,
 "descuento_ciudad": -162.71,
-"imagen": "/productos/pape_post_0083_post_it_neon_milan_banderitas_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_post_0083_post_it_neon_milan_banderitas_2.jpg"
 },
 {
 "codigo": "PAPE-CUAD-0084",
 "producto": "Cuaderno Espiral Universitario",
-"unidades": 1,
+"unidades": 50,
 "precio_unitario": 1096.77,
 "precio_unitario_ref": 1096.77,
 "precio_interior": 888.24,
 "precio_ciudad": 1096.77,
 "descuento_ciudad": -208.53,
-"imagen": "/productos/pape_cuad_0084_cuaderno_espiral_universitario_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_cuad_0084_cuaderno_espiral_universitario_2.jpg"
 },
 {
 "codigo": "PAPE-LIBR-0085",
 "producto": "Libro de Actas",
-"unidades": 1,
+"unidades": 10,
 "precio_unitario": 729.84,
 "precio_unitario_ref": 729.84,
 "precio_interior": 620.59,
 "precio_ciudad": 729.84,
 "descuento_ciudad": -109.25,
-"imagen": "/productos/pape_libr_0085_libro_de_actas_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_libr_0085_libro_de_actas_2.jpg"
 },
 {
 "codigo": "PAPE-CUAD-0086",
 "producto": "Cuaderno Multimaterias",
-"unidades": 1,
+"unidades": 10,
 "precio_unitario": 887.1,
 "precio_unitario_ref": 887.1,
 "precio_interior": 735.29,
 "precio_ciudad": 887.1,
 "descuento_ciudad": -151.81,
-"imagen": "/productos/pape_cuad_0086_cuaderno_multimaterias_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_cuad_0086_cuaderno_multimaterias_2.jpg"
 },
 {
 "codigo": "PAPE-LIBR-0087",
 "producto": "Libro Empastado de Actas",
-"unidades": 1,
+"unidades": 10,
 "precio_unitario": 729.84,
 "precio_unitario_ref": 729.84,
 "precio_interior": 620.59,
 "precio_ciudad": 729.84,
 "descuento_ciudad": -109.25,
-"imagen": "/productos/pape_libr_0087_libro_empastado_de_actas_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_libr_0087_libro_empastado_de_actas_2.jpg"
 },
 {
 "codigo": "PAPE-RESA-0088",
 "producto": "RESALTADOR SCHNEIDER",
-"unidades": 1,
+"unidades": 100,
 "precio_unitario": 959.68,
 "precio_unitario_ref": 959.68,
 "precio_interior": 788.24,
 "precio_ciudad": 959.68,
 "descuento_ciudad": -171.44,
-"imagen": "/productos/pape_resa_0088_resaltador_schneider_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_resa_0088_resaltador_schneider_2.jpg"
 },
 {
 "codigo": "PAPE-FUND-0089",
 "producto": "FUNDA PROTECTORA CARTA",
-"unidades": 100,
+"unidades": 20,
 "precio_unitario": 1187.1,
 "precio_unitario_ref": 1187.1,
 "precio_interior": 954.12,
 "precio_ciudad": 1187.1,
 "descuento_ciudad": -232.98,
-"imagen": "/productos/pape_fund_0089_funda_protectora_carta_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_fund_0089_funda_protectora_carta_2.jpg"
 },
 {
 "codigo": "PAPE-FUND-0090",
 "producto": "FUNDA PROTECTORA OFICIO",
-"unidades": 100,
+"unidades": 20,
 "precio_unitario": 1300.0,
 "precio_unitario_ref": 1300.0,
 "precio_interior": 1036.47,
 "precio_ciudad": 1300.0,
 "descuento_ciudad": -263.53,
-"imagen": "/productos/pape_fund_0090_funda_protectora_oficio_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_fund_0090_funda_protectora_oficio_2.jpg"
 },
 {
 "codigo": "PAPE-SEPA-0091",
 "producto": "SEPARADORES CARTA COLORES",
-"unidades": 5,
+"unidades": 100,
 "precio_unitario": 1080.65,
 "precio_unitario_ref": 1080.65,
 "precio_interior": 876.47,
 "precio_ciudad": 1080.65,
 "descuento_ciudad": -204.18,
-"imagen": "/productos/pape_sepa_0091_separadores_carta_colores_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_sepa_0091_separadores_carta_colores_2.jpg"
 },
 {
 "codigo": "PAPE-SOBR-0092",
 "producto": "SOBRE MANILA 1/2 CARTA",
-"unidades": 1,
+"unidades": 500,
 "precio_unitario": 443.55,
 "precio_unitario_ref": 443.55,
 "precio_interior": 411.76,
 "precio_ciudad": 443.55,
 "descuento_ciudad": -31.79,
-"imagen": "/productos/pape_sobr_0092_sobre_manila_1_2_carta_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_sobr_0092_sobre_manila_1_2_carta_2.jpg"
 },
 {
 "codigo": "PAPE-SOBR-0093",
 "producto": "SOBRE MANILA 1/2 OFICIO",
-"unidades": 1,
+"unidades": 500,
 "precio_unitario": 564.52,
 "precio_unitario_ref": 564.52,
 "precio_interior": 500.0,
 "precio_ciudad": 564.52,
 "descuento_ciudad": -64.52,
-"imagen": "/productos/pape_sobr_0093_sobre_manila_1_2_oficio_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_sobr_0093_sobre_manila_1_2_oficio_2.jpg"
 },
 {
 "codigo": "PAPE-SOBR-0094",
 "producto": "SOBRE MANILA CARTA",
-"unidades": 1,
+"unidades": 500,
 "precio_unitario": 685.48,
 "precio_unitario_ref": 685.48,
 "precio_interior": 588.24,
 "precio_ciudad": 685.48,
 "descuento_ciudad": -97.24,
-"imagen": "/productos/pape_sobr_0094_sobre_manila_carta_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_sobr_0094_sobre_manila_carta_2.jpg"
 },
 {
 "codigo": "PAPE-SOBR-0095",
 "producto": "SOBRE MANILA OFICIO",
-"unidades": 1,
+"unidades": 500,
 "precio_unitario": 806.45,
 "precio_unitario_ref": 806.45,
 "precio_interior": 676.47,
 "precio_ciudad": 806.45,
 "descuento_ciudad": -129.98,
-"imagen": "/productos/pape_sobr_0095_sobre_manila_oficio_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_sobr_0095_sobre_manila_oficio_2.jpg"
 },
 {
 "codigo": "PAPE-SOBR-0096",
 "producto": "SOBRE MANILA EXTRA OFICIO",
-"unidades": 1,
+"unidades": 500,
 "precio_unitario": 854.84,
 "precio_unitario_ref": 854.84,
 "precio_interior": 711.76,
 "precio_ciudad": 854.84,
 "descuento_ciudad": -143.08,
-"imagen": "/productos/pape_sobr_0096_sobre_manila_extra_oficio_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_sobr_0096_sobre_manila_extra_oficio_2.jpg"
 },
 {
 "codigo": "PAPE-TABL-0097",
 "producto": "TABLA DE MADERA TAMAÑO CARTA 9X12.5&#8243;",
-"unidades": 1,
+"unidades": 50,
 "precio_unitario": 1387.1,
 "precio_unitario_ref": 1387.1,
 "precio_interior": 1100.0,
 "precio_ciudad": 1387.1,
 "descuento_ciudad": -287.1,
-"imagen": "/productos/pape_tabl_0097_tabla_de_madera_tamano_carta_9x12_5_8243_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_tabl_0097_tabla_de_madera_tamano_carta_9x12_5_8243_2.jpg"
 },
 {
 "codigo": "PAPE-TABL-0098",
 "producto": "TABLA DE ACRILICO TAMAÑO CARTA 9X12.5&#8243;",
-"unidades": 1,
+"unidades": 25,
 "precio_unitario": 1247.98,
 "precio_unitario_ref": 1247.98,
 "precio_interior": 998.53,
 "precio_ciudad": 1247.98,
 "descuento_ciudad": -249.45,
-"imagen": "/productos/pape_tabl_0098_tabla_de_acrilico_tamano_carta_9x12_5_8243_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/pape_tabl_0098_tabla_de_acrilico_tamano_carta_9x12_5_8243_2.jpg"
 },
 {
 "codigo": "GUAN-GUAN-0017",
 "producto": "GUANTE LATEX CONFORT NATURAL AMBIDERM TALLA L",
-"unidades": 100,
+"unidades": 10,
 "precio_unitario": 803.23,
 "precio_unitario_ref": 803.23,
 "precio_interior": 674.12,
 "precio_ciudad": 803.23,
 "descuento_ciudad": -129.11,
-"imagen": "/productos/guan_guan_0017_guante_latex_confort_natural_ambiderm_talla_l_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/guan_guan_0017_guante_latex_confort_natural_ambiderm_talla_l_2.jpg"
 },
 {
 "codigo": "GUAN-GUAN-0018",
 "producto": "GUANTE LATEX CONFORT NATURAL AMBIDERM TALLA M",
-"unidades": 100,
+"unidades": 10,
 "precio_unitario": 803.23,
 "precio_unitario_ref": 803.23,
 "precio_interior": 674.12,
 "precio_ciudad": 803.23,
 "descuento_ciudad": -129.11,
-"imagen": "/productos/guan_guan_0018_guante_latex_confort_natural_ambiderm_talla_m_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/guan_guan_0018_guante_latex_confort_natural_ambiderm_talla_m_2.jpg"
 },
 {
 "codigo": "GUAN-GUAN-0019",
 "producto": "GUANTE LATEX CONFORT NATURAL AMBIDERM TALLA S",
-"unidades": 100,
+"unidades": 10,
 "precio_unitario": 803.23,
 "precio_unitario_ref": 803.23,
 "precio_interior": 674.12,
 "precio_ciudad": 803.23,
 "descuento_ciudad": -129.11,
-"imagen": "/productos/guan_guan_0019_guante_latex_confort_natural_ambiderm_talla_s_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/guan_guan_0019_guante_latex_confort_natural_ambiderm_talla_s_2.jpg"
 },
 {
 "codigo": "GUAN-GUAN-0020",
 "producto": "GUANTE NITRILO FIHOMED TALLA M (AZUL)",
-"unidades": 100,
+"unidades": 10,
 "precio_unitario": 854.84,
 "precio_unitario_ref": 854.84,
 "precio_interior": 711.76,
 "precio_ciudad": 854.84,
 "descuento_ciudad": -143.08,
-"imagen": "/productos/guan_guan_0020_guante_nitrilo_fihomed_talla_m_azul_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/guan_guan_0020_guante_nitrilo_fihomed_talla_m_azul_2.jpg"
 },
 {
 "codigo": "GUAN-GUAN-0021",
 "producto": "GUANTE NITRILO FIHOMED TALLA L (AZUL)",
-"unidades": 100,
+"unidades": 10,
 "precio_unitario": 854.84,
 "precio_unitario_ref": 854.84,
 "precio_interior": 711.76,
 "precio_ciudad": 854.84,
 "descuento_ciudad": -143.08,
-"imagen": "/productos/guan_guan_0021_guante_nitrilo_fihomed_talla_l_azul_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/guan_guan_0021_guante_nitrilo_fihomed_talla_l_azul_2.jpg"
 },
 {
 "codigo": "GUAN-GUAN-0022",
 "producto": "GUANTE NITRILO NEGRO TALLA S FIHOMED",
-"unidades": 100,
+"unidades": 10,
 "precio_unitario": 961.29,
 "precio_unitario_ref": 961.29,
 "precio_interior": 789.41,
 "precio_ciudad": 961.29,
 "descuento_ciudad": -171.88,
-"imagen": "/productos/guan_guan_0022_guante_nitrilo_negro_talla_s_fihomed_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/guan_guan_0022_guante_nitrilo_negro_talla_s_fihomed_2.jpg"
 },
 {
 "codigo": "GUAN-GUAN-0023",
 "producto": "GUANTE NITRILO NEGRO TALLA L FIHOMED",
-"unidades": 100,
+"unidades": 10,
 "precio_unitario": 961.29,
 "precio_unitario_ref": 961.29,
 "precio_interior": 789.41,
 "precio_ciudad": 961.29,
 "descuento_ciudad": -171.88,
-"imagen": "/productos/guan_guan_0023_guante_nitrilo_negro_talla_l_fihomed_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/guan_guan_0023_guante_nitrilo_negro_talla_l_fihomed_2.jpg"
 },
 {
 "codigo": "GUAN-GUAN-0024",
 "producto": "GUANTE NITRILO NEGRO TALLA M FIHOMED",
-"unidades": 100,
+"unidades": 10,
 "precio_unitario": 961.29,
 "precio_unitario_ref": 961.29,
 "precio_interior": 789.41,
 "precio_ciudad": 961.29,
 "descuento_ciudad": -171.88,
-"imagen": "/productos/guan_guan_0024_guante_nitrilo_negro_talla_m_fihomed_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/guan_guan_0024_guante_nitrilo_negro_talla_m_fihomed_2.jpg"
 },
 {
 "codigo": "GUAN-GUAN-0025",
 "producto": "GUANTE NITRILO FIHOMED TALLA S (AZUL)",
-"unidades": 100,
+"unidades": 10,
 "precio_unitario": 854.84,
 "precio_unitario_ref": 854.84,
 "precio_interior": 711.76,
 "precio_ciudad": 854.84,
 "descuento_ciudad": -143.08,
-"imagen": "/productos/guan_guan_0025_guante_nitrilo_fihomed_talla_s_azul_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/guan_guan_0025_guante_nitrilo_fihomed_talla_s_azul_2.jpg"
 },
 {
 "codigo": "GUAN-GUAN-0029",
 "producto": "GUANTE NITRILO AMBIDERM TALLA S (NEGRO)",
-"unidades": 100,
+"unidades": 10,
 "precio_unitario": 879.03,
 "precio_unitario_ref": 879.03,
 "precio_interior": 729.41,
@@ -11896,7 +11896,7 @@
 {
 "codigo": "GUAN-GUAN-0030",
 "producto": "GUANTE NITRILO AMBIDERM TALLA M (NEGRO)",
-"unidades": 100,
+"unidades": 10,
 "precio_unitario": 879.03,
 "precio_unitario_ref": 879.03,
 "precio_interior": 729.41,
@@ -11907,7 +11907,7 @@
 {
 "codigo": "GUAN-GUAN-0031",
 "producto": "GUANTE NITRILO AMBIDERM TALLA L (NEGRO)",
-"unidades": 100,
+"unidades": 10,
 "precio_unitario": 879.03,
 "precio_unitario_ref": 879.03,
 "precio_interior": 729.41,
@@ -11918,46 +11918,46 @@
 {
 "codigo": "GUAN-GUAN-0032",
 "producto": "GUANTE POLIETILENO HERTEC",
-"unidades": 50,
+"unidades": 100,
 "precio_unitario": 1403.23,
 "precio_unitario_ref": 1403.23,
 "precio_interior": 1111.76,
 "precio_ciudad": 1403.23,
 "descuento_ciudad": -291.47,
-"imagen": "/productos/guan_guan_0032_guante_polietileno_hertec_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/guan_guan_0032_guante_polietileno_hertec_2.jpg"
 },
 {
 "codigo": "GUAN-GUAN-0033",
 "producto": "GUANTE QUIRURGICO AMBIDERM TALLA 7",
-"unidades": 50,
+"unidades": 2,
 "precio_unitario": 792.26,
 "precio_unitario_ref": 792.26,
 "precio_interior": 666.12,
 "precio_ciudad": 792.26,
 "descuento_ciudad": -126.14,
-"imagen": "/productos/guan_guan_0033_guante_quirurgico_ambiderm_talla_7_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/guan_guan_0033_guante_quirurgico_ambiderm_talla_7_2.jpg"
 },
 {
 "codigo": "GUAN-GUAN-0034",
 "producto": "GUANTE QUIRURGICO AMBIDERM TALLA 7.5",
-"unidades": 50,
+"unidades": 2,
 "precio_unitario": 792.26,
 "precio_unitario_ref": 792.26,
 "precio_interior": 666.12,
 "precio_ciudad": 792.26,
 "descuento_ciudad": -126.14,
-"imagen": "/productos/guan_guan_0034_guante_quirurgico_ambiderm_talla_7_5_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/guan_guan_0034_guante_quirurgico_ambiderm_talla_7_5_2.jpg"
 },
 {
 "codigo": "GUAN-GUAN-0035",
 "producto": "GUANTE QUIRURGICO AMBIDERM TALLA 8.5",
-"unidades": 50,
+"unidades": 2,
 "precio_unitario": 792.26,
 "precio_unitario_ref": 792.26,
 "precio_interior": 666.12,
 "precio_ciudad": 792.26,
 "descuento_ciudad": -126.14,
-"imagen": "/productos/guan_guan_0035_guante_quirurgico_ambiderm_talla_8_5_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/guan_guan_0035_guante_quirurgico_ambiderm_talla_8_5_2.jpg"
 },
 {
 "codigo": "GUAN-ROLL-0036",
@@ -11968,7 +11968,7 @@
 "precio_interior": 523.53,
 "precio_ciudad": 596.77,
 "descuento_ciudad": -73.24,
-"imagen": "/productos/guan_roll_0036_rollo_papel_kraft_36_8243_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/guan_roll_0036_rollo_papel_kraft_36_8243_2.jpg"
 },
 {
 "codigo": "GUAN-MASC-0037",
@@ -11979,293 +11979,293 @@
 "precio_interior": 1185.29,
 "precio_ciudad": 1504.03,
 "descuento_ciudad": -318.74,
-"imagen": "/productos/guan_masc_0037_mascarilla_3_pliegues_ambiderm_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/guan_masc_0037_mascarilla_3_pliegues_ambiderm_2.jpg"
 },
 {
 "codigo": "GUAN-PROT-0038",
 "producto": "PROTECTORES PARA SUDOR DE AXILAS SUDONT",
-"unidades": 14,
+"unidades": 20,
 "precio_unitario": 1209.68,
 "precio_unitario_ref": 1209.68,
 "precio_interior": 970.59,
 "precio_ciudad": 1209.68,
 "descuento_ciudad": -239.09,
-"imagen": "/productos/guan_prot_0038_protectores_para_sudor_de_axilas_sudont_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/guan_prot_0038_protectores_para_sudor_de_axilas_sudont_2.jpg"
 },
 {
 "codigo": "GUAN-ROLL-0039",
 "producto": "ROLLO PAPEL KRAFT 24&#8243;",
-"unidades": 1,
+"unidades": 2,
 "precio_unitario": 896.13,
 "precio_unitario_ref": 896.13,
 "precio_interior": 741.88,
 "precio_ciudad": 896.13,
 "descuento_ciudad": -154.25,
-"imagen": "/productos/guan_roll_0039_rollo_papel_kraft_24_8243_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/guan_roll_0039_rollo_papel_kraft_24_8243_2.jpg"
 },
 {
 "codigo": "GUAN-CUBR-0040",
 "producto": "CUBREZAPATO CON ATIDESLIZANTE AMBIDERM",
-"unidades": 50,
+"unidades": 10,
 "precio_unitario": 1020.16,
 "precio_unitario_ref": 1020.16,
 "precio_interior": 832.35,
 "precio_ciudad": 1020.16,
 "descuento_ciudad": -187.81,
-"imagen": "/productos/guan_cubr_0040_cubrezapato_con_atideslizante_ambiderm_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/guan_cubr_0040_cubrezapato_con_atideslizante_ambiderm_2.jpg"
 },
 {
 "codigo": "GUAN-REDE-0041",
 "producto": "REDECILLA COLOR BLANCO FIHOMED",
-"unidades": 100,
+"unidades": 10,
 "precio_unitario": 1169.35,
 "precio_unitario_ref": 1169.35,
 "precio_interior": 941.18,
 "precio_ciudad": 1169.35,
 "descuento_ciudad": -228.17,
-"imagen": "/productos/guan_rede_0041_redecilla_color_blanco_fihomed_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/guan_rede_0041_redecilla_color_blanco_fihomed_2.jpg"
 },
 {
 "codigo": "GUAN-REDE-0042",
 "producto": "REDECILLA COLOR NEGRO FIHOMED",
-"unidades": 100,
+"unidades": 10,
 "precio_unitario": 1169.35,
 "precio_unitario_ref": 1169.35,
 "precio_interior": 941.18,
 "precio_ciudad": 1169.35,
 "descuento_ciudad": -228.17,
-"imagen": "/productos/guan_rede_0042_redecilla_color_negro_fihomed_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/guan_rede_0042_redecilla_color_negro_fihomed_2.jpg"
 },
 {
 "codigo": "GUAN-COFI-0043",
 "producto": "COFIA BLANCA AMBIDERM",
-"unidades": 100,
+"unidades": 10,
 "precio_unitario": 1037.9,
 "precio_unitario_ref": 1037.9,
 "precio_interior": 845.29,
 "precio_ciudad": 1037.9,
 "descuento_ciudad": -192.61,
-"imagen": "/productos/guan_cofi_0043_cofia_blanca_ambiderm_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/guan_cofi_0043_cofia_blanca_ambiderm_2.jpg"
 },
 {
 "codigo": "GUAN-ROLL-0044",
 "producto": "ROLLO PAPEL KRAFT 18&#8243;",
-"unidades": 1,
+"unidades": 3,
 "precio_unitario": 951.85,
 "precio_unitario_ref": 951.85,
 "precio_interior": 782.53,
 "precio_ciudad": 951.85,
 "descuento_ciudad": -169.32,
-"imagen": "/productos/guan_roll_0044_rollo_papel_kraft_18_8243_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/guan_roll_0044_rollo_papel_kraft_18_8243_2.jpg"
 },
 {
 "codigo": "GUAN-GUAN-0045",
 "producto": "GUANTE VINYL LIGHT AMBIDERM TALLA S",
-"unidades": 100,
+"unidades": 20,
 "precio_unitario": 1096.77,
 "precio_unitario_ref": 1096.77,
 "precio_interior": 888.24,
 "precio_ciudad": 1096.77,
 "descuento_ciudad": -208.53,
-"imagen": "/productos/guan_guan_0045_guante_vinyl_light_ambiderm_talla_s_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/guan_guan_0045_guante_vinyl_light_ambiderm_talla_s_2.jpg"
 },
 {
 "codigo": "GUAN-GUAN-0046",
 "producto": "GUANTE VINYL LIGHT AMBIDERM TALLA M",
-"unidades": 100,
+"unidades": 20,
 "precio_unitario": 1096.77,
 "precio_unitario_ref": 1096.77,
 "precio_interior": 888.24,
 "precio_ciudad": 1096.77,
 "descuento_ciudad": -208.53,
-"imagen": "/productos/guan_guan_0046_guante_vinyl_light_ambiderm_talla_m_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/guan_guan_0046_guante_vinyl_light_ambiderm_talla_m_2.jpg"
 },
 {
 "codigo": "GUAN-GUAN-0047",
 "producto": "GUANTE VINYL LIGHT AMBIDERM TALLA L",
-"unidades": 100,
+"unidades": 20,
 "precio_unitario": 1096.77,
 "precio_unitario_ref": 1096.77,
 "precio_interior": 888.24,
 "precio_ciudad": 1096.77,
 "descuento_ciudad": -208.53,
-"imagen": "/productos/guan_guan_0047_guante_vinyl_light_ambiderm_talla_l_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/guan_guan_0047_guante_vinyl_light_ambiderm_talla_l_2.jpg"
 },
 {
 "codigo": "ALIM-NESC-0002",
 "producto": "NESCAFE CLASICO 200 grs",
-"unidades": 1,
+"unidades": 5,
 "precio_unitario": 830.65,
 "precio_unitario_ref": 830.65,
 "precio_interior": 694.12,
 "precio_ciudad": 830.65,
 "descuento_ciudad": -136.53,
-"imagen": "/productos/alim_nesc_0002_nescafe_clasico_200_grs_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_nesc_0002_nescafe_clasico_200_grs_2.png"
 },
 {
 "codigo": "ALIM-CREM-0003",
 "producto": "CREMORA BORDEN 22 onz",
-"unidades": 1,
+"unidades": 10,
 "precio_unitario": 1195.16,
 "precio_unitario_ref": 1195.16,
 "precio_interior": 960.0,
 "precio_ciudad": 1195.16,
 "descuento_ciudad": -235.16,
-"imagen": "/productos/alim_crem_0003_cremora_borden_22_onz_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_crem_0003_cremora_borden_22_onz_2.png"
 },
 {
 "codigo": "ALIM-CAFE-0004",
 "producto": "CAFE INCASA 250 grs.",
-"unidades": 1,
+"unidades": 5,
 "precio_unitario": 851.21,
 "precio_unitario_ref": 851.21,
 "precio_interior": 709.12,
 "precio_ciudad": 851.21,
 "descuento_ciudad": -142.09,
-"imagen": "/productos/alim_cafe_0004_cafe_incasa_250_grs_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_cafe_0004_cafe_incasa_250_grs_2.png"
 },
 {
 "codigo": "ALIM-LIPT-0007",
 "producto": "TE LIPTON ROSA JAMAICA",
-"unidades": 20,
+"unidades": 25,
 "precio_unitario": 1008.06,
 "precio_unitario_ref": 1008.06,
 "precio_interior": 823.53,
 "precio_ciudad": 1008.06,
 "descuento_ciudad": -184.53,
-"imagen": "/productos/alim_lipt_0007_te_lipton_rosa_jamaica_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_lipt_0007_te_lipton_rosa_jamaica_2.png"
 },
 {
 "codigo": "ALIM-LIPT-0008",
 "producto": "TE LIPTON NATURAL",
-"unidades": 100,
+"unidades": 10,
 "precio_unitario": 1169.35,
 "precio_unitario_ref": 1169.35,
 "precio_interior": 941.18,
 "precio_ciudad": 1169.35,
 "descuento_ciudad": -228.17,
-"imagen": "/productos/alim_lipt_0008_te_lipton_natural_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_lipt_0008_te_lipton_natural_2.png"
 },
 {
 "codigo": "ALIM-LIPT-0009",
 "producto": "TE LIPTON MANZANILLA",
-"unidades": 20,
+"unidades": 25,
 "precio_unitario": 987.9,
 "precio_unitario_ref": 987.9,
 "precio_interior": 808.82,
 "precio_ciudad": 987.9,
 "descuento_ciudad": -179.08,
-"imagen": "/productos/alim_lipt_0009_te_lipton_manzanilla_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_lipt_0009_te_lipton_manzanilla_2.png"
 },
 {
 "codigo": "ALIM-CAFE-0010",
 "producto": "CAFE CAFETALITO VERDE 350grs",
-"unidades": 1,
+"unidades": 10,
 "precio_unitario": 917.74,
 "precio_unitario_ref": 917.74,
 "precio_interior": 757.65,
 "precio_ciudad": 917.74,
 "descuento_ciudad": -160.09,
-"imagen": "/productos/alim_cafe_0010_cafe_cafetalito_verde_350grs_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_cafe_0010_cafe_cafetalito_verde_350grs_2.png"
 },
 {
 "codigo": "ALIM-CAFE-0011",
 "producto": "CAFE CAFETALITO AZUL 350grs",
-"unidades": 1,
+"unidades": 10,
 "precio_unitario": 829.84,
 "precio_unitario_ref": 829.84,
 "precio_interior": 693.53,
 "precio_ciudad": 829.84,
 "descuento_ciudad": -136.31,
-"imagen": "/productos/alim_cafe_0011_cafe_cafetalito_azul_350grs_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_cafe_0011_cafe_cafetalito_azul_350grs_2.png"
 },
 {
 "codigo": "ALIM-CREM-0012",
 "producto": "CREMORA BORDEN 35.3 onz",
-"unidades": 1,
+"unidades": 5,
 "precio_unitario": 727.82,
 "precio_unitario_ref": 727.82,
 "precio_interior": 619.12,
 "precio_ciudad": 727.82,
 "descuento_ciudad": -108.7,
-"imagen": "/productos/alim_crem_0012_cremora_borden_35_3_onz_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_crem_0012_cremora_borden_35_3_onz_2.png"
 },
 {
 "codigo": "ALIM-BIGE-0013",
 "producto": "TE BIGELOW LIMON JENGIBRE",
-"unidades": 18,
+"unidades": 20,
 "precio_unitario": 1283.87,
 "precio_unitario_ref": 1283.87,
 "precio_interior": 1024.71,
 "precio_ciudad": 1283.87,
 "descuento_ciudad": -259.16,
-"imagen": "/productos/alim_bige_0013_te_bigelow_limon_jengibre_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_bige_0013_te_bigelow_limon_jengibre_2.png"
 },
 {
 "codigo": "ALIM-SUPR-0014",
 "producto": "TE SUPREMO CANELA",
-"unidades": 20,
+"unidades": 50,
 "precio_unitario": 1681.45,
 "precio_unitario_ref": 1681.45,
 "precio_interior": 1314.71,
 "precio_ciudad": 1681.45,
 "descuento_ciudad": -366.74,
-"imagen": "/productos/alim_supr_0014_te_supremo_canela_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_supr_0014_te_supremo_canela_2.png"
 },
 {
 "codigo": "ALIM-SUPR-0015",
 "producto": "TE SUPREMO MANZANA CANELA",
-"unidades": 20,
+"unidades": 50,
 "precio_unitario": 1548.39,
 "precio_unitario_ref": 1548.39,
 "precio_interior": 1217.65,
 "precio_ciudad": 1548.39,
 "descuento_ciudad": -330.74,
-"imagen": "/productos/alim_supr_0015_te_supremo_manzana_canela_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_supr_0015_te_supremo_manzana_canela_2.png"
 },
 {
 "codigo": "ALIM-SUPR-0016",
 "producto": "TE SUPREMO SURTIDO",
-"unidades": 20,
+"unidades": 25,
 "precio_unitario": 963.71,
 "precio_unitario_ref": 963.71,
 "precio_interior": 791.18,
 "precio_ciudad": 963.71,
 "descuento_ciudad": -172.53,
-"imagen": "/productos/alim_supr_0016_te_supremo_surtido_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_supr_0016_te_supremo_surtido_2.png"
 },
 {
 "codigo": "ALIM-MAYA-0017",
 "producto": "TE MAYA PERICON",
-"unidades": 20,
+"unidades": 50,
 "precio_unitario": 1092.74,
 "precio_unitario_ref": 1092.74,
 "precio_interior": 885.29,
 "precio_ciudad": 1092.74,
 "descuento_ciudad": -207.45,
-"imagen": "/productos/alim_maya_0017_te_maya_pericon_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_maya_0017_te_maya_pericon_2.png"
 },
 {
 "codigo": "ALIM-DIGE-0018",
 "producto": "TE DIGESTIVO VIDA",
-"unidades": 20,
+"unidades": 50,
 "precio_unitario": 1568.55,
 "precio_unitario_ref": 1568.55,
 "precio_interior": 1232.35,
 "precio_ciudad": 1568.55,
 "descuento_ciudad": -336.2,
-"imagen": "/productos/alim_dige_0018_te_digestivo_vida_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_dige_0018_te_digestivo_vida_2.png"
 },
 {
 "codigo": "ALIM-MAYA-0020",
 "producto": "TE MAYA ROSA JAMAICA",
-"unidades": 20,
+"unidades": 50,
 "precio_unitario": 1379.03,
 "precio_unitario_ref": 1379.03,
 "precio_interior": 1094.12,
 "precio_ciudad": 1379.03,
 "descuento_ciudad": -284.91,
-"imagen": "/productos/alim_maya_0020_te_maya_rosa_jamaica_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_maya_0020_te_maya_rosa_jamaica_2.png"
 },
 {
 "codigo": "ALIM-BIGE-0021",
@@ -12276,7 +12276,7 @@
 "precio_interior": 902.35,
 "precio_ciudad": 1116.13,
 "descuento_ciudad": -213.78,
-"imagen": "/productos/alim_bige_0021_te_bigelow_hierbas_mezcla_de_menta_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_bige_0021_te_bigelow_hierbas_mezcla_de_menta_2.png"
 },
 {
 "codigo": "ALIM-BIGE-0022",
@@ -12287,161 +12287,161 @@
 "precio_interior": 902.35,
 "precio_ciudad": 1116.13,
 "descuento_ciudad": -213.78,
-"imagen": "/productos/alim_bige_0022_te_bigelow_perfect_peach_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_bige_0022_te_bigelow_perfect_peach_2.png"
 },
 {
 "codigo": "ALIM-MAYA-0023",
 "producto": "TE MAYA MANZANILLA",
-"unidades": 20,
+"unidades": 50,
 "precio_unitario": 1358.87,
 "precio_unitario_ref": 1358.87,
 "precio_interior": 1079.41,
 "precio_ciudad": 1358.87,
 "descuento_ciudad": -279.46,
-"imagen": "/productos/alim_maya_0023_te_maya_manzanilla_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_maya_0023_te_maya_manzanilla_2.png"
 },
 {
 "codigo": "ALIM-BIGE-0024",
 "producto": "TE BIGELOW SURTIDO DE HIERBAS",
-"unidades": 18,
+"unidades": 20,
 "precio_unitario": 1116.13,
 "precio_unitario_ref": 1116.13,
 "precio_interior": 902.35,
 "precio_ciudad": 1116.13,
 "descuento_ciudad": -213.78,
-"imagen": "/productos/alim_bige_0024_te_bigelow_surtido_de_hierbas_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_bige_0024_te_bigelow_surtido_de_hierbas_2.png"
 },
 {
 "codigo": "ALIM-MAYA-0025",
 "producto": "TE MAYA NEGRO",
-"unidades": 20,
+"unidades": 50,
 "precio_unitario": 1379.03,
 "precio_unitario_ref": 1379.03,
 "precio_interior": 1094.12,
 "precio_ciudad": 1379.03,
 "descuento_ciudad": -284.91,
-"imagen": "/productos/alim_maya_0025_te_maya_negro_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_maya_0025_te_maya_negro_2.png"
 },
 {
 "codigo": "ALIM-SUPR-0026",
 "producto": "TE SUPREMO VERDE SENCHA JAPONES",
-"unidades": 20,
+"unidades": 25,
 "precio_unitario": 1024.19,
 "precio_unitario_ref": 1024.19,
 "precio_interior": 835.29,
 "precio_ciudad": 1024.19,
 "descuento_ciudad": -188.9,
-"imagen": "/productos/alim_supr_0026_te_supremo_verde_sencha_japones_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_supr_0026_te_supremo_verde_sencha_japones_2.png"
 },
 {
 "codigo": "ALIM-SUPR-0027",
 "producto": "TE SUPREMO AMARETTO",
-"unidades": 20,
+"unidades": 25,
 "precio_unitario": 1051.61,
 "precio_unitario_ref": 1051.61,
 "precio_interior": 855.29,
 "precio_ciudad": 1051.61,
 "descuento_ciudad": -196.32,
-"imagen": "/productos/alim_supr_0027_te_supremo_amaretto_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_supr_0027_te_supremo_amaretto_2.png"
 },
 {
 "codigo": "ALIM-SUPR-0028",
 "producto": "TE SUPREMO TILO",
-"unidades": 20,
+"unidades": 50,
 "precio_unitario": 1544.35,
 "precio_unitario_ref": 1544.35,
 "precio_interior": 1214.71,
 "precio_ciudad": 1544.35,
 "descuento_ciudad": -329.64,
-"imagen": "/productos/alim_supr_0028_te_supremo_tilo_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_supr_0028_te_supremo_tilo_2.png"
 },
 {
 "codigo": "ALIM-CAFE-0029",
 "producto": "CAFE ALTURA CLASICO 5 lbs",
-"unidades": 1,
+"unidades": 2,
 "precio_unitario": 757.9,
 "precio_unitario_ref": 757.9,
 "precio_interior": 641.06,
 "precio_ciudad": 757.9,
 "descuento_ciudad": -116.84,
-"imagen": "/productos/alim_cafe_0029_cafe_altura_clasico_5_lbs_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_cafe_0029_cafe_altura_clasico_5_lbs_2.png"
 },
 {
 "codigo": "ALIM-CREM-0031",
 "producto": "CREMORA COFFE MATE 650 grs",
-"unidades": 1,
+"unidades": 10,
 "precio_unitario": 1198.39,
 "precio_unitario_ref": 1198.39,
 "precio_interior": 962.35,
 "precio_ciudad": 1198.39,
 "descuento_ciudad": -236.04,
-"imagen": "/productos/alim_crem_0031_cremora_coffe_mate_650_grs_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_crem_0031_cremora_coffe_mate_650_grs_2.png"
 },
 {
 "codigo": "ALIM-CAFE-0032",
 "producto": "CAFE LEON AZUL 400 grs",
-"unidades": 1,
+"unidades": 10,
 "precio_unitario": 1244.35,
 "precio_unitario_ref": 1244.35,
 "precio_interior": 995.88,
 "precio_ciudad": 1244.35,
 "descuento_ciudad": -248.47,
-"imagen": "/productos/alim_cafe_0032_cafe_leon_azul_400_grs_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_cafe_0032_cafe_leon_azul_400_grs_2.png"
 },
 {
 "codigo": "ALIM-MAYA-0033",
 "producto": "TE MAYA CANELA",
-"unidades": 20,
+"unidades": 50,
 "precio_unitario": 1379.03,
 "precio_unitario_ref": 1379.03,
 "precio_interior": 1094.12,
 "precio_ciudad": 1379.03,
 "descuento_ciudad": -284.91,
-"imagen": "/productos/alim_maya_0033_te_maya_canela_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_maya_0033_te_maya_canela_2.png"
 },
 {
 "codigo": "ALIM-SUPR-0034",
 "producto": "TE SUPREMO MANZANILLA",
-"unidades": 20,
+"unidades": 50,
 "precio_unitario": 1483.87,
 "precio_unitario_ref": 1483.87,
 "precio_interior": 1170.59,
 "precio_ciudad": 1483.87,
 "descuento_ciudad": -313.28,
-"imagen": "/productos/alim_supr_0034_te_supremo_manzanilla_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_supr_0034_te_supremo_manzanilla_2.png"
 },
 {
 "codigo": "ALIM-CREM-0035",
 "producto": "CREMORA POLL 400 grs.",
-"unidades": 1,
+"unidades": 20,
 "precio_unitario": 1306.45,
 "precio_unitario_ref": 1306.45,
 "precio_interior": 1041.18,
 "precio_ciudad": 1306.45,
 "descuento_ciudad": -265.27,
-"imagen": "/productos/alim_crem_0035_cremora_poll_400_grs_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_crem_0035_cremora_poll_400_grs_2.png"
 },
 {
 "codigo": "ALIM-BIGE-0036",
 "producto": "TE BIGELOW VERDE CLASICO",
-"unidades": 18,
+"unidades": 20,
 "precio_unitario": 1116.13,
 "precio_unitario_ref": 1116.13,
 "precio_interior": 902.35,
 "precio_ciudad": 1116.13,
 "descuento_ciudad": -213.78,
-"imagen": "/productos/alim_bige_0036_te_bigelow_verde_clasico_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_bige_0036_te_bigelow_verde_clasico_2.png"
 },
 {
 "codigo": "ALIM-LIPT-0037",
 "producto": "TE LIPTON NARANJA Y MARACUYA",
-"unidades": 20,
+"unidades": 25,
 "precio_unitario": 1276.21,
 "precio_unitario_ref": 1276.21,
 "precio_interior": 1019.12,
 "precio_ciudad": 1276.21,
 "descuento_ciudad": -257.09,
-"imagen": "/productos/alim_lipt_0037_te_lipton_naranja_y_maracuya_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_lipt_0037_te_lipton_naranja_y_maracuya_2.png"
 },
 {
 "codigo": "ALIM-LIPT-0038",
@@ -12452,62 +12452,62 @@
 "precio_interior": 872.94,
 "precio_ciudad": 1075.81,
 "descuento_ciudad": -202.87,
-"imagen": "/productos/alim_lipt_0038_te_lipton_menta_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_lipt_0038_te_lipton_menta_2.png"
 },
 {
 "codigo": "ALIM-LIPT-0040",
 "producto": "TÉ LIPTON MANZANILLA MIEL",
-"unidades": 20,
+"unidades": 25,
 "precio_unitario": 1241.94,
 "precio_unitario_ref": 1241.94,
 "precio_interior": 994.12,
 "precio_ciudad": 1241.94,
 "descuento_ciudad": -247.82,
-"imagen": "/productos/alim_lipt_0040_te_lipton_manzanilla_miel_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_lipt_0040_te_lipton_manzanilla_miel_2.png"
 },
 {
 "codigo": "ALIM-SUPR-0041",
 "producto": "TE SUPREMO VERDE LIMON",
-"unidades": 20,
+"unidades": 25,
 "precio_unitario": 1080.65,
 "precio_unitario_ref": 1080.65,
 "precio_interior": 876.47,
 "precio_ciudad": 1080.65,
 "descuento_ciudad": -204.18,
-"imagen": "/productos/alim_supr_0041_te_supremo_verde_limon_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_supr_0041_te_supremo_verde_limon_2.png"
 },
 {
 "codigo": "ALIM-SUPR-0042",
 "producto": "TE SUPREMO MANZANILLA MIEL",
-"unidades": 20,
+"unidades": 25,
 "precio_unitario": 1068.55,
 "precio_unitario_ref": 1068.55,
 "precio_interior": 867.65,
 "precio_ciudad": 1068.55,
 "descuento_ciudad": -200.9,
-"imagen": "/productos/alim_supr_0042_te_supremo_manzanilla_miel_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_supr_0042_te_supremo_manzanilla_miel_2.png"
 },
 {
 "codigo": "ALIM-HIND-0043",
 "producto": "TE HINDU VERDE",
-"unidades": 20,
+"unidades": 25,
 "precio_unitario": 1058.47,
 "precio_unitario_ref": 1058.47,
 "precio_interior": 860.29,
 "precio_ciudad": 1058.47,
 "descuento_ciudad": -198.18,
-"imagen": "/productos/alim_hind_0043_te_hindu_verde_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_hind_0043_te_hindu_verde_2.png"
 },
 {
 "codigo": "ALIM-FILT-0044",
 "producto": "FILTRO PARA CAFETERA MELLITA 100 uni",
-"unidades": 100,
+"unidades": 50,
 "precio_unitario": 1245.97,
 "precio_unitario_ref": 1245.97,
 "precio_interior": 997.06,
 "precio_ciudad": 1245.97,
 "descuento_ciudad": -248.91,
-"imagen": "/productos/alim_filt_0044_filtro_para_cafetera_mellita_100_uni_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_filt_0044_filtro_para_cafetera_mellita_100_uni_2.png"
 },
 {
 "codigo": "ALIM-LIPT-0045",
@@ -12518,7 +12518,7 @@
 "precio_interior": 1036.47,
 "precio_ciudad": 1300.0,
 "descuento_ciudad": -263.53,
-"imagen": "/productos/alim_lipt_0045_te_lipton_frutos_rojos_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_lipt_0045_te_lipton_frutos_rojos_2.png"
 },
 {
 "codigo": "ALIM-NESC-0046",
@@ -12529,51 +12529,51 @@
 "precio_interior": 623.53,
 "precio_ciudad": 733.87,
 "descuento_ciudad": -110.34,
-"imagen": "/productos/alim_nesc_0046_nescafe_clasico_1000_grs_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_nesc_0046_nescafe_clasico_1000_grs_2.png"
 },
 {
 "codigo": "ALIM-CAFE-0047",
 "producto": "CAFE INSTANTANEO MUSUN SUAVE 170 grs",
-"unidades": 1,
+"unidades": 10,
 "precio_unitario": 1017.74,
 "precio_unitario_ref": 1017.74,
 "precio_interior": 830.59,
 "precio_ciudad": 1017.74,
 "descuento_ciudad": -187.15,
-"imagen": "/productos/alim_cafe_0047_cafe_instantaneo_musun_suave_170_grs_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_cafe_0047_cafe_instantaneo_musun_suave_170_grs_2.png"
 },
 {
 "codigo": "ALIM-AZUC-0048",
 "producto": "AZÚCAR CAÑA REAL 2500 grs",
-"unidades": 1,
+"unidades": 25,
 "precio_unitario": 1114.92,
 "precio_unitario_ref": 1114.92,
 "precio_interior": 901.47,
 "precio_ciudad": 1114.92,
 "descuento_ciudad": -213.45,
-"imagen": "/productos/alim_azuc_0048_azucar_cana_real_2500_grs_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_azuc_0048_azucar_cana_real_2500_grs_2.png"
 },
 {
 "codigo": "ALIM-AZUC-0049",
 "producto": "AZÚCAR CAÑA REAL 25 lbs",
-"unidades": 1,
+"unidades": 3,
 "precio_unitario": 665.65,
 "precio_unitario_ref": 665.65,
 "precio_interior": 573.76,
 "precio_ciudad": 665.65,
 "descuento_ciudad": -91.89,
-"imagen": "/productos/alim_azuc_0049_azucar_cana_real_25_lbs_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_azuc_0049_azucar_cana_real_25_lbs_2.jpg"
 },
 {
 "codigo": "ALIM-AZUC-0050",
 "producto": "AZÚCAR CAÑA REAL 1 lb.",
-"unidades": 1,
+"unidades": 100,
 "precio_unitario": 1016.13,
 "precio_unitario_ref": 1016.13,
 "precio_interior": 829.41,
 "precio_ciudad": 1016.13,
 "descuento_ciudad": -186.72,
-"imagen": "/productos/alim_azuc_0050_azucar_cana_real_1_lb_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_azuc_0050_azucar_cana_real_1_lb_2.png"
 },
 {
 "codigo": "ALIM-AZUC-0051",
@@ -12584,226 +12584,226 @@
 "precio_interior": 778.59,
 "precio_ciudad": 946.45,
 "descuento_ciudad": -167.86,
-"imagen": "/productos/alim_azuc_0051_azucar_a_granel_quintal_100_lbs_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_azuc_0051_azucar_a_granel_quintal_100_lbs_2.jpg"
 },
 {
 "codigo": "ALIM-SABO-0052",
 "producto": "SABORIZANTE TORANI AMARETTO BOTELLA 750ML",
-"unidades": 1,
+"unidades": 3,
 "precio_unitario": 694.68,
 "precio_unitario_ref": 694.68,
 "precio_interior": 594.94,
 "precio_ciudad": 694.68,
 "descuento_ciudad": -99.74,
-"imagen": "/productos/alim_sabo_0052_saborizante_torani_amaretto_botella_750ml_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_sabo_0052_saborizante_torani_amaretto_botella_750ml_2.png"
 },
 {
 "codigo": "ALIM-AZUC-0054",
 "producto": "AZÚCAR MORENA DE CAÑA 2000 grs",
-"unidades": 1,
+"unidades": 25,
 "precio_unitario": 981.85,
 "precio_unitario_ref": 981.85,
 "precio_interior": 804.41,
 "precio_ciudad": 981.85,
 "descuento_ciudad": -177.44,
-"imagen": "/productos/alim_azuc_0054_azucar_morena_de_cana_2000_grs_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_azuc_0054_azucar_morena_de_cana_2000_grs_2.png"
 },
 {
 "codigo": "ALIM-SABO-0055",
 "producto": "SABORIZANTE TORANI CARAMELO BOTELLA 750ML",
-"unidades": 1,
+"unidades": 3,
 "precio_unitario": 694.68,
 "precio_unitario_ref": 694.68,
 "precio_interior": 594.94,
 "precio_ciudad": 694.68,
 "descuento_ciudad": -99.74,
-"imagen": "/productos/alim_sabo_0055_saborizante_torani_caramelo_botella_750ml_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_sabo_0055_saborizante_torani_caramelo_botella_750ml_2.png"
 },
 {
 "codigo": "ALIM-SABO-0056",
 "producto": "SABORIZANTE TORANI CREMA IRLANDESA BOTELLA 750ML",
-"unidades": 1,
+"unidades": 3,
 "precio_unitario": 694.68,
 "precio_unitario_ref": 694.68,
 "precio_interior": 594.94,
 "precio_ciudad": 694.68,
 "descuento_ciudad": -99.74,
-"imagen": "/productos/alim_sabo_0056_saborizante_torani_crema_irlandesa_botella_750ml_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_sabo_0056_saborizante_torani_crema_irlandesa_botella_750ml_2.png"
 },
 {
 "codigo": "ALIM-SABO-0057",
 "producto": "SABORIZANTE TORANI TIRAMISU BOTELLA 750ML",
-"unidades": 1,
+"unidades": 3,
 "precio_unitario": 694.68,
 "precio_unitario_ref": 694.68,
 "precio_interior": 594.94,
 "precio_ciudad": 694.68,
 "descuento_ciudad": -99.74,
-"imagen": "/productos/alim_sabo_0057_saborizante_torani_tiramisu_botella_750ml_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_sabo_0057_saborizante_torani_tiramisu_botella_750ml_2.png"
 },
 {
 "codigo": "ALIM-SABO-0058",
 "producto": "SABORIZANTE TORANI VAINILLA BOTELLA 750ML",
-"unidades": 1,
+"unidades": 3,
 "precio_unitario": 694.68,
 "precio_unitario_ref": 694.68,
 "precio_interior": 594.94,
 "precio_ciudad": 694.68,
 "descuento_ciudad": -99.74,
-"imagen": "/productos/alim_sabo_0058_saborizante_torani_vainilla_botella_750ml_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_sabo_0058_saborizante_torani_vainilla_botella_750ml_2.png"
 },
 {
 "codigo": "ALIM-CREM-0059",
 "producto": "CREMORA COFFE MATE PORCIONADA 4grs",
-"unidades": 200,
+"unidades": 3,
 "precio_unitario": 951.61,
 "precio_unitario_ref": 951.61,
 "precio_interior": 782.35,
 "precio_ciudad": 951.61,
 "descuento_ciudad": -169.26,
-"imagen": "/productos/alim_crem_0059_cremora_coffe_mate_porcionada_4grs_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_crem_0059_cremora_coffe_mate_porcionada_4grs_2.png"
 },
 {
 "codigo": "ALIM-AZUC-0061",
 "producto": "AZUCAR BLANCA PORCIONADA 7 grs",
-"unidades": 1000,
+"unidades": 3,
 "precio_unitario": 745.97,
 "precio_unitario_ref": 745.97,
 "precio_interior": 632.35,
 "precio_ciudad": 745.97,
 "descuento_ciudad": -113.62,
-"imagen": "/productos/alim_azuc_0061_azucar_blanca_porcionada_7_grs_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_azuc_0061_azucar_blanca_porcionada_7_grs_2.png"
 },
 {
 "codigo": "ALIM-STEV-0062",
 "producto": "STEVIA ENDULZANTE NATURAL PORCIONADA 1/400",
-"unidades": 400,
+"unidades": 2,
 "precio_unitario": 736.29,
 "precio_unitario_ref": 736.29,
 "precio_interior": 625.29,
 "precio_ciudad": 736.29,
 "descuento_ciudad": -111.0,
-"imagen": "/productos/alim_stev_0062_stevia_endulzante_natural_porcionada_1_400_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_stev_0062_stevia_endulzante_natural_porcionada_1_400_2.jpg"
 },
 {
 "codigo": "ALIM-CREM-0063",
 "producto": "CREMORA CREMOSO PORCIONADA 2.5 grs",
-"unidades": 1000,
+"unidades": 2,
 "precio_unitario": 846.77,
 "precio_unitario_ref": 846.77,
 "precio_interior": 705.88,
 "precio_ciudad": 846.77,
 "descuento_ciudad": -140.89,
-"imagen": "/productos/alim_crem_0063_cremora_cremoso_porcionada_2_5_grs_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_crem_0063_cremora_cremoso_porcionada_2_5_grs_2.png"
 },
 {
 "codigo": "ALIM-SAL-0064",
 "producto": "SAL PORCIONADA 1 gr",
-"unidades": 1000,
+"unidades": 10,
 "precio_unitario": 951.61,
 "precio_unitario_ref": 951.61,
 "precio_interior": 782.35,
 "precio_ciudad": 951.61,
 "descuento_ciudad": -169.26,
-"imagen": "/productos/alim_sal_0064_sal_porcionada_1_gr_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_sal_0064_sal_porcionada_1_gr_2.png"
 },
 {
 "codigo": "ALIM-CHIL-0065",
 "producto": "CHILE COBANERO PORCIONADO 0.5 grs",
-"unidades": 1000,
+"unidades": 3,
 "precio_unitario": 781.05,
 "precio_unitario_ref": 781.05,
 "precio_interior": 657.94,
 "precio_ciudad": 781.05,
 "descuento_ciudad": -123.11,
-"imagen": "/productos/alim_chil_0065_chile_cobanero_porcionado_0_5_grs_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_chil_0065_chile_cobanero_porcionado_0_5_grs_2.png"
 },
 {
 "codigo": "ALIM-PIMI-0066",
 "producto": "PIMIENTA NEGRA PORCIONADA 0.5 grs",
-"unidades": 1000,
+"unidades": 3,
 "precio_unitario": 755.65,
 "precio_unitario_ref": 755.65,
 "precio_interior": 639.41,
 "precio_ciudad": 755.65,
 "descuento_ciudad": -116.24,
-"imagen": "/productos/alim_pimi_0066_pimienta_negra_porcionada_0_5_grs_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_pimi_0066_pimienta_negra_porcionada_0_5_grs_2.png"
 },
 {
 "codigo": "ALIM-SPLE-0067",
 "producto": "SPLENDA ENDULZANTE NATURAL PORCIONADA",
-"unidades": 100,
+"unidades": 25,
 "precio_unitario": 1209.68,
 "precio_unitario_ref": 1209.68,
 "precio_interior": 970.59,
 "precio_ciudad": 1209.68,
 "descuento_ciudad": -239.09,
-"imagen": "/productos/alim_sple_0067_splenda_endulzante_natural_porcionada_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_sple_0067_splenda_endulzante_natural_porcionada_2.jpg"
 },
 {
 "codigo": "ALIM-AZUC-0068",
 "producto": "AZÚCAR MORENA PORCIONADA 6 grs",
-"unidades": 1000,
+"unidades": 3,
 "precio_unitario": 755.65,
 "precio_unitario_ref": 755.65,
 "precio_interior": 639.41,
 "precio_ciudad": 755.65,
 "descuento_ciudad": -116.24,
-"imagen": "/productos/alim_azuc_0068_azucar_morena_porcionada_6_grs_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_azuc_0068_azucar_morena_porcionada_6_grs_2.jpg"
 },
 {
 "codigo": "ALIM-SALS-0069",
 "producto": "SALSA SOYA KUNO",
-"unidades": 1,
+"unidades": 20,
 "precio_unitario": 1232.26,
 "precio_unitario_ref": 1232.26,
 "precio_interior": 987.06,
 "precio_ciudad": 1232.26,
 "descuento_ciudad": -245.2,
-"imagen": "/productos/alim_sals_0069_salsa_soya_kuno_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_sals_0069_salsa_soya_kuno_2.png"
 },
 {
 "codigo": "ALIM-VINA-0070",
 "producto": "VINAGRE SABOR MANZANA KUNO",
-"unidades": 1,
+"unidades": 50,
 "precio_unitario": 1516.13,
 "precio_unitario_ref": 1516.13,
 "precio_interior": 1194.12,
 "precio_ciudad": 1516.13,
 "descuento_ciudad": -322.01,
-"imagen": "/productos/alim_vina_0070_vinagre_sabor_manzana_kuno_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_vina_0070_vinagre_sabor_manzana_kuno_2.jpg"
 },
 {
 "codigo": "ALIM-VINA-0071",
 "producto": "VINAGRE BLANCO KUNO",
-"unidades": 1,
+"unidades": 50,
 "precio_unitario": 1516.13,
 "precio_unitario_ref": 1516.13,
 "precio_interior": 1194.12,
 "precio_ciudad": 1516.13,
 "descuento_ciudad": -322.01,
-"imagen": "/productos/alim_vina_0071_vinagre_blanco_kuno_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_vina_0071_vinagre_blanco_kuno_2.jpg"
 },
 {
 "codigo": "ALIM-SALS-0072",
 "producto": "SALSA INGLESA KUNO",
-"unidades": 1,
+"unidades": 25,
 "precio_unitario": 1253.63,
 "precio_unitario_ref": 1253.63,
 "precio_interior": 1002.65,
 "precio_ciudad": 1253.63,
 "descuento_ciudad": -250.98,
-"imagen": "/productos/alim_sals_0072_salsa_inglesa_kuno_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_sals_0072_salsa_inglesa_kuno_2.png"
 },
 {
 "codigo": "ALIM-VINA-0073",
 "producto": "VINAGRE OSCURO KUNO",
-"unidades": 1,
+"unidades": 50,
 "precio_unitario": 1516.13,
 "precio_unitario_ref": 1516.13,
 "precio_interior": 1194.12,
 "precio_ciudad": 1516.13,
 "descuento_ciudad": -322.01,
-"imagen": "/productos/alim_vina_0073_vinagre_oscuro_kuno_2.webp"
+"imagen": "https://res.cloudinary.com/dhew6sfwc/image/upload/alim_vina_0073_vinagre_oscuro_kuno_2.jpg"
 }
 ]
