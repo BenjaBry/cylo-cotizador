@@ -434,10 +434,10 @@ export default function Home() {
                 <span className="text-slate-500">Subtotal</span>
                 <span>Q{subtotal.toFixed(2)}</span>
               </div>
-              {discount > 0 && (
-                <div className="flex justify-between font-bold text-green-500">
-                  <span>Descuento</span>
-                  <span>- Q{discount.toFixed(2)}</span>
+              {Math.abs(discount) > 0.005 && (
+                <div className={`flex justify-between font-bold ${discount > 0 ? 'text-green-500' : 'text-amber-500'}`}>
+                  <span>{discount > 0 ? 'Descuento Ciudad' : 'Ajuste Ciudad'}</span>
+                  <span>{discount > 0 ? '-' : '+'} Q{Math.abs(discount).toFixed(2)}</span>
                 </div>
               )}
               {iva > 0 && (
