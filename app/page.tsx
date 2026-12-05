@@ -948,18 +948,23 @@ export default function Home() {
               </div>
             </div>
 
-            <button 
-              onClick={() => {
-                setSheetOpen(false);
-                setShowPreviewModal(true);
-                generarCheckout();
-              }}
-              disabled={cart.length === 0}
-              className="w-full py-3 sm:py-2.5 bg-indigo-600 hover:bg-indigo-500 disabled:bg-slate-500 disabled:opacity-50 text-white font-black rounded-xl shadow-lg shadow-indigo-500/30 flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
-            >
-              <FileDown className="w-5 h-5" />
-              Ver Vista Previa y Exportar PDF
-            </button>
+            {/* En celular ya hay un botón arriba ("Ver PDF ..."),
+                así que aquí solo lo dejamos para escritorio para no robar altura
+                al listado de productos. */}
+            {isDesktop && (
+              <button 
+                onClick={() => {
+                  setSheetOpen(false);
+                  setShowPreviewModal(true);
+                  generarCheckout();
+                }}
+                disabled={cart.length === 0}
+                className="w-full py-3 sm:py-2.5 bg-indigo-600 hover:bg-indigo-500 disabled:bg-slate-500 disabled:opacity-50 text-white font-black rounded-xl shadow-lg shadow-indigo-500/30 flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
+              >
+                <FileDown className="w-5 h-5" />
+                Ver Vista Previa y Exportar PDF
+              </button>
+            )}
           </div>
         </div>
       </div>
