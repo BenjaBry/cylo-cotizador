@@ -312,7 +312,12 @@ export const PdfTemplate: React.FC<PdfTemplateProps> = ({ client, cart, subtotal
                   Escanea el QR con la camara de tu celular para abrir el pago con tarjeta.
                 </p>
               </div>
-              <p className="mt-2 text-[6.5px] font-mono text-indigo-700 bg-white border border-indigo-100 rounded-lg px-2 py-2 leading-none whitespace-nowrap overflow-hidden">
+              {/* data-pdf-link: generatePDF dibuja este texto como texto real
+                  (seleccionable) y agrega un enlace clicable encima. */}
+              <p
+                data-pdf-link={paymentLink || 'https://app.recurrente.com/s/ac_x4al09jr/pagar/' + total.toFixed(2) + '/GTQ'}
+                className="mt-2 text-[7px] font-mono text-indigo-700 bg-white border border-indigo-100 rounded-lg px-2 py-1.5 leading-snug break-all select-all"
+              >
                 {paymentLink || 'https://app.recurrente.com/s/ac_x4al09jr/pagar/' + total.toFixed(2) + '/GTQ'}
               </p>
               <p className="text-[9px] text-slate-500 leading-relaxed mt-2 mb-2">

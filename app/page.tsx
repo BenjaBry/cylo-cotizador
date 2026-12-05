@@ -223,9 +223,9 @@ export default function Home() {
    * cliente vea el desglose (productos, IVA 5% y comision 5.25% + Q2).
    * Si la funcion no tiene la clave configurada, se usa el enlace dinamico.
    */
-  const generarCheckout = async () => {
-    if (cart.length === 0 || total <= 0) return;
-    if (payUrl && payForTotal === total) return;
+  const generarCheckout = async (): Promise<string | null> => {
+    if (cart.length === 0 || total <= 0) return payUrl || null;
+    if (payUrl && payForTotal === total) return payUrl;
     setPayLoading(true);
     setPayError('');
     // Recurrente limita cada cobro con tarjeta a Q25,000 en esta cuenta.
@@ -233,7 +233,7 @@ export default function Home() {
       setPayUrl('');
       setPayError('limite');
       setPayLoading(false);
-      return;
+      return null;
     }
     try {
       const items = cartExport.map(it => {
@@ -258,16 +258,42 @@ export default function Home() {
       if (data && data.checkout_url) {
         setPayUrl(data.checkout_url);
         setPayForTotal(total);
+        return data.checkout_url;
       } else {
         setPayUrl('');
         setPayError(data && data.error ? data.error : 'recurrente');
+        return null;
       }
     } catch (e) {
       setPayUrl('');
       setPayError('red');
+      return null;
     } finally {
       setPayLoading(false);
     }
+  };
+
+  /**
+   * Descarga el PDF asegurando que lleve el checkout con desglose. Si aun no
+   * existe, se genera aqui y se espera a que el template y el QR lo reflejen
+   * (el texto rasterizado no se puede parchear despues).
+   */
+  const descargarPDF = async () => {
+    showToast("Generando PDF Premium...");
+    if (!payUrl && total > 0 && total <= LIMITE_RECURRENTE) {
+      await generarCheckout();
+      for (let i = 0; i < 30; i++) {
+        const linkEl = document.querySelector('[data-pdf-link]');
+        const linkVal = linkEl ? linkEl.getAttribute('data-pdf-link') || '' : '';
+        const qrEl = document.querySelector(
+          '.pdf-section img[alt="QR del enlace de pago Recurrente"]'
+        ) as HTMLImageElement | null;
+        if (linkVal.includes('checkout-session') && qrEl && qrEl.src.startsWith('data:')) break;
+        await new Promise(resolve => setTimeout(resolve, 150));
+      }
+    }
+    await generatePDF('pdf-template', cotNumber);
+    setShowPreviewModal(false);
   };
 
   const cotNumber = useMemo(() => {
@@ -690,13 +716,7 @@ export default function Home() {
               <button onClick={() => setShowPreviewModal(false)} className="px-4 py-2 text-xs font-semibold text-slate-300 hover:text-white transition-colors">
                 Cancelar
               </button>
-              <button onClick={() => {
-                showToast("Generando PDF Premium...");
-                setTimeout(async () => {
-                  await generatePDF('pdf-template', cotNumber);
-                  setShowPreviewModal(false);
-                }, 100);
-              }} className="px-8 py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl shadow-lg shadow-indigo-500/30 flex items-center gap-2 transition-transform active:scale-95">
+              <button onClick={descargarPDF} className="px-8 py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl shadow-lg shadow-indigo-500/30 flex items-center gap-2 transition-transform active:scale-95">
                 <FileDown className="w-5 h-5" />
                 Confirmar y Descargar PDF
               </button>
