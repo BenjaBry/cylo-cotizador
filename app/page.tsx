@@ -128,6 +128,12 @@ export default function Home() {
   /** Zoom exacto de la vista previa del PDF (794px de ancho real). */
   const [pdfScale, setPdfScale] = useState(0.9);
 
+  // --- MOVIL CART (UX) ---
+  // Para que al agregar productos en el sheet se vea lo recién agregado.
+  const cartScrollRef = useRef<HTMLDivElement | null>(null);
+  const prevCartLenRef = useRef<number>(0);
+  const prevSheetOpenRef = useRef<boolean>(false);
+
   useEffect(() => {
     const mqXl = window.matchMedia('(min-width: 1280px)');
     const mqSm = window.matchMedia('(max-width: 639px)');
@@ -187,6 +193,46 @@ export default function Home() {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
+
+  // Cuando el sheet está abierto en móvil:
+  // - al abrir, nos vamos al final (más reciente)
+  // - al agregar nuevos ítems mientras está abierto, auto-scroll si el usuario
+  //   está cerca del inicio o del final.
+  useEffect(() => {
+    if (isDesktop) {
+      prevSheetOpenRef.current = sheetOpen;
+      prevCartLenRef.current = cart.length;
+      return;
+    }
+    const el = cartScrollRef.current;
+    const prevSheetOpen = prevSheetOpenRef.current;
+    const prevCartLen = prevCartLenRef.current;
+    const openedNow = !prevSheetOpen && sheetOpen;
+    const cartIncreased = cart.length > prevCartLen;
+
+    prevSheetOpenRef.current = sheetOpen;
+    prevCartLenRef.current = cart.length;
+
+    if (!sheetOpen) return;
+    if (!el) return;
+    if (cart.length === 0) return;
+
+    const nearTop = el.scrollTop < 56;
+    const nearBottom = el.scrollTop + el.clientHeight >= el.scrollHeight - 56;
+
+    if (openedNow) {
+      requestAnimationFrame(() => {
+        el.scrollTop = el.scrollHeight;
+      });
+      return;
+    }
+
+    if (cartIncreased && (nearTop || nearBottom)) {
+      requestAnimationFrame(() => {
+        el.scrollTop = el.scrollHeight;
+      });
+    }
+  }, [cart.length, sheetOpen, isDesktop]);
 
   const productos: Producto[] = useMemo(() => {
     const catalogo = (productosData as any[]).map(p => ({
@@ -853,7 +899,7 @@ export default function Home() {
           )}
 
           {/* Cart Items */}
-          <div className="flex-1 min-h-0 overflow-auto px-2 py-1 sm:py-2 custom-scrollbar">
+          <div ref={cartScrollRef} className="flex-1 min-h-0 overflow-auto px-2 py-1 sm:py-2 custom-scrollbar">
             {cart.length === 0 ? (
               <div className="h-full flex flex-col items-center justify-center opacity-40">
                 <Search className="w-10 h-10 mb-2" />
