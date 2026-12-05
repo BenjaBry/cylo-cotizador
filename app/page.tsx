@@ -779,6 +779,8 @@ export default function Home() {
             zIndex: 40,
             width: isDesktop ? '450px' : '100%',
             flexShrink: isDesktop ? 0 : undefined,
+            // Altura definida para que el flex "reparta" bien la zona del carrito (overflow-auto).
+            height: isDesktop ? undefined : '86vh',
             maxHeight: isDesktop ? 'none' : '86vh',
             transform: (!isDesktop && !sheetOpen) ? 'translateY(110%)' : 'none',
             opacity: (!isDesktop && !sheetOpen) ? 0 : 1,
@@ -851,7 +853,7 @@ export default function Home() {
           )}
 
           {/* Cart Items */}
-          <div className="flex-1 overflow-auto px-2 py-2 custom-scrollbar">
+          <div className="flex-1 min-h-0 overflow-auto px-2 py-2 custom-scrollbar">
             {cart.length === 0 ? (
               <div className="h-full flex flex-col items-center justify-center opacity-40">
                 <Search className="w-10 h-10 mb-2" />
