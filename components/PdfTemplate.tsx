@@ -318,7 +318,8 @@ export const PdfTemplate: React.FC<PdfTemplateProps> = ({ client, cart, subtotal
               <p className="text-[9px] text-slate-500 leading-relaxed mt-2 mb-2">
                 Tambien puedes escribir el enlace completo. El checkout muestra el desglose:
                 productos comprados, IVA 5% (cuando aplica) y comision de pago en linea
-                <strong> 5.25% + Q2</strong>.
+                <strong> 5.25% + Q2</strong>. Por montos mayores a <strong>Q25,000</strong> el cobro
+                con tarjeta se coordina con CYLO (transferencia o ZIGI).
               </p>
               <p className="mt-auto text-[9px] text-slate-500 leading-relaxed">
                 Pago procesado por Recurrente. Al finalizar, envia tu comprobante al

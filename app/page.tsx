@@ -8,6 +8,9 @@ import { generatePDF } from '@/utils/generatePDF';
 import { PdfTemplate } from '@/components/PdfTemplate';
 
 // --- TYPES ---
+/** Tope por cobro con tarjeta en la cuenta de Recurrente (Q25,000). */
+const LIMITE_RECURRENTE = 25000;
+
 interface Producto {
   codigo: string;
   producto: string;
@@ -225,6 +228,13 @@ export default function Home() {
     if (payUrl && payForTotal === total) return;
     setPayLoading(true);
     setPayError('');
+    // Recurrente limita cada cobro con tarjeta a Q25,000 en esta cuenta.
+    if (total > LIMITE_RECURRENTE) {
+      setPayUrl('');
+      setPayError('limite');
+      setPayLoading(false);
+      return;
+    }
     try {
       const items = cartExport.map(it => {
         const netoLinea = Math.max(0.01, lineUnit(it) - (shippingType === 'ciudad' ? lineDiscount(it) : 0));
@@ -643,7 +653,13 @@ export default function Home() {
                 {!payLoading && payUrl && (
                   <span className="text-emerald-400">Checkout listo: productos + IVA + comisión 5.25% + Q2.</span>
                 )}
-                {!payLoading && !payUrl && payError && (
+                {!payLoading && !payUrl && payError === 'limite' && (
+                  <span className="text-amber-400">
+                    El total (Q{total.toFixed(2)}) supera el límite de Q25,000 por cobro con tarjeta de
+                    Recurrente. Cobra por ZIGI o transferencia, o pide ampliar el límite a Recurrente.
+                  </span>
+                )}
+                {!payLoading && !payUrl && payError && payError !== 'limite' && (
                   <span className="text-amber-400">
                     No se pudo generar el checkout con desglose ({payError}). Se usa el enlace de pago directo.
                   </span>
