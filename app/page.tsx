@@ -1,7 +1,7 @@
 'use client';
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import Image from 'next/image';
-import { Search, Plus, Trash2, FileDown, LogOut, Package, X, Moon, Sun, Filter, Save, MessageCircle, FileSpreadsheet } from 'lucide-react';
+import { Search, Plus, Trash2, FileDown, LogOut, Package, X, Moon, Sun, Filter, Save, MessageCircle, FileSpreadsheet, Copy } from 'lucide-react';
 import productosData from '@/data/productos.json';
 import ofertasData from '@/data/ofertas.json';
 import { generatePDF } from '@/utils/generatePDF';
@@ -193,6 +193,11 @@ export default function Home() {
   const iva = hasNit ? neto * 0.05 : 0;
   const total = neto + iva;
 
+  // Enlace dinamico de Recurrente con el total exacto de esta cotizacion.
+  const paymentLink = total > 0
+    ? `https://app.recurrente.com/s/ac_x4al09jr/pagar/${total.toFixed(2)}/GTQ`
+    : '';
+
   const cotNumber = useMemo(() => {
     const d = new Date();
     const dd = String(d.getDate()).padStart(2, '0');
@@ -240,6 +245,8 @@ export default function Home() {
       text += `\n*Subtotal (sin IVA): Q${neto.toFixed(2)}*\n*IVA (5%): Q${iva.toFixed(2)}*`;
     }
     text += `\n*TOTAL: Q${total.toFixed(2)}*\n\n*Envío:* GRATIS, incluido en todos los pedidos. ${shippingType === 'ciudad' ? 'Despacho en la capital' : 'Entrega en interior'}`;
+    text += `\n\n*Pago con tarjeta (Recurrente):*\n${paymentLink}`;
+    text += `\n\n*Pago con ZIGI:* escanea el QR incluido en el PDF de la cotización.`;
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
   };
 
@@ -560,12 +567,25 @@ export default function Home() {
                   total={total}
                   shippingType={shippingType}
                   cotNumber={cotNumber}
+                  paymentLink={paymentLink}
                 />
               </div>
             </div>
             
             {/* Footer Modal */}
             <div className="p-6 border-t border-slate-800 bg-slate-950 flex justify-end gap-4">
+              <button
+                onClick={() => {
+                  if (!paymentLink) return;
+                  if (navigator.clipboard) navigator.clipboard.writeText(paymentLink);
+                  showToast('Enlace de pago Recurrente copiado');
+                }}
+                className="px-5 py-3 font-semibold text-indigo-300 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-xl flex items-center gap-2 transition-colors"
+                title={paymentLink}
+              >
+                <Copy className="w-4 h-4" />
+                Copiar enlace Recurrente
+              </button>
               <button onClick={() => setShowPreviewModal(false)} className="px-6 py-3 font-semibold text-slate-300 hover:text-white transition-colors">
                 Cancelar
               </button>

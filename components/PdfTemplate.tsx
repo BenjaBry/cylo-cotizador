@@ -9,9 +9,11 @@ interface PdfTemplateProps {
   total: number;
   shippingType: 'ciudad' | 'interior';
   cotNumber: string;
+  /** Enlace dinamico de Recurrente con el total exacto de la cotizacion. */
+  paymentLink?: string;
 }
 
-export const PdfTemplate: React.FC<PdfTemplateProps> = ({ client, cart, subtotal, discount, iva, total, shippingType, cotNumber }) => {
+export const PdfTemplate: React.FC<PdfTemplateProps> = ({ client, cart, subtotal, discount, iva, total, shippingType, cotNumber, paymentLink }) => {
   const getCloudinaryUrl = (codigo: string, producto: string) => {
     const formattedCode = codigo.toLowerCase().replace(/-/g, '_');
     const formattedName = producto.toLowerCase()
@@ -232,6 +234,80 @@ export const PdfTemplate: React.FC<PdfTemplateProps> = ({ client, cart, subtotal
           </div>
         );
       })}
+
+      {/* PÁGINA DE FORMAS DE PAGO (siempre, despues de la cotizacion) */}
+      <div className="pdf-section w-[794px] h-[1123px] bg-white text-slate-800 font-sans mx-auto shadow-2xl flex flex-col relative overflow-hidden shrink-0">
+        <div className="bg-slate-900 text-white px-10 py-8 relative shrink-0">
+          <div className="absolute top-0 right-0 w-64 h-full bg-indigo-600 opacity-20 transform skew-x-12 translate-x-10"></div>
+          <div className="flex justify-between items-center relative z-10">
+            <div>
+              <h3 className="text-4xl font-black tracking-tighter mb-1">FORMAS DE PAGO</h3>
+              <h4 className="text-[10px] font-bold tracking-[0.3em] text-indigo-300">
+                PAGA TU COTIZACION DE FORMA SEGURA
+              </h4>
+            </div>
+            <div className="text-right">
+              <p className="text-[10px] uppercase tracking-widest text-slate-400">Cotizacion</p>
+              <p className="font-mono font-bold text-indigo-400 mt-1">{cotNumber}</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="px-10 py-9 flex-grow">
+          <div className="text-center pb-7 mb-7 border-b border-slate-200">
+            <p className="text-[10px] uppercase tracking-[0.3em] text-slate-400 font-bold">Total a pagar</p>
+            <p className="text-5xl font-black text-slate-900 mt-2">Q{total.toFixed(2)}</p>
+            <p className="text-[10px] text-slate-500 mt-2">
+              {iva > 0 ? 'Incluye IVA 5% · Envio gratis' : 'Envio gratis incluido'}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-6">
+            {/* Recurrente: enlace personalizado con el total */}
+            <div className="border border-slate-200 rounded-2xl p-6 flex flex-col bg-slate-50/60">
+              <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-indigo-500">Pago con tarjeta</p>
+              <h4 className="text-xl font-black text-slate-900 mt-1 mb-2">Recurrente</h4>
+              <p className="text-[11px] text-slate-600 leading-relaxed">
+                Abre este enlace (o escribelo en tu navegador) para pagar el total exacto con tarjeta de
+                credito o debito:
+              </p>
+              <p className="mt-3 mb-3 text-[9px] font-mono text-indigo-700 bg-white border border-indigo-100 rounded-lg p-3 leading-relaxed">
+                <span className="block">https://app.recurrente.com/s/ac_x4al09jr/pagar/</span>
+                <span className="block font-bold">{total.toFixed(2)}/GTQ</span>
+              </p>
+              <p className="mt-auto text-[9px] text-slate-500 leading-relaxed">
+                Pago procesado por Recurrente. Al finalizar, envia tu comprobante al
+                <span className="font-bold text-slate-700"> +502 4054-5591</span>.
+              </p>
+            </div>
+
+            {/* ZIGI: solo el QR */}
+            <div className="border border-slate-200 rounded-2xl p-6 flex flex-col items-center text-center bg-white">
+              <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-indigo-500">Pago con QR</p>
+              <h4 className="text-xl font-black text-slate-900 mt-1 mb-3">ZIGI · Banco Industrial</h4>
+              <div className="w-[210px] h-[210px] flex items-center justify-center">
+                <img src="/zigi-qr.png" alt="QR de ZIGI" className="max-h-full max-w-full object-contain" />
+              </div>
+              <p className="text-[10px] text-slate-600 leading-relaxed mt-3">
+                Escanea el QR con tu app <strong>Zigi</strong>. El monto es libre:
+                ingresa <strong>Q{total.toFixed(2)}</strong> y confirma.
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-7 bg-slate-50 border border-slate-200 rounded-xl px-5 py-3 text-[10px] text-slate-500 leading-relaxed">
+            <strong className="text-slate-700">Importante:</strong> el pedido entra en ruta despues de
+            confirmado el pago. Envia siempre tu comprobante al WhatsApp
+            <strong className="text-slate-700"> +502 4054-5591</strong> indicando tu nombre y el numero de
+            cotizacion <strong className="text-slate-700">{cotNumber}</strong>.
+          </div>
+        </div>
+
+        <div className="mt-auto bg-slate-900 text-white px-10 py-5 flex justify-between items-center text-[10px] shrink-0">
+          <span className="font-bold tracking-wider">CYLO GUATEMALA</span>
+          <span className="text-slate-300">Envio gratis · Factura disponible · +502 4054-5591</span>
+        </div>
+      </div>
 
       {/* RENDERIZADO DE PÁGINAS DEL ANEXO VISUAL */}
       {anexoChunks.length > 0 && anexoChunks.map((chunk, pageIndex) => (
