@@ -25,6 +25,9 @@ interface CartItem {
   producto: Producto;
   cantidad: number;
   unitPrice: number;
+  /** 'paq' = cantidad en presentaciones (precio por paquete);
+   *  'uds' = cantidad en unidades sueltas (precio unitario). */
+  modo?: 'paq' | 'uds';
 }
 
 export default function Home() {
@@ -151,20 +154,36 @@ export default function Home() {
 
   const getProductImage = (p: Producto) => p.imagen || getCloudinaryUrl(p.codigo, p.producto);
 
+  // --- PRECIOS POR LINEA (paquetes o unidades sueltas) ---
+  const freshOf = (item: CartItem): Producto =>
+    productos.find(p => p.codigo === item.producto.codigo) || item.producto;
+
+  /** Precio por presentacion vigente (interior). */
+  const presPrice = (item: CartItem) =>
+    freshOf(item).precio_interior || item.unitPrice;
+
+  /** Precio por cada unidad que se esta contando en la linea. */
+  const lineUnit = (item: CartItem) =>
+    item.modo === 'uds'
+      ? presPrice(item) / (freshOf(item).unidades || 1)
+      : presPrice(item);
+
+  /** Descuento ciudad por cada unidad contada en la linea. */
+  const lineDiscount = (item: CartItem) => {
+    const per = freshOf(item).descuento_ciudad || 0;
+    return item.modo === 'uds' ? per / (freshOf(item).unidades || 1) : per;
+  };
+
+  /** Cart con el precio unitario resuelto, para CSV/WhatsApp/PDF. */
+  const cartExport = cart.map(it => ({ ...it, unitPrice: lineUnit(it) }));
+
+
   // --- FINANCIAL CALCS ---
-  const subtotal = cart.reduce((sum, item) => {
-    const freshProduct = productos.find(p => p.codigo === item.producto.codigo) || item.producto;
-    const basePrice = freshProduct.precio_interior || item.unitPrice;
-    return sum + (basePrice * item.cantidad);
-  }, 0);
-  
+  const subtotal = cart.reduce((sum, item) => sum + (lineUnit(item) * item.cantidad), 0);
+
   let discount = 0;
   if (shippingType === 'ciudad') {
-    discount = cart.reduce((sum, item) => {
-      const freshProduct = productos.find(p => p.codigo === item.producto.codigo) || item.producto;
-      const discountPerUnit = freshProduct.descuento_ciudad || 0;
-      return sum + (discountPerUnit * item.cantidad);
-    }, 0);
+    discount = cart.reduce((sum, item) => sum + (lineDiscount(item) * item.cantidad), 0);
   }
 
   const neto = subtotal - discount;
@@ -192,9 +211,9 @@ export default function Home() {
     csv += `Tiempo de entrega:,"${client.deliveryTime || 'Inmediato'}"\n`;
     csv += `Tipo de envio:,"${shippingType === 'ciudad' ? 'Ciudad Capital' : 'Interior de la Republica'}"\n\n`;
 
-    csv += "Codigo,Producto,Cantidad,Precio Unitario,Subtotal\n";
-    cart.forEach(item => {
-      csv += `${item.producto.codigo},"${item.producto.producto}",${item.cantidad},Q${item.unitPrice.toFixed(2)},Q${(item.unitPrice * item.cantidad).toFixed(2)}\n`;
+    csv += "Codigo,Producto,Cantidad,Modo,Precio Unitario,Subtotal\n";
+    cartExport.forEach(item => {
+      csv += `${item.producto.codigo},"${item.producto.producto}",${item.cantidad},${item.modo === 'uds' ? 'unidades' : 'paquetes'},Q${item.unitPrice.toFixed(2)},Q${(item.unitPrice * item.cantidad).toFixed(2)}\n`;
     });
 
     csv += `\n,,,Subtotal (sin IVA):,Q${neto.toFixed(2)}\n`;
@@ -213,8 +232,8 @@ export default function Home() {
 
   const sendWhatsApp = () => {
     let text = `*CYLO GUATEMALA - Cotización ${cotNumber}*\n\n`;
-    cart.forEach(item => {
-      text += `• ${item.cantidad}x ${item.producto.codigo} - Q${(item.unitPrice * item.cantidad).toFixed(2)}\n`;
+    cartExport.forEach(item => {
+      text += `• ${item.cantidad} ${item.modo === 'uds' ? 'uds' : 'paq'} x ${item.producto.codigo} - Q${(item.unitPrice * item.cantidad).toFixed(2)}\n`;
     });
     if (iva > 0) {
       text += `\n*Subtotal (sin IVA): Q${neto.toFixed(2)}*\n*IVA (5%): Q${iva.toFixed(2)}*`;
@@ -343,7 +362,9 @@ export default function Home() {
                     </td>
                     <td className="px-4 py-2 font-bold text-right text-xs">
                       Q{p.precio_interior?.toFixed(2)}
-                      {p.esOferta && <span className="block text-[9px] font-normal opacity-60">c/u</span>}
+                      {p.esOferta
+                        ? <span className="block text-[9px] font-normal opacity-60">c/u</span>
+                        : <span className="block text-[9px] font-normal opacity-60">{(p.unidades || 1) > 1 ? 'por paq' : 'c/u'}</span>}
                     </td>
                     <td className="px-4 py-2 text-center">
                       <button 
@@ -404,18 +425,46 @@ export default function Home() {
                   <li key={idx} className={`flex gap-3 p-3 rounded-xl border relative group ${darkMode ? 'bg-slate-800/50 border-slate-700/50' : 'bg-white border-slate-100 shadow-sm'}`}>
                     <div className="flex-1 min-w-0">
                       <p className="font-semibold text-sm truncate" title={item.producto.producto}>{item.producto.producto}</p>
-                      <p className="text-[10px] opacity-60 font-mono mt-0.5">{item.producto.codigo}</p>
-                      <div className="flex items-center gap-2 mt-2">
+                      <p className="text-[10px] opacity-60 font-mono mt-0.5">
+                        {item.producto.codigo}
+                        {!item.producto.esOferta && (item.producto.unidades || 1) > 1 && (
+                          <span className="ml-1 opacity-70">· 1 paq = {item.producto.unidades} uds</span>
+                        )}
+                      </p>
+                      <div className="flex items-center gap-2 mt-2 flex-wrap">
+                        {!item.producto.esOferta && (item.producto.unidades || 1) > 1 && (
+                          <div className="flex rounded-lg overflow-hidden border border-slate-300 dark:border-slate-600 text-[9px] font-bold">
+                            <button
+                              type="button"
+                              title="Cantidad en paquetes (precio por presentación)"
+                              onClick={() => setCart(cart.map(c => c.producto.codigo === item.producto.codigo ? { ...c, modo: 'paq' } : c))}
+                              className={`px-2 py-1 transition-colors ${item.modo !== 'uds' ? 'bg-indigo-600 text-white' : 'bg-slate-50 dark:bg-slate-900 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
+                            >
+                              PAQ
+                            </button>
+                            <button
+                              type="button"
+                              title="Cantidad en unidades sueltas (precio unitario)"
+                              onClick={() => setCart(cart.map(c => c.producto.codigo === item.producto.codigo ? { ...c, modo: 'uds' } : c))}
+                              className={`px-2 py-1 transition-colors ${item.modo === 'uds' ? 'bg-indigo-600 text-white' : 'bg-slate-50 dark:bg-slate-900 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
+                            >
+                              UDS
+                            </button>
+                          </div>
+                        )}
                         <input 
                           type="number" min="1" value={item.cantidad} 
-                          onChange={(e) => setCart(cart.map(c => c.producto.codigo === item.producto.codigo ? {...c, cantidad: parseInt(e.target.value)||1} : c))}
+                          onChange={(e) => setCart(cart.map(c => c.producto.codigo === item.producto.codigo ? {...c, cantidad: Math.max(1, parseInt(e.target.value)||1)} : c))}
                           className={`w-16 px-2 py-1 text-center border rounded-lg text-xs outline-none focus:ring-1 ${darkMode ? 'bg-slate-900 border-slate-600' : 'bg-slate-50 border-slate-300'}`}
                         />
-                        <span className="text-xs font-bold opacity-80">x Q{item.unitPrice.toFixed(2)}</span>
+                        <span className="text-xs font-bold opacity-80">
+                          x Q{lineUnit(item).toFixed(2)}
+                          <span className="ml-0.5 text-[9px] font-normal opacity-60">{item.modo === 'uds' ? 'c/u' : (item.producto.esOferta ? 'c/u' : '/paq')}</span>
+                        </span>
                       </div>
                     </div>
                     <div className="flex flex-col items-end justify-between">
-                      <span className="font-black text-sm">Q{(item.unitPrice * item.cantidad).toFixed(2)}</span>
+                      <span className="font-black text-sm">Q{(lineUnit(item) * item.cantidad).toFixed(2)}</span>
                       <button onClick={() => setCart(cart.filter(c => c.producto.codigo !== item.producto.codigo))} className="text-red-500 opacity-50 hover:opacity-100 p-1 transition-opacity">
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -506,7 +555,7 @@ export default function Home() {
               <div id="pdf-scale-wrapper" className="transform scale-[0.6] md:scale-75 lg:scale-90 origin-top bg-transparent relative transition-transform duration-300">
                 <PdfTemplate 
                   client={client} 
-                  cart={cart} 
+                  cart={cartExport} 
                   subtotal={subtotal}
                   discount={discount}
                   iva={iva}
