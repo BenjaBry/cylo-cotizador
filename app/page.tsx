@@ -137,12 +137,13 @@ export default function Home() {
 
   const addToCart = (producto: Producto) => {
     const basePrice = producto.precio_interior!;
-    const existing = cart.find(item => item.producto.codigo === producto.codigo);
-    if (existing) {
-      setCart(cart.map(item => item.producto.codigo === producto.codigo ? { ...item, cantidad: item.cantidad + 1, unitPrice: basePrice } : item));
-    } else {
-      setCart([...cart, { producto, cantidad: 1, unitPrice: basePrice }]);
-    }
+    setCart(prev => {
+      const existing = prev.find(item => item.producto.codigo === producto.codigo);
+      if (existing) {
+        return prev.map(item => item.producto.codigo === producto.codigo ? { ...item, cantidad: item.cantidad + 1, unitPrice: basePrice } : item);
+      }
+      return [...prev, { producto, cantidad: 1, unitPrice: basePrice }];
+    });
     showToast(`Agregado: ${producto.codigo}`);
   };
 
@@ -385,89 +386,86 @@ export default function Home() {
         <div className={`w-full xl:w-[450px] xl:flex-shrink-0 flex flex-col rounded-2xl border shadow-lg ${darkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
           
           {/* Tabs Envio */}
-          <div className="flex p-2 gap-2 border-b border-slate-200 dark:border-slate-800">
+          <div className="flex p-1.5 gap-2 border-b border-slate-200 dark:border-slate-800">
             <button 
               onClick={() => setShippingType('interior')}
-              className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all ${shippingType === 'interior' ? 'bg-slate-800 text-white shadow-md' : 'text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
+              className={`flex-1 py-1.5 text-xs font-bold rounded-lg transition-all ${shippingType === 'interior' ? 'bg-slate-800 text-white shadow-md' : 'text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
             >
               Envío Interior (Precio Base)
             </button>
             <button 
               onClick={() => setShippingType('ciudad')}
-              className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all ${shippingType === 'ciudad' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
+              className={`flex-1 py-1.5 text-xs font-bold rounded-lg transition-all ${shippingType === 'ciudad' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
             >
               Envío Capital (Descuento)
             </button>
           </div>
 
           {/* Client Form */}
-          <div className="p-5 border-b border-slate-200 dark:border-slate-800 space-y-3">
-            <div className="grid grid-cols-2 gap-3">
-              <input type="text" placeholder="Nombre de Cliente" value={client.name} onChange={e => setClient({...client, name: e.target.value})} className={`w-full px-3 py-2 text-sm rounded-lg border focus:ring-2 focus:ring-indigo-500 outline-none ${darkMode ? 'bg-slate-950 border-slate-700' : 'bg-slate-50 border-slate-200'}`} />
-              <input type="text" placeholder="NIT" value={client.nit} onChange={e => setClient({...client, nit: e.target.value})} className={`w-full px-3 py-2 text-sm rounded-lg border focus:ring-2 focus:ring-indigo-500 outline-none ${darkMode ? 'bg-slate-950 border-slate-700' : 'bg-slate-50 border-slate-200'}`} />
+          <div className="px-3 py-2.5 border-b border-slate-200 dark:border-slate-800 space-y-2">
+            <div className="grid grid-cols-2 gap-2">
+              <input type="text" placeholder="Nombre de Cliente" value={client.name} onChange={e => setClient({...client, name: e.target.value})} className={`w-full px-2.5 py-1.5 text-xs rounded-lg border focus:ring-2 focus:ring-indigo-500 outline-none ${darkMode ? 'bg-slate-950 border-slate-700' : 'bg-slate-50 border-slate-200'}`} />
+              <input type="text" placeholder="NIT" value={client.nit} onChange={e => setClient({...client, nit: e.target.value})} className={`w-full px-2.5 py-1.5 text-xs rounded-lg border focus:ring-2 focus:ring-indigo-500 outline-none ${darkMode ? 'bg-slate-950 border-slate-700' : 'bg-slate-50 border-slate-200'}`} />
             </div>
-            <div className="grid grid-cols-2 gap-3">
-              <input type="text" placeholder="Dirección Entrega" value={client.address} onChange={e => setClient({...client, address: e.target.value})} className={`w-full px-3 py-2 text-sm rounded-lg border focus:ring-2 focus:ring-indigo-500 outline-none ${darkMode ? 'bg-slate-950 border-slate-700' : 'bg-slate-50 border-slate-200'}`} />
-              <input type="text" placeholder="Tiempo (ej. 24hrs)" value={client.deliveryTime} onChange={e => setClient({...client, deliveryTime: e.target.value})} className={`w-full px-3 py-2 text-sm rounded-lg border focus:ring-2 focus:ring-indigo-500 outline-none ${darkMode ? 'bg-slate-950 border-slate-700' : 'bg-slate-50 border-slate-200'}`} />
+            <div className="grid grid-cols-2 gap-2">
+              <input type="text" placeholder="Dirección Entrega" value={client.address} onChange={e => setClient({...client, address: e.target.value})} className={`w-full px-2.5 py-1.5 text-xs rounded-lg border focus:ring-2 focus:ring-indigo-500 outline-none ${darkMode ? 'bg-slate-950 border-slate-700' : 'bg-slate-50 border-slate-200'}`} />
+              <input type="text" placeholder="Tiempo (ej. 24hrs)" value={client.deliveryTime} onChange={e => setClient({...client, deliveryTime: e.target.value})} className={`w-full px-2.5 py-1.5 text-xs rounded-lg border focus:ring-2 focus:ring-indigo-500 outline-none ${darkMode ? 'bg-slate-950 border-slate-700' : 'bg-slate-50 border-slate-200'}`} />
             </div>
           </div>
 
           {/* Cart Items */}
-          <div className="flex-1 overflow-auto p-3 custom-scrollbar">
+          <div className="flex-1 overflow-auto px-2 py-2 custom-scrollbar">
             {cart.length === 0 ? (
               <div className="h-full flex flex-col items-center justify-center opacity-40">
                 <Search className="w-10 h-10 mb-2" />
                 <p className="text-xs">Sin líneas de cotización</p>
               </div>
             ) : (
-              <ul className="space-y-2">
+              <ul className="space-y-1.5">
                 {cart.map((item, idx) => (
-                  <li key={idx} className={`flex gap-3 p-3 rounded-xl border relative group ${darkMode ? 'bg-slate-800/50 border-slate-700/50' : 'bg-white border-slate-100 shadow-sm'}`}>
-                    <div className="flex-1 min-w-0">
-                      <p className="font-semibold text-sm truncate" title={item.producto.producto}>{item.producto.producto}</p>
-                      <p className="text-[10px] opacity-60 font-mono mt-0.5">
-                        {item.producto.codigo}
-                        {!item.producto.esOferta && (item.producto.unidades || 1) > 1 && (
-                          <span className="ml-1 opacity-70">· 1 paq = {item.producto.unidades} uds</span>
-                        )}
-                      </p>
-                      <div className="flex items-center gap-2 mt-2 flex-wrap">
-                        {!item.producto.esOferta && (item.producto.unidades || 1) > 1 && (
-                          <div className="flex rounded-lg overflow-hidden border border-slate-300 dark:border-slate-600 text-[9px] font-bold">
-                            <button
-                              type="button"
-                              title="Cantidad en paquetes (precio por presentación)"
-                              onClick={() => setCart(cart.map(c => c.producto.codigo === item.producto.codigo ? { ...c, modo: 'paq' } : c))}
-                              className={`px-2 py-1 transition-colors ${item.modo !== 'uds' ? 'bg-indigo-600 text-white' : 'bg-slate-50 dark:bg-slate-900 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
-                            >
-                              PAQ
-                            </button>
-                            <button
-                              type="button"
-                              title="Cantidad en unidades sueltas (precio unitario)"
-                              onClick={() => setCart(cart.map(c => c.producto.codigo === item.producto.codigo ? { ...c, modo: 'uds' } : c))}
-                              className={`px-2 py-1 transition-colors ${item.modo === 'uds' ? 'bg-indigo-600 text-white' : 'bg-slate-50 dark:bg-slate-900 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
-                            >
-                              UDS
-                            </button>
-                          </div>
-                        )}
-                        <input 
-                          type="number" min="1" value={item.cantidad} 
-                          onChange={(e) => setCart(cart.map(c => c.producto.codigo === item.producto.codigo ? {...c, cantidad: Math.max(1, parseInt(e.target.value)||1)} : c))}
-                          className={`w-16 px-2 py-1 text-center border rounded-lg text-xs outline-none focus:ring-1 ${darkMode ? 'bg-slate-900 border-slate-600' : 'bg-slate-50 border-slate-300'}`}
-                        />
-                        <span className="text-xs font-bold opacity-80">
-                          x Q{lineUnit(item).toFixed(2)}
-                          <span className="ml-0.5 text-[9px] font-normal opacity-60">{item.modo === 'uds' ? 'c/u' : (item.producto.esOferta ? 'c/u' : '/paq')}</span>
-                        </span>
-                      </div>
-                    </div>
-                    <div className="flex flex-col items-end justify-between">
-                      <span className="font-black text-sm">Q{(lineUnit(item) * item.cantidad).toFixed(2)}</span>
-                      <button onClick={() => setCart(cart.filter(c => c.producto.codigo !== item.producto.codigo))} className="text-red-500 opacity-50 hover:opacity-100 p-1 transition-opacity">
-                        <Trash2 className="w-4 h-4" />
+                  <li key={idx} className={`px-2 py-1.5 rounded-lg border ${darkMode ? 'bg-slate-800/50 border-slate-700/50' : 'bg-white border-slate-100 shadow-sm'}`}>
+                    {/* linea 1: nombre + total + borrar */}
+                    <div className="flex items-center gap-2">
+                      <p className="flex-1 min-w-0 font-semibold text-[11px] leading-tight truncate" title={item.producto.producto}>{item.producto.producto}</p>
+                      <span className="font-black text-[11px] whitespace-nowrap">Q{(lineUnit(item) * item.cantidad).toFixed(2)}</span>
+                      <button onClick={() => setCart(cart.filter(c => c.producto.codigo !== item.producto.codigo))} className="text-red-500 opacity-50 hover:opacity-100 p-0.5 transition-opacity shrink-0">
+                        <Trash2 className="w-3.5 h-3.5" />
                       </button>
+                    </div>
+                    {/* linea 2: sku + controles de cantidad */}
+                    <div className="flex items-center gap-1.5 mt-1">
+                      <span className="text-[9px] opacity-50 font-mono truncate min-w-0 flex-1" title={`${item.producto.codigo}${!item.producto.esOferta && (item.producto.unidades || 1) > 1 ? ` · 1 paq = ${item.producto.unidades} uds` : ''}`}>
+                        {item.producto.codigo}
+                      </span>
+                      {!item.producto.esOferta && (item.producto.unidades || 1) > 1 && (
+                        <div className="flex rounded-md overflow-hidden border border-slate-300 dark:border-slate-600 text-[8px] font-bold shrink-0">
+                          <button
+                            type="button"
+                            title="Cantidad en paquetes (precio por presentación)"
+                            onClick={() => setCart(cart.map(c => c.producto.codigo === item.producto.codigo ? { ...c, modo: 'paq' } : c))}
+                            className={`px-1.5 py-0.5 transition-colors ${item.modo !== 'uds' ? 'bg-indigo-600 text-white' : 'bg-slate-50 dark:bg-slate-900 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
+                          >
+                            PAQ
+                          </button>
+                          <button
+                            type="button"
+                            title="Cantidad en unidades sueltas (precio unitario)"
+                            onClick={() => setCart(cart.map(c => c.producto.codigo === item.producto.codigo ? { ...c, modo: 'uds' } : c))}
+                            className={`px-1.5 py-0.5 transition-colors ${item.modo === 'uds' ? 'bg-indigo-600 text-white' : 'bg-slate-50 dark:bg-slate-900 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
+                          >
+                            UDS
+                          </button>
+                        </div>
+                      )}
+                      <input 
+                        type="number" min="1" value={item.cantidad} 
+                        onChange={(e) => setCart(cart.map(c => c.producto.codigo === item.producto.codigo ? {...c, cantidad: Math.max(1, parseInt(e.target.value)||1)} : c))}
+                        className={`w-11 px-1 py-0.5 text-center border rounded-md text-[10px] outline-none focus:ring-1 shrink-0 ${darkMode ? 'bg-slate-900 border-slate-600' : 'bg-slate-50 border-slate-300'}`}
+                      />
+                      <span className="text-[10px] font-bold opacity-80 whitespace-nowrap shrink-0">
+                        Q{lineUnit(item).toFixed(2)}
+                        <span className="ml-0.5 text-[8px] font-normal opacity-60">{item.modo === 'uds' ? 'c/u' : (item.producto.esOferta ? 'c/u' : '/paq')}</span>
+                      </span>
                     </div>
                   </li>
                 ))}
@@ -476,9 +474,9 @@ export default function Home() {
           </div>
 
           {/* Checkout Footer */}
-          <div className={`p-5 rounded-b-2xl border-t ${darkMode ? 'bg-slate-950 border-slate-800' : 'bg-slate-50 border-slate-200'}`}>
+          <div className={`px-3 py-2.5 rounded-b-2xl border-t ${darkMode ? 'bg-slate-950 border-slate-800' : 'bg-slate-50 border-slate-200'}`}>
             
-            <div className="space-y-2 text-sm mb-4">
+            <div className="space-y-1 text-xs mb-2">
               <div className="flex justify-between font-medium">
                 <span className="text-slate-500">Subtotal</span>
                 <span>Q{subtotal.toFixed(2)}</span>
@@ -495,19 +493,19 @@ export default function Home() {
                   <span>Q{iva.toFixed(2)}</span>
                 </div>
               )}
-              <div className="flex justify-between text-lg font-black pt-2 border-t border-slate-200 dark:border-slate-700">
+              <div className="flex justify-between text-base font-black pt-1.5 border-t border-slate-200 dark:border-slate-700">
                 <span>TOTAL</span>
                 <span className="text-indigo-600 dark:text-indigo-400">Q{total.toFixed(2)}</span>
               </div>
             </div>
 
-            <div className="flex justify-between items-center mb-6">
-              <p className="text-[10px] text-green-500 font-bold uppercase tracking-wider">
+            <div className="flex justify-between items-center mb-2">
+              <p className="text-[9px] text-green-500 font-bold uppercase tracking-wider">
                 {iva > 0 ? 'Factura con IVA 5%' : 'Env\u00EDo gratis en todo pedido'}
               </p>
               <div className="flex gap-2">
-                <button onClick={exportToCSV} title="Exportar CSV" className="p-2 rounded-lg bg-green-100 text-green-700 hover:bg-green-200 transition"><FileSpreadsheet className="w-5 h-5"/></button>
-                <button onClick={sendWhatsApp} title="Enviar WhatsApp" className="p-2 rounded-lg bg-green-500 text-white hover:bg-green-600 transition"><MessageCircle className="w-5 h-5"/></button>
+                <button onClick={exportToCSV} title="Exportar CSV" className="p-1.5 rounded-lg bg-green-100 text-green-700 hover:bg-green-200 transition"><FileSpreadsheet className="w-4 h-4"/></button>
+                <button onClick={sendWhatsApp} title="Enviar WhatsApp" className="p-1.5 rounded-lg bg-green-500 text-white hover:bg-green-600 transition"><MessageCircle className="w-4 h-4"/></button>
               </div>
             </div>
 
@@ -516,7 +514,7 @@ export default function Home() {
                 setShowPreviewModal(true);
               }}
               disabled={cart.length === 0}
-              className="w-full py-3.5 bg-indigo-600 hover:bg-indigo-500 disabled:bg-slate-500 disabled:opacity-50 text-white font-black rounded-xl shadow-lg shadow-indigo-500/30 flex items-center justify-center gap-2 transition-all"
+              className="w-full py-2.5 bg-indigo-600 hover:bg-indigo-500 disabled:bg-slate-500 disabled:opacity-50 text-white font-black rounded-xl shadow-lg shadow-indigo-500/30 flex items-center justify-center gap-2 transition-all"
             >
               <FileDown className="w-5 h-5" />
               Ver Vista Previa y Exportar PDF

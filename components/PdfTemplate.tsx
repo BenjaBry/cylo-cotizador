@@ -253,16 +253,16 @@ export const PdfTemplate: React.FC<PdfTemplateProps> = ({ client, cart, subtotal
             </div>
           </div>
 
-          {/* GRID DE IMÁGENES GRANDES */}
-            <div className="px-10 py-10 flex-grow">
-              <div className="grid grid-cols-2 gap-x-10 gap-y-12">
+          {/* GRID DE IMÁGENES GRANDES — 6 por pagina, altura fija para no desbordar el A4 */}
+            <div className="px-10 py-8 flex-grow">
+              <div className="grid grid-cols-2 gap-x-8 gap-y-5 content-start">
                 {chunk.map((item, idx) => {
                   const imgSrc = getProductImage(item.producto);
                   const isRemote = typeof imgSrc === 'string' && imgSrc.startsWith('http');
 
                   return (
-                    <div key={idx} className="flex flex-col items-center">
-                      <div className="h-56 w-full bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex items-center justify-center mb-4 relative">
+                    <div key={idx} className="flex flex-col items-center h-[282px] overflow-hidden">
+                      <div className="h-[192px] w-full bg-white border border-slate-200 rounded-2xl p-3 shadow-sm flex items-center justify-center mb-2.5 relative shrink-0">
                         <img
                           src={imgSrc}
                           alt=""
@@ -270,8 +270,13 @@ export const PdfTemplate: React.FC<PdfTemplateProps> = ({ client, cart, subtotal
                           crossOrigin={isRemote ? 'anonymous' : undefined}
                         />
                       </div>
-                      <p className="text-sm font-bold text-slate-800 text-center uppercase tracking-wide leading-snug">{item.producto.producto}</p>
-                      <p className="text-xs font-mono text-slate-500 mt-2">{item.producto.codigo}</p>
+                      <p
+                        className="text-xs font-bold text-slate-800 text-center uppercase tracking-wide leading-snug overflow-hidden"
+                        style={{ display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', minHeight: '2.4em' }}
+                      >
+                        {item.producto.producto}
+                      </p>
+                      <p className="text-[10px] font-mono text-slate-500 mt-1">{item.producto.codigo}</p>
                     </div>
                   );
                 })}
