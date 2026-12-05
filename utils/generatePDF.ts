@@ -42,13 +42,16 @@ export const generatePDF = async (elementId: string, fileName: string) => {
 
   let originalTransform = '';
   let originalTransition = '';
+  let originalZoom = '';
 
   if (scaleWrapper) {
     originalTransform = scaleWrapper.style.transform;
     originalTransition = scaleWrapper.style.transition;
-    // Quitamos transición y escala para evitar animaciones molestas y aplastamiento de texto
+    originalZoom = scaleWrapper.style.zoom;
+    // Quitamos transición y escala (transform o zoom) para capturar a tamaño real
     scaleWrapper.style.transition = 'none';
     scaleWrapper.style.transform = 'none';
+    scaleWrapper.style.zoom = '1';
   }
 
   // Pequeña pausa para asegurar que el navegador recalculó los espacios en blanco sin la escala
@@ -162,6 +165,7 @@ export const generatePDF = async (elementId: string, fileName: string) => {
     });
     if (scaleWrapper) {
       scaleWrapper.style.transform = originalTransform;
+      scaleWrapper.style.zoom = originalZoom;
       // Pequeña pausa para devolver la transición y que no anime el regreso
       setTimeout(() => {
         scaleWrapper.style.transition = originalTransition;

@@ -121,6 +121,36 @@ export default function Home() {
   // --- MOVIL ---
   /** Panel de cotizacion desplegado en celular/tablet ( abajo, estilo sheet). */
   const [sheetOpen, setSheetOpen] = useState(false);
+  /** Pantalla ancha (>= xl) detectada de verdad, no solo por clases CSS. */
+  const [isDesktop, setIsDesktop] = useState(true);
+  /** Pantalla de celular (< sm): el modal de PDF ocupa toda la pantalla. */
+  const [isSmall, setIsSmall] = useState(false);
+  /** Zoom exacto de la vista previa del PDF (794px de ancho real). */
+  const [pdfScale, setPdfScale] = useState(0.9);
+
+  useEffect(() => {
+    const mqXl = window.matchMedia('(min-width: 1280px)');
+    const mqSm = window.matchMedia('(max-width: 639px)');
+    const actualizar = () => {
+      setIsDesktop(mqXl.matches);
+      setIsSmall(mqSm.matches);
+      if (mqXl.matches) setSheetOpen(false);
+      // El PDF mide 794px; el zoom se calcula para que QUEPA en la pantalla
+      // (margen de 16px) y nunca supere 0.9 (como en escritorio).
+      setPdfScale(Math.max(0.25, Math.min(0.9, (window.innerWidth - 16) / 794)));
+    };
+    actualizar();
+    window.addEventListener('resize', actualizar);
+    return () => window.removeEventListener('resize', actualizar);
+  }, []);
+
+  /** Con la hoja abierta, el fondo no debe hacer scroll. */
+  useEffect(() => {
+    if (!isDesktop && sheetOpen) {
+      document.body.style.overflow = 'hidden';
+      return () => { document.body.style.overflow = ''; };
+    }
+  }, [isDesktop, sheetOpen]);
 
   // --- INIT & PERSISTENCE ---
   useEffect(() => {
@@ -734,24 +764,43 @@ export default function Home() {
         </div>
 
         {/* RIGHT COLUMN: Quotation Builder.
-            - xl: columna fija a la derecha.
-            - < xl: hoja desplegable desde abajo (se abre con la barra inferior). */}
-        {sheetOpen && (
-          <div className="xl:hidden fixed inset-0 z-30 bg-black/50 backdrop-blur-[2px]" onClick={() => setSheetOpen(false)} />
+            - isDesktop (>=1280px, matchMedia): columna fija a la derecha.
+            - Celular/tablet: hoja desplegable desde abajo, controlada con estilos
+              inline para no depender de clases arbitrarias del CDN de Tailwind. */}
+        {!isDesktop && sheetOpen && (
+          <div className="fixed inset-0 z-30 bg-black/50" onClick={() => setSheetOpen(false)} />
         )}
-        <div className={`w-full xl:w-[450px] xl:flex-shrink-0 flex flex-col rounded-2xl border shadow-lg fixed inset-x-0 bottom-0 z-40 max-h-[88dvh] transition-transform duration-300 xl:static xl:max-h-none xl:translate-y-0 ${sheetOpen ? 'translate-y-0' : 'translate-y-[110%] xl:translate-y-0'} ${darkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
+        <div
+          style={{
+            position: isDesktop ? 'static' : 'fixed',
+            left: isDesktop ? 'auto' : 0,
+            right: isDesktop ? 'auto' : 0,
+            bottom: isDesktop ? 'auto' : 0,
+            zIndex: 40,
+            width: isDesktop ? '450px' : '100%',
+            flexShrink: isDesktop ? 0 : undefined,
+            maxHeight: isDesktop ? 'none' : '86vh',
+            transform: (!isDesktop && !sheetOpen) ? 'translateY(110%)' : 'none',
+            opacity: (!isDesktop && !sheetOpen) ? 0 : 1,
+            pointerEvents: (!isDesktop && !sheetOpen) ? 'none' : 'auto',
+            transition: 'transform 250ms ease, opacity 250ms ease',
+          }}
+          className={`flex flex-col rounded-2xl border shadow-lg overflow-hidden ${darkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}
+        >
 
-          {/* Encabezado de la hoja (solo movil) */}
-          <div className="xl:hidden flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800">
-            <div className="flex items-center gap-2">
-              <ShoppingCart className="w-4 h-4 text-indigo-500" />
-              <span className="font-bold text-sm">Tu cotización</span>
-              <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 font-bold">{cart.length}</span>
+          {/* Encabezado de la hoja (solo celular/tablet) */}
+          {!isDesktop && (
+            <div className="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800">
+              <div className="flex items-center gap-2">
+                <ShoppingCart className="w-4 h-4 text-indigo-500" />
+                <span className="font-bold text-sm">Tu cotización</span>
+                <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 font-bold">{cart.length}</span>
+              </div>
+              <button onClick={() => setSheetOpen(false)} className="p-2 -mr-1 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition" aria-label="Cerrar">
+                <X className="w-5 h-5" />
+              </button>
             </div>
-            <button onClick={() => setSheetOpen(false)} className="p-1.5 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition">
-              <X className="w-5 h-5" />
-            </button>
-          </div>
+          )}
 
           {/* Tabs Envio */}
           <div className="flex p-1.5 gap-2 border-b border-slate-200 dark:border-slate-800">
@@ -780,6 +829,26 @@ export default function Home() {
               <input type="text" placeholder="Tiempo (ej. 24hrs)" value={client.deliveryTime} onChange={e => setClient({...client, deliveryTime: e.target.value})} className={`w-full px-3 sm:px-2.5 py-2.5 sm:py-1.5 text-[13px] sm:text-xs rounded-lg border focus:ring-2 focus:ring-indigo-500 outline-none ${darkMode ? 'bg-slate-950 border-slate-700' : 'bg-slate-50 border-slate-200'}`} />
             </div>
           </div>
+
+          {/* Boton PDF visible sin tener que scrollear (solo movil/tablet) */}
+          {!isDesktop && (
+            <div className="px-3 py-2.5 border-b border-slate-200 dark:border-slate-800">
+              <button
+                type="button"
+                onClick={() => {
+                  setSheetOpen(false);
+                  setQuoteView(null);
+                  setShowPreviewModal(true);
+                  generarCheckout();
+                }}
+                disabled={cart.length === 0}
+                className="w-full py-3 bg-indigo-600 hover:bg-indigo-500 disabled:bg-slate-500 disabled:opacity-70 text-white font-black rounded-xl shadow-lg shadow-indigo-500/30 flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
+              >
+                <FileDown className="w-5 h-5" />
+                Ver PDF (previsualizar y exportar)
+              </button>
+            </div>
+          )}
 
           {/* Cart Items */}
           <div className="flex-1 overflow-auto px-2 py-2 custom-scrollbar">
@@ -893,12 +962,14 @@ export default function Home() {
         </div>
       </div>
 
-      {/* BARRA INFERIOR (movil/tablet): abre la hoja de cotizacion */}
-      <div className={`xl:hidden fixed bottom-0 inset-x-0 z-40 border-t shadow-[0_-4px_16px_rgba(0,0,0,0.08)] ${darkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
+      {/* BARRA INFERIOR (movil/tablet): abre la hoja de cotizacion.
+          Se oculta mientras la hoja esta abierta para no taparla. */}
+      {!isDesktop && !sheetOpen && (
+      <div className={`fixed bottom-0 inset-x-0 z-40 border-t shadow-[0_-4px_16px_rgba(0,0,0,0.08)] ${darkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
         <button
+          type="button"
           onClick={() => setSheetOpen(true)}
-          disabled={cart.length === 0}
-          className="w-full flex items-center gap-3 px-4 py-3 active:bg-slate-50 dark:active:bg-slate-800 disabled:opacity-60 transition-colors"
+          className="w-full flex items-center gap-3 px-4 py-3 active:bg-slate-50 dark:active:bg-slate-800 transition-colors"
         >
           <div className="relative">
             <ShoppingCart className="w-6 h-6 text-indigo-600" />
@@ -917,6 +988,7 @@ export default function Home() {
           </span>
         </button>
       </div>
+      )}
 
       {/* LIGHTBOX MODAL */}
       {selectedImage && (
@@ -930,8 +1002,11 @@ export default function Home() {
 
       {/* PDF PREVIEW MODAL */}
       {showPreviewModal && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm p-0 sm:p-4 md:p-8 animate-in fade-in duration-200">
-          <div className="bg-slate-900 border border-slate-700 w-full max-w-[900px] h-[100dvh] sm:h-auto sm:max-h-[95vh] rounded-none sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden animate-in zoom-in-95 duration-200">
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/70 p-0 sm:p-4 md:p-8 animate-in fade-in duration-200">
+          <div
+            className="bg-slate-900 border border-slate-700 w-full rounded-none sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden animate-in zoom-in-95 duration-200"
+            style={isSmall ? { height: '100dvh' } : { maxWidth: 900, maxHeight: '95vh' }}
+          >
             {/* Header Modal */}
             <div className="flex justify-between items-center p-4 sm:p-6 border-b border-slate-800 bg-slate-950/50 shrink-0">
               <div className="min-w-0">
@@ -949,9 +1024,14 @@ export default function Home() {
               </button>
             </div>
             
-            {/* Contenedor del PDF con Zoom escalado */}
-            <div className="flex-1 overflow-auto bg-slate-800/50 p-2 sm:p-8 flex justify-center custom-scrollbar">
-              <div id="pdf-scale-wrapper" className="transform scale-[0.38] sm:scale-[0.6] md:scale-75 lg:scale-90 origin-top bg-transparent relative transition-transform duration-300">
+            {/* Contenedor del PDF: zoom calculado por JS y aplicado inline,
+                para que quepa exacto en cualquier pantalla. */}
+            <div className="flex-1 overflow-auto bg-slate-800/50 p-2 sm:p-8 flex justify-start custom-scrollbar">
+              <div
+                id="pdf-scale-wrapper"
+                className="bg-transparent relative"
+                style={{ zoom: pdfScale }}
+              >
                 <PdfTemplate 
                   client={quoteView ? { name: quoteView.cliente, nit: quoteView.nit, address: quoteView.direccion, deliveryTime: quoteView.delivery } : client} 
                   cart={quoteView ? quoteView.items : cartExport} 
@@ -1043,8 +1123,11 @@ export default function Home() {
 
       {/* HISTORIAL DE COTIZACIONES GUARDADAS */}
       {showHistory && (
-        <div className="fixed inset-0 z-[55] flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm p-0 sm:p-4 animate-in fade-in duration-200">
-          <div className={`w-full max-w-2xl h-[92dvh] sm:h-auto sm:max-h-[85vh] rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden border ${darkMode ? 'bg-slate-900 border-slate-700' : 'bg-white border-slate-200'}`}>
+        <div className="fixed inset-0 z-[55] flex items-end sm:items-center justify-center bg-black/70 p-0 sm:p-4 animate-in fade-in duration-200">
+          <div
+            className={`w-full max-w-2xl rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden border ${darkMode ? 'bg-slate-900 border-slate-700' : 'bg-white border-slate-200'}`}
+            style={isSmall ? { height: '92dvh' } : { maxHeight: '85vh' }}
+          >
             <div className={`p-4 sm:p-6 border-b shrink-0 ${darkMode ? 'border-slate-800 bg-slate-950/50' : 'border-slate-200 bg-slate-50'}`}>
               <div className="flex justify-between items-center gap-3">
                 <div>
