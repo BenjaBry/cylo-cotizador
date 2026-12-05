@@ -228,12 +228,15 @@ export default function Home() {
     try {
       const items = cartExport.map(it => {
         const netoLinea = Math.max(0.01, lineUnit(it) - (shippingType === 'ciudad' ? lineDiscount(it) : 0));
+        // Se envia el TOTAL de la linea (cantidad 1) para que el checkout cuadre al
+        // centavo con la cotizacion; la cantidad y el precio unitario van en la
+        // descripcion, porque redondear el precio unitario desviaba varios quetzales
+        // en presentaciones de 300+ unidades.
         return {
           name: it.producto.producto,
-          description: `${it.producto.codigo} · ${it.cantidad} ${it.modo === 'uds' ? 'unidad(es)' : 'paquete(s)'}`,
-          // Precio neto unitario: ya aplica descuento ciudad y modo paq/uds.
-          price: Math.round(netoLinea * 100) / 100,
-          qty: it.cantidad,
+          description: `${it.cantidad} ${it.modo === 'uds' ? 'uds' : 'paq'} · ${it.producto.codigo} · Q${(netoLinea * it.cantidad).toFixed(2)}`,
+          price: Math.round(netoLinea * it.cantidad * 100) / 100,
+          qty: 1,
         };
       });
       const res = await fetch('/api/recurrente-checkout', {
