@@ -1,7 +1,7 @@
 'use client';
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import Image from 'next/image';
-import { Search, Plus, Trash2, FileDown, LogOut, Package, X, Moon, Sun, Filter, Save, MessageCircle, FileSpreadsheet, Copy } from 'lucide-react';
+import { Search, Plus, Trash2, FileDown, LogOut, Package, X, Moon, Sun, Filter, Save, MessageCircle, FileSpreadsheet, Copy, History, ShoppingCart, Database, AlertTriangle } from 'lucide-react';
 import productosData from '@/data/productos.json';
 import ofertasData from '@/data/ofertas.json';
 import { generatePDF } from '@/utils/generatePDF';
@@ -10,6 +10,61 @@ import { PdfTemplate } from '@/components/PdfTemplate';
 // --- TYPES ---
 /** Tope por cobro con tarjeta en la cuenta de Recurrente (Q25,000). */
 const LIMITE_RECURRENTE = 25000;
+/** Clave del cotizador; tambien autoriza la API de cotizaciones guardadas. */
+const CLAVE_ACCESO = 'CYLO2026';
+
+/** Linea congelada de una cotizacion guardada (autocontenida para re-render). */
+interface QuoteItem {
+  producto: { codigo: string; producto: string; unidades?: number; esOferta?: boolean; imagen?: string };
+  cantidad: number;
+  modo?: 'paq' | 'uds';
+  unitPrice: number;
+}
+
+/** Cotizacion completa tal como se guarda en la base (D1). */
+interface QuoteRecord {
+  cot_num: string;
+  creado: number;
+  cliente: string;
+  nit: string;
+  direccion: string;
+  delivery: string;
+  envio: 'interior' | 'ciudad';
+  items: QuoteItem[];
+  subtotal: number;
+  descuento: number;
+  iva: number;
+  total: number;
+  pay_url: string;
+}
+
+interface QuoteListItem {
+  cot_num: string;
+  creado: number;
+  cliente: string;
+  nit: string;
+  envio: string;
+  subtotal: number;
+  descuento: number;
+  iva: number;
+  total: number;
+}
+
+/** Genera un numero de cotizacion fresco: COT-DDMMAAAA-NNNN. */
+const crearCotNum = () => {
+  const d = new Date();
+  const dd = String(d.getDate()).padStart(2, '0');
+  const mm = String(d.getMonth() + 1).padStart(2, '0');
+  const aaaa = d.getFullYear();
+  const num = String(Math.floor(Math.random() * 9000) + 1000); // 4 dígitos
+  return `COT-${dd}${mm}${aaaa}${num}`;
+};
+
+const fechaCorta = (ts: number) => {
+  const d = new Date(ts);
+  return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
+};
+
 
 interface Producto {
   codigo: string;
@@ -51,6 +106,21 @@ export default function Home() {
   const [payLoading, setPayLoading] = useState(false);
   const [payError, setPayError] = useState('');
   const [payQr, setPayQr] = useState('');
+  /** Numero de cotizacion actual (renueva tras cada export guardado). */
+  const [cotNumber, setCotNumber] = useState(crearCotNum);
+
+  // --- HISTORIAL (base de datos) ---
+  const [showHistory, setShowHistory] = useState(false);
+  const [historyList, setHistoryList] = useState<QuoteListItem[]>([]);
+  const [historyLoading, setHistoryLoading] = useState(false);
+  const [historyError, setHistoryError] = useState('');
+  const [historyQuery, setHistoryQuery] = useState('');
+  /** Cotizacion del historial abierta en la vista previa (re-render). */
+  const [quoteView, setQuoteView] = useState<QuoteRecord | null>(null);
+
+  // --- MOVIL ---
+  /** Panel de cotizacion desplegado en celular/tablet ( abajo, estilo sheet). */
+  const [sheetOpen, setSheetOpen] = useState(false);
 
   // --- INIT & PERSISTENCE ---
   useEffect(() => {
@@ -207,16 +277,23 @@ export default function Home() {
     : '';
   const paymentLink = payUrl || enlaceRecurrente;
 
+  /** Enlace activo en la vista previa: cotizacion guardada o carrito actual. */
+  const vistaLink = quoteView
+    ? (quoteView.pay_url && quoteView.pay_url.includes('checkout-session')
+        ? quoteView.pay_url
+        : `https://app.recurrente.com/s/ac_x4al09jr/pagar/${quoteView.total.toFixed(2)}/GTQ`)
+    : paymentLink;
+
   // QR del enlace de pago (para escanear sin escribir la URL y evitar el 404).
   useEffect(() => {
     let cancelado = false;
-    if (!paymentLink) { setPayQr(''); return; }
+    if (!vistaLink) { setPayQr(''); return; }
     import('qrcode')
-      .then(QR => QR.toDataURL(paymentLink, { margin: 0, width: 360, errorCorrectionLevel: 'M' }))
+      .then(QR => QR.toDataURL(vistaLink, { margin: 0, width: 360, errorCorrectionLevel: 'M' }))
       .then(url => { if (!cancelado) setPayQr(url); })
       .catch(() => { if (!cancelado) setPayQr(''); });
     return () => { cancelado = true; };
-  }, [paymentLink]);
+  }, [vistaLink]);
 
   /**
    * Crea un checkout de Recurrente via Cloudflare Pages Function para que el
@@ -277,9 +354,15 @@ export default function Home() {
    * Descarga el PDF asegurando que lleve el checkout con desglose. Si aun no
    * existe, se genera aqui y se espera a que el template y el QR lo reflejen
    * (el texto rasterizado no se puede parchear despues).
+   * Si hay una cotizacion guardada abierta (quoteView), solo re-renderiza su
+   * PDF con los datos congelados; no vuelve a guardar ni cobra.
    */
   const descargarPDF = async () => {
     showToast("Generando PDF Premium...");
+    if (quoteView) {
+      await generatePDF('pdf-template', quoteView.cot_num);
+      return;
+    }
     if (!payUrl && total > 0 && total <= LIMITE_RECURRENTE) {
       await generarCheckout();
       for (let i = 0; i < 30; i++) {
@@ -294,16 +377,127 @@ export default function Home() {
     }
     await generatePDF('pdf-template', cotNumber);
     setShowPreviewModal(false);
+    guardarCotizacion();
   };
 
-  const cotNumber = useMemo(() => {
-    const d = new Date();
-    const dd = String(d.getDate()).padStart(2, '0');
-    const mm = String(d.getMonth() + 1).padStart(2, '0');
-    const aaaa = d.getFullYear();
-    const num = String(Math.floor(Math.random() * 9000) + 1000); // 4 dígitos
-    return `COT-${dd}${mm}${aaaa}${num}`;
-  }, []);
+  /**
+   * Guarda la cotizacion en la base (D1 via /api/quotes). Se envian los datos
+   * congelados (productos, precios, totales y clave de cotizacion), NO el PDF:
+   * al re-imprimir se vuelve a renderizar. Idempotente por cot_num.
+   */
+  const guardarCotizacion = async () => {
+    if (cart.length === 0 || total <= 0) return;
+    const items: QuoteItem[] = cartExport.map(it => ({
+      producto: {
+        codigo: it.producto.codigo,
+        producto: it.producto.producto,
+        unidades: it.producto.unidades || 1,
+        esOferta: !!it.producto.esOferta,
+        imagen: it.producto.imagen || '',
+      },
+      cantidad: it.cantidad,
+      modo: it.modo === 'uds' ? 'uds' : 'paq',
+      unitPrice: it.unitPrice,
+    }));
+    try {
+      const res = await fetch('/api/quotes', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-CYLO-Key': CLAVE_ACCESO },
+        body: JSON.stringify({
+          cot_num: cotNumber,
+          cliente: client.name,
+          nit: client.nit,
+          direccion: client.address,
+          delivery: client.deliveryTime,
+          envio: shippingType,
+          items,
+          subtotal, descuento: discount, iva, total,
+          // Solo si el checkout corresponde a este total exacto.
+          pay_url: payUrl && payForTotal === total ? payUrl : '',
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.ok) {
+        showToast(`Cotización ${cotNumber} guardada`);
+        // Nueva clave para la siguiente cotizacion de esta sesion.
+        setCotNumber(crearCotNum());
+      } else {
+        showToast(data && data.error === 'sin_base_de_datos'
+          ? 'No guardada: falta conectar la base de datos'
+          : `No se pudo guardar (${(data && data.error) || 'red'})`);
+      }
+    } catch (e) {
+      showToast('No se pudo guardar (sin conexión)');
+    }
+  };
+
+  // --- HISTORIAL ---
+  const abrirHistorial = async () => {
+    setShowHistory(true);
+    setHistoryLoading(true);
+    setHistoryError('');
+    setHistoryList([]);
+    try {
+      const res = await fetch('/api/quotes?limit=100', {
+        headers: { 'X-CYLO-Key': CLAVE_ACCESO },
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.quotes) setHistoryList(data.quotes);
+      else setHistoryError(data && data.error === 'sin_base_de_datos'
+        ? 'Falta conectar la base de datos (D1) en Cloudflare.'
+        : `No se pudo cargar (${(data && data.error) || 'red'})`);
+    } catch (e) {
+      setHistoryError('No se pudo cargar (sin conexión)');
+    } finally {
+      setHistoryLoading(false);
+    }
+  };
+
+  /** Carga una cotizacion guardada y la abre en la vista previa para re-imprimir. */
+  const verCotizacion = async (cotNum: string) => {
+    setHistoryLoading(true);
+    setHistoryError('');
+    try {
+      const res = await fetch(`/api/quotes/${encodeURIComponent(cotNum)}`, {
+        headers: { 'X-CYLO-Key': CLAVE_ACCESO },
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.quote) {
+        setQuoteView(data.quote as QuoteRecord);
+        setShowHistory(false);
+        setShowPreviewModal(true);
+      } else {
+        setHistoryError(`No se pudo abrir (${(data && data.error) || 'red'})`);
+      }
+    } catch (e) {
+      setHistoryError('No se pudo abrir (sin conexión)');
+    } finally {
+      setHistoryLoading(false);
+    }
+  };
+
+  const borrarCotizacion = async (cotNum: string) => {
+    if (!confirm(`¿Eliminar la cotización ${cotNum}?`)) return;
+    try {
+      await fetch(`/api/quotes/${encodeURIComponent(cotNum)}`, {
+        method: 'DELETE',
+        headers: { 'X-CYLO-Key': CLAVE_ACCESO },
+      });
+      setHistoryList(prev => prev.filter(q => q.cot_num !== cotNum));
+      showToast(`Cotización ${cotNum} eliminada`);
+    } catch (e) {
+      showToast('No se pudo eliminar');
+    }
+  };
+
+  const historyFiltrada = useMemo(() => {
+    const q = historyQuery.trim().toLowerCase();
+    if (!q) return historyList;
+    return historyList.filter(h =>
+      (h.cot_num || '').toLowerCase().includes(q) ||
+      (h.cliente || '').toLowerCase().includes(q)
+    );
+  }, [historyList, historyQuery]);
 
   // --- EXPORTS ---
   const exportToCSV = () => {
@@ -351,21 +545,21 @@ export default function Home() {
   // --- RENDER ---
   if (!isAuth) {
     return (
-      <main className="min-h-screen flex items-center justify-center bg-slate-900 text-slate-100">
-        <div className="bg-slate-800 p-10 rounded-2xl shadow-2xl w-full max-w-md border border-slate-700/50 backdrop-blur-xl">
+      <main className="min-h-[100dvh] flex items-center justify-center bg-slate-900 text-slate-100 p-4">
+        <div className="bg-slate-800 p-6 sm:p-10 rounded-2xl shadow-2xl w-full max-w-md border border-slate-700/50 backdrop-blur-xl">
           <div className="flex flex-col items-center mb-8">
             <Package className="w-12 h-12 text-indigo-500 mb-4" />
             <h1 className="text-3xl font-black tracking-tight">CYLO <span className="font-light text-indigo-400">ERP</span></h1>
           </div>
-          <form onSubmit={(e) => { e.preventDefault(); if(password==='CYLO2026') setIsAuth(true); else alert('Denegado'); }} className="space-y-6">
+          <form onSubmit={(e) => { e.preventDefault(); if(password===CLAVE_ACCESO) setIsAuth(true); else alert('Denegado'); }} className="space-y-6">
             <input
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-4 py-3 bg-slate-900/50 border border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all text-white"
+              className="w-full px-4 py-3.5 bg-slate-900/50 border border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all text-white text-base"
               placeholder="Clave de acceso segura"
             />
-            <button type="submit" className="w-full py-3 px-4 font-bold text-white bg-indigo-600 hover:bg-indigo-500 rounded-xl shadow-lg transition-colors">
+            <button type="submit" className="w-full py-3.5 px-4 font-bold text-white bg-indigo-600 hover:bg-indigo-500 rounded-xl shadow-lg transition-colors">
               Ingresar al Sistema
             </button>
           </form>
@@ -375,65 +569,83 @@ export default function Home() {
   }
 
   return (
-    <div className={`min-h-screen font-sans transition-colors duration-300 ${darkMode ? 'bg-slate-900 text-slate-200' : 'bg-[#F8FAFC] text-slate-800'}`}>
-      
+    <div className={`min-h-[100dvh] font-sans transition-colors duration-300 ${darkMode ? 'bg-slate-900 text-slate-200' : 'bg-[#F8FAFC] text-slate-800'}`}>
+
       {/* HEADER PRINCIPAL */}
-      <header className={`h-16 border-b flex items-center justify-between px-6 sticky top-0 z-50 gap-8 ${darkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
-        <div className="flex items-center gap-3 shrink-0">
+      <header className={`h-14 md:h-16 border-b flex items-center justify-between px-3 sm:px-6 sticky top-0 z-50 gap-2 md:gap-8 ${darkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
+        <div className="flex items-center gap-2 md:gap-3 shrink-0">
           <div className="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center shadow-lg shadow-indigo-500/30">
             <Package className="w-5 h-5 text-white" />
           </div>
-          <h1 className="text-xl font-black tracking-tight">CYLO <span className="font-light text-slate-400">TopMundial</span></h1>
+          <h1 className="text-lg md:text-xl font-black tracking-tight whitespace-nowrap">CYLO <span className="font-light text-slate-400 hidden sm:inline">TopMundial</span></h1>
         </div>
 
-        {/* BUSCADOR EN EL HEADER */}
-        <div className="flex-1 max-w-2xl relative">
+        {/* BUSCADOR EN EL HEADER (solo escritorio) */}
+        <div className="flex-1 max-w-2xl relative hidden md:block">
           <Search className="w-5 h-5 absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-400" />
-          <input 
+          <input
             ref={searchInputRef}
-            type="text" 
-            placeholder="Buscar SKU o nombre del producto..." 
+            type="text"
+            placeholder="Buscar SKU o nombre del producto..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className={`w-full pl-12 pr-4 py-2 text-sm border rounded-full focus:ring-2 focus:ring-indigo-500 outline-none transition-all shadow-sm ${darkMode ? 'bg-slate-950/50 border-slate-700 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'}`}
           />
         </div>
 
-        <div className="flex items-center gap-4 shrink-0">
-            <div className="flex items-center gap-2 px-3 py-1 bg-slate-100 dark:bg-slate-800 rounded-full text-xs font-semibold">
+        <div className="flex items-center gap-1 md:gap-4 shrink-0">
+            <div className="items-center gap-2 px-3 py-1 bg-slate-100 dark:bg-slate-800 rounded-full text-xs font-semibold hidden lg:flex">
               <kbd className="font-mono text-indigo-500">/</kbd> <span className="opacity-70">para buscar</span>
             </div>
+            <button onClick={abrirHistorial} title="Cotizaciones guardadas" className="relative p-2 md:p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition">
+              <History className="w-5 h-5" />
+            </button>
             <button onClick={() => setDarkMode(!darkMode)} className="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition">
               {darkMode ? <Sun className="w-5 h-5 text-yellow-400" /> : <Moon className="w-5 h-5 text-slate-600" />}
             </button>
-            <button onClick={() => setIsAuth(false)} className="text-red-500 hover:text-red-600 transition">
+            <button onClick={() => setIsAuth(false)} className="text-red-500 hover:text-red-600 transition p-2">
               <LogOut className="w-5 h-5" />
             </button>
           </div>
       </header>
 
+      {/* BUSCADOR MOVIL (propio renglon, al alcance del pulgar) */}
+      <div className={`md:hidden sticky top-14 z-40 px-3 py-2 border-b ${darkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
+        <div className="relative">
+          <Search className="w-4 h-4 absolute left-3.5 top-1/2 transform -translate-y-1/2 text-slate-400" />
+          <input
+            type="text"
+            inputMode="search"
+            placeholder="Buscar SKU o producto..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className={`w-full pl-10 pr-4 py-2.5 text-sm border rounded-full focus:ring-2 focus:ring-indigo-500 outline-none ${darkMode ? 'bg-slate-950/50 border-slate-700 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'}`}
+          />
+        </div>
+      </div>
+
       {/* MAIN LAYOUT */}
-      <div className="max-w-[1800px] mx-auto p-2 sm:p-6 flex flex-col xl:flex-row gap-6 xl:h-[calc(100vh-4rem)]">
+      <div className="max-w-[1800px] mx-auto p-2 sm:p-6 flex flex-col xl:flex-row gap-4 xl:gap-6 xl:h-[calc(100vh-4rem)] xl:pb-0 pb-24 md:pb-6 xl:pb-0">
         
         {/* LEFT COLUMN: DataGrid */}
-        <div className={`flex-1 flex flex-col rounded-2xl border shadow-sm overflow-hidden min-h-[500px] xl:min-h-0 ${darkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
+        <div className={`flex-1 flex flex-col rounded-2xl border shadow-sm overflow-hidden min-h-[420px] md:min-h-[500px] xl:min-h-0 ${darkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
 
           
           {/* Toolbar de Categorías */}
-          <div className={`p-4 border-b flex gap-2 overflow-x-auto custom-scrollbar ${darkMode ? 'bg-slate-950/50 border-slate-800' : 'bg-slate-50 border-slate-200'}`}>
+          <div className={`p-3 sm:p-4 border-b flex gap-2 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${darkMode ? 'bg-slate-950/50 border-slate-800' : 'bg-slate-50 border-slate-200'}`}>
               {categories.map(cat => (
                 <button 
                   key={cat} 
                   onClick={() => setCategoryFilter(cat)}
-                  className={`px-4 py-2 text-xs font-bold rounded-xl whitespace-nowrap transition-colors ${categoryFilter === cat ? (cat === 'OFERTAS' ? 'bg-amber-500 text-white shadow-md' : 'bg-indigo-600 text-white shadow-md') : (darkMode ? 'bg-slate-800 hover:bg-slate-700' : 'bg-slate-100 hover:bg-slate-200')}`}
+                  className={`px-4 py-2.5 sm:py-2 text-xs font-bold rounded-xl whitespace-nowrap transition-colors ${categoryFilter === cat ? (cat === 'OFERTAS' ? 'bg-amber-500 text-white shadow-md' : 'bg-indigo-600 text-white shadow-md') : (darkMode ? 'bg-slate-800 hover:bg-slate-700' : 'bg-slate-100 hover:bg-slate-200')}`}
                 >
                   {cat}
                 </button>
               ))}
             </div>
 
-          {/* Table */}
-          <div className="flex-1 overflow-auto custom-scrollbar relative">
+          {/* Table (escritorio) */}
+          <div className="hidden md:flex flex-1 overflow-auto custom-scrollbar relative">
             <table className="w-full text-left text-sm whitespace-nowrap">
               <thead className={`sticky top-0 z-10 backdrop-blur-md ${darkMode ? 'bg-slate-900/90 text-slate-400' : 'bg-white/90 text-slate-500'}`}>
                 <tr>
@@ -475,9 +687,9 @@ export default function Home() {
                     <td className="px-4 py-2 text-center">
                       <button 
                         onClick={() => addToCart(p)}
-                        className="inline-flex items-center justify-center w-7 h-7 rounded-md bg-indigo-50 text-indigo-600 hover:bg-indigo-600 hover:text-white transition-all shadow-sm"
+                        className="inline-flex items-center justify-center w-8 h-8 md:w-7 md:h-7 rounded-md bg-indigo-50 text-indigo-600 hover:bg-indigo-600 hover:text-white active:scale-90 transition-all shadow-sm"
                       >
-                        <Plus className="w-3 h-3" />
+                        <Plus className="w-4 h-4 md:w-3 md:h-3" />
                       </button>
                     </td>
                   </tr>
@@ -485,11 +697,62 @@ export default function Home() {
               </tbody>
             </table>
           </div>
+
+          {/* Lista de productos en celular: tarjetas, no tabla */}
+          <div className={`md:hidden flex-1 overflow-auto divide-y ${darkMode ? 'divide-slate-800' : 'divide-slate-100'}`}>
+            {filteredProducts.slice(0, 60).map((p, i) => (
+              <div key={i} className={`flex items-center gap-3 p-3 ${darkMode ? 'bg-slate-900' : 'bg-white'}`}>
+                <div
+                  className={`w-14 h-14 rounded-xl shrink-0 flex items-center justify-center overflow-hidden relative border ${p.esOferta ? 'ring-2 ring-amber-400 border-amber-300' : (darkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200')}`}
+                  onClick={() => setSelectedImage(getProductImage(p))}
+                >
+                  <Image src={getProductImage(p)} alt="IMG" fill style={{ objectFit: 'contain' }} unoptimized className="p-1" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <p className="text-[13px] font-semibold leading-tight line-clamp-2">{p.producto}</p>
+                  <p className="text-[10px] font-mono opacity-50 mt-0.5">
+                    {p.codigo}
+                    {p.esOferta
+                      ? <span className="ml-1 px-1 py-0.5 rounded bg-amber-100 text-amber-700 text-[9px] font-bold">OFERTA · {p.disponible} disp.</span>
+                      : (p.unidades || 1) > 1 ? <span className="ml-1 opacity-70">· {p.unidades} uds/paq</span> : null}
+                  </p>
+                </div>
+                <div className="text-right shrink-0">
+                  <p className="font-black text-sm">Q{p.precio_interior?.toFixed(2)}</p>
+                  <p className="text-[9px] opacity-60 font-normal">{p.esOferta ? 'c/u' : ((p.unidades || 1) > 1 ? 'por paq' : 'c/u')}</p>
+                </div>
+                <button
+                  onClick={() => addToCart(p)}
+                  className="shrink-0 w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-md shadow-indigo-500/30 active:scale-90 transition-transform"
+                  aria-label={`Agregar ${p.codigo}`}
+                >
+                  <Plus className="w-5 h-5" />
+                </button>
+              </div>
+            ))}
+          </div>
         </div>
 
-        {/* RIGHT COLUMN: Quotation Builder */}
-        <div className={`w-full xl:w-[450px] xl:flex-shrink-0 flex flex-col rounded-2xl border shadow-lg ${darkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
-          
+        {/* RIGHT COLUMN: Quotation Builder.
+            - xl: columna fija a la derecha.
+            - < xl: hoja desplegable desde abajo (se abre con la barra inferior). */}
+        {sheetOpen && (
+          <div className="xl:hidden fixed inset-0 z-30 bg-black/50 backdrop-blur-[2px]" onClick={() => setSheetOpen(false)} />
+        )}
+        <div className={`w-full xl:w-[450px] xl:flex-shrink-0 flex flex-col rounded-2xl border shadow-lg fixed inset-x-0 bottom-0 z-40 max-h-[88dvh] transition-transform duration-300 xl:static xl:max-h-none xl:translate-y-0 ${sheetOpen ? 'translate-y-0' : 'translate-y-[110%] xl:translate-y-0'} ${darkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
+
+          {/* Encabezado de la hoja (solo movil) */}
+          <div className="xl:hidden flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800">
+            <div className="flex items-center gap-2">
+              <ShoppingCart className="w-4 h-4 text-indigo-500" />
+              <span className="font-bold text-sm">Tu cotización</span>
+              <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 font-bold">{cart.length}</span>
+            </div>
+            <button onClick={() => setSheetOpen(false)} className="p-1.5 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition">
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+
           {/* Tabs Envio */}
           <div className="flex p-1.5 gap-2 border-b border-slate-200 dark:border-slate-800">
             <button 
@@ -508,13 +771,13 @@ export default function Home() {
 
           {/* Client Form */}
           <div className="px-3 py-2.5 border-b border-slate-200 dark:border-slate-800 space-y-2">
-            <div className="grid grid-cols-2 gap-2">
-              <input type="text" placeholder="Nombre de Cliente" value={client.name} onChange={e => setClient({...client, name: e.target.value})} className={`w-full px-2.5 py-1.5 text-xs rounded-lg border focus:ring-2 focus:ring-indigo-500 outline-none ${darkMode ? 'bg-slate-950 border-slate-700' : 'bg-slate-50 border-slate-200'}`} />
-              <input type="text" placeholder="NIT" value={client.nit} onChange={e => setClient({...client, nit: e.target.value})} className={`w-full px-2.5 py-1.5 text-xs rounded-lg border focus:ring-2 focus:ring-indigo-500 outline-none ${darkMode ? 'bg-slate-950 border-slate-700' : 'bg-slate-50 border-slate-200'}`} />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input type="text" placeholder="Nombre de Cliente" value={client.name} onChange={e => setClient({...client, name: e.target.value})} className={`w-full px-3 sm:px-2.5 py-2.5 sm:py-1.5 text-[13px] sm:text-xs rounded-lg border focus:ring-2 focus:ring-indigo-500 outline-none ${darkMode ? 'bg-slate-950 border-slate-700' : 'bg-slate-50 border-slate-200'}`} />
+              <input type="text" placeholder="NIT" value={client.nit} onChange={e => setClient({...client, nit: e.target.value})} className={`w-full px-3 sm:px-2.5 py-2.5 sm:py-1.5 text-[13px] sm:text-xs rounded-lg border focus:ring-2 focus:ring-indigo-500 outline-none ${darkMode ? 'bg-slate-950 border-slate-700' : 'bg-slate-50 border-slate-200'}`} />
             </div>
-            <div className="grid grid-cols-2 gap-2">
-              <input type="text" placeholder="Dirección Entrega" value={client.address} onChange={e => setClient({...client, address: e.target.value})} className={`w-full px-2.5 py-1.5 text-xs rounded-lg border focus:ring-2 focus:ring-indigo-500 outline-none ${darkMode ? 'bg-slate-950 border-slate-700' : 'bg-slate-50 border-slate-200'}`} />
-              <input type="text" placeholder="Tiempo (ej. 24hrs)" value={client.deliveryTime} onChange={e => setClient({...client, deliveryTime: e.target.value})} className={`w-full px-2.5 py-1.5 text-xs rounded-lg border focus:ring-2 focus:ring-indigo-500 outline-none ${darkMode ? 'bg-slate-950 border-slate-700' : 'bg-slate-50 border-slate-200'}`} />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input type="text" placeholder="Dirección Entrega" value={client.address} onChange={e => setClient({...client, address: e.target.value})} className={`w-full px-3 sm:px-2.5 py-2.5 sm:py-1.5 text-[13px] sm:text-xs rounded-lg border focus:ring-2 focus:ring-indigo-500 outline-none ${darkMode ? 'bg-slate-950 border-slate-700' : 'bg-slate-50 border-slate-200'}`} />
+              <input type="text" placeholder="Tiempo (ej. 24hrs)" value={client.deliveryTime} onChange={e => setClient({...client, deliveryTime: e.target.value})} className={`w-full px-3 sm:px-2.5 py-2.5 sm:py-1.5 text-[13px] sm:text-xs rounded-lg border focus:ring-2 focus:ring-indigo-500 outline-none ${darkMode ? 'bg-slate-950 border-slate-700' : 'bg-slate-50 border-slate-200'}`} />
             </div>
           </div>
 
@@ -565,7 +828,7 @@ export default function Home() {
                       <input 
                         type="number" min="1" value={item.cantidad} 
                         onChange={(e) => setCart(cart.map(c => c.producto.codigo === item.producto.codigo ? {...c, cantidad: Math.max(1, parseInt(e.target.value)||1)} : c))}
-                        className={`w-11 px-1 py-0.5 text-center border rounded-md text-[10px] outline-none focus:ring-1 shrink-0 ${darkMode ? 'bg-slate-900 border-slate-600' : 'bg-slate-50 border-slate-300'}`}
+                        className={`w-16 sm:w-11 px-1 py-1 sm:py-0.5 text-center border rounded-md text-[13px] sm:text-[10px] outline-none focus:ring-1 shrink-0 ${darkMode ? 'bg-slate-900 border-slate-600' : 'bg-slate-50 border-slate-300'}`}
                       />
                       <span className="text-[10px] font-bold opacity-80 whitespace-nowrap shrink-0">
                         Q{lineUnit(item).toFixed(2)}
@@ -616,17 +879,43 @@ export default function Home() {
 
             <button 
               onClick={() => {
+                setSheetOpen(false);
                 setShowPreviewModal(true);
                 generarCheckout();
               }}
               disabled={cart.length === 0}
-              className="w-full py-2.5 bg-indigo-600 hover:bg-indigo-500 disabled:bg-slate-500 disabled:opacity-50 text-white font-black rounded-xl shadow-lg shadow-indigo-500/30 flex items-center justify-center gap-2 transition-all"
+              className="w-full py-3 sm:py-2.5 bg-indigo-600 hover:bg-indigo-500 disabled:bg-slate-500 disabled:opacity-50 text-white font-black rounded-xl shadow-lg shadow-indigo-500/30 flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
             >
               <FileDown className="w-5 h-5" />
               Ver Vista Previa y Exportar PDF
             </button>
           </div>
         </div>
+      </div>
+
+      {/* BARRA INFERIOR (movil/tablet): abre la hoja de cotizacion */}
+      <div className={`xl:hidden fixed bottom-0 inset-x-0 z-40 border-t shadow-[0_-4px_16px_rgba(0,0,0,0.08)] ${darkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
+        <button
+          onClick={() => setSheetOpen(true)}
+          disabled={cart.length === 0}
+          className="w-full flex items-center gap-3 px-4 py-3 active:bg-slate-50 dark:active:bg-slate-800 disabled:opacity-60 transition-colors"
+        >
+          <div className="relative">
+            <ShoppingCart className="w-6 h-6 text-indigo-600" />
+            {cart.length > 0 && (
+              <span className="absolute -top-1.5 -right-2 min-w-[18px] h-[18px] px-1 rounded-full bg-indigo-600 text-white text-[10px] font-bold flex items-center justify-center">
+                {cart.length}
+              </span>
+            )}
+          </div>
+          <div className="flex-1 text-left">
+            <p className="text-[10px] uppercase font-bold tracking-wider opacity-60 leading-none">Tu cotización</p>
+            <p className="text-lg font-black text-indigo-600 dark:text-indigo-400 leading-tight">Q{total.toFixed(2)}</p>
+          </div>
+          <span className="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-bold shadow-md shadow-indigo-500/30">
+            Ver cotización
+          </span>
+        </button>
       </div>
 
       {/* LIGHTBOX MODAL */}
@@ -641,92 +930,183 @@ export default function Home() {
 
       {/* PDF PREVIEW MODAL */}
       {showPreviewModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 md:p-8 animate-in fade-in duration-200">
-          <div className="bg-slate-900 border border-slate-700 w-full max-w-[900px] h-full max-h-[95vh] rounded-3xl shadow-2xl flex flex-col overflow-hidden animate-in zoom-in-95 duration-200">
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm p-0 sm:p-4 md:p-8 animate-in fade-in duration-200">
+          <div className="bg-slate-900 border border-slate-700 w-full max-w-[900px] h-[100dvh] sm:h-auto sm:max-h-[95vh] rounded-none sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden animate-in zoom-in-95 duration-200">
             {/* Header Modal */}
-            <div className="flex justify-between items-center p-6 border-b border-slate-800 bg-slate-950/50">
-              <div>
-                <h3 className="text-xl font-bold text-white">Vista Previa de Cotización</h3>
-                <p className="text-sm text-slate-400">Verifica el diseño premium antes de exportar</p>
+            <div className="flex justify-between items-center p-4 sm:p-6 border-b border-slate-800 bg-slate-950/50 shrink-0">
+              <div className="min-w-0">
+                <h3 className="text-base sm:text-xl font-bold text-white truncate">
+                  {quoteView ? `Cotización guardada ${quoteView.cot_num}` : 'Vista Previa de Cotización'}
+                </h3>
+                <p className="text-[11px] sm:text-sm text-slate-400">
+                  {quoteView
+                    ? `Guardada el ${fechaCorta(quoteView.creado)} · se re-genera el PDF al descargar`
+                    : 'Verifica el diseño premium antes de exportar'}
+                </p>
               </div>
-              <button onClick={() => setShowPreviewModal(false)} className="p-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-full transition-colors">
+              <button onClick={() => { setShowPreviewModal(false); setQuoteView(null); }} className="p-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-full transition-colors shrink-0 ml-3">
                 <X className="w-5 h-5" />
               </button>
             </div>
             
             {/* Contenedor del PDF con Zoom escalado */}
-            <div className="flex-1 overflow-auto bg-slate-800/50 p-8 flex justify-center custom-scrollbar">
-              <div id="pdf-scale-wrapper" className="transform scale-[0.6] md:scale-75 lg:scale-90 origin-top bg-transparent relative transition-transform duration-300">
+            <div className="flex-1 overflow-auto bg-slate-800/50 p-2 sm:p-8 flex justify-center custom-scrollbar">
+              <div id="pdf-scale-wrapper" className="transform scale-[0.38] sm:scale-[0.6] md:scale-75 lg:scale-90 origin-top bg-transparent relative transition-transform duration-300">
                 <PdfTemplate 
-                  client={client} 
-                  cart={cartExport} 
-                  subtotal={subtotal}
-                  discount={discount}
-                  iva={iva}
-                  total={total}
-                  shippingType={shippingType}
-                  cotNumber={cotNumber}
-                  paymentLink={paymentLink}
+                  client={quoteView ? { name: quoteView.cliente, nit: quoteView.nit, address: quoteView.direccion, deliveryTime: quoteView.delivery } : client} 
+                  cart={quoteView ? quoteView.items : cartExport} 
+                  subtotal={quoteView ? quoteView.subtotal : subtotal}
+                  discount={quoteView ? quoteView.descuento : discount}
+                  iva={quoteView ? quoteView.iva : iva}
+                  total={quoteView ? quoteView.total : total}
+                  shippingType={(quoteView ? quoteView.envio : shippingType) as 'ciudad' | 'interior'}
+                  cotNumber={quoteView ? quoteView.cot_num : cotNumber}
+                  fechaTexto={quoteView ? fechaCorta(quoteView.creado) : undefined}
+                  paymentLink={vistaLink}
                   paymentQr={payQr}
                 />
               </div>
             </div>
             
             {/* Footer Modal */}
-            <div className="px-6 py-4 border-t border-slate-800 bg-slate-950 flex items-center gap-3 flex-wrap">
-              <div className="flex-1 min-w-[240px] text-[10px] leading-snug">
-                {payLoading && <span className="text-slate-400">Generando checkout de Recurrente con desglose…</span>}
-                {!payLoading && payUrl && (
-                  <span className="text-emerald-400">Checkout listo: productos + IVA + comisión 5.25% + Q2.</span>
-                )}
-                {!payLoading && !payUrl && payError === 'limite' && (
-                  <span className="text-amber-400">
-                    El total (Q{total.toFixed(2)}) supera el límite de Q25,000 por cobro con tarjeta de
-                    Recurrente. Cobra por ZIGI o transferencia, o pide ampliar el límite a Recurrente.
-                  </span>
-                )}
-                {!payLoading && !payUrl && payError && payError !== 'limite' && (
-                  <span className="text-amber-400">
-                    No se pudo generar el checkout con desglose ({payError}). Se usa el enlace de pago directo.
-                  </span>
-                )}
-              </div>
-              {payUrl && (
-                <a
-                  href={payUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-4 py-2 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-500 rounded-lg transition-colors"
-                >
-                  Abrir checkout
-                </a>
+            <div className="px-3 sm:px-6 py-3 sm:py-4 border-t border-slate-800 bg-slate-950 flex items-center gap-2 sm:gap-3 flex-wrap shrink-0">
+              {quoteView ? (
+                <>
+                  <div className="flex-1 min-w-[180px] text-[10px] leading-snug">
+                    <span className="text-slate-400">
+                      Datos congelados de la base de datos. El PDF se re-genera con la
+                      información original de la cotización.
+                    </span>
+                  </div>
+                  <button onClick={() => { setQuoteView(null); setShowPreviewModal(false); setShowHistory(true); }} className="px-4 py-2.5 sm:py-2 text-xs font-semibold text-slate-300 hover:text-white transition-colors">
+                    Volver al historial
+                  </button>
+                  <button onClick={descargarPDF} className="px-6 sm:px-8 py-3 sm:py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl shadow-lg shadow-indigo-500/30 flex items-center gap-2 transition-transform active:scale-95 w-full sm:w-auto justify-center">
+                    <FileDown className="w-5 h-5" />
+                    Descargar PDF
+                  </button>
+                </>
+              ) : (
+                <>
+                  <div className="flex-1 min-w-[200px] text-[10px] leading-snug">
+                    {payLoading && <span className="text-slate-400">Generando checkout de Recurrente con desglose…</span>}
+                    {!payLoading && payUrl && (
+                      <span className="text-emerald-400">Checkout listo: productos + IVA + comisión 5.25% + Q2. Se guarda en el historial al descargar.</span>
+                    )}
+                    {!payLoading && !payUrl && payError === 'limite' && (
+                      <span className="text-amber-400">
+                        El total (Q{total.toFixed(2)}) supera el límite de Q25,000 por cobro con tarjeta de
+                        Recurrente. Cobra por ZIGI o transferencia, o pide ampliar el límite a Recurrente.
+                      </span>
+                    )}
+                    {!payLoading && !payUrl && payError && payError !== 'limite' && (
+                      <span className="text-amber-400">
+                        No se pudo generar el checkout con desglose ({payError}). Se usa el enlace de pago directo.
+                      </span>
+                    )}
+                  </div>
+                  {payUrl && (
+                    <a
+                      href={payUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-4 py-2.5 sm:py-2 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-500 rounded-lg transition-colors"
+                    >
+                      Abrir checkout
+                    </a>
+                  )}
+                  <button
+                    onClick={() => {
+                      if (!paymentLink) return;
+                      if (navigator.clipboard) navigator.clipboard.writeText(paymentLink);
+                      showToast('Enlace de pago Recurrente copiado');
+                    }}
+                    className="px-4 py-2.5 sm:py-2 text-xs font-semibold text-indigo-300 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-lg flex items-center gap-2 transition-colors"
+                    title={paymentLink}
+                  >
+                    <Copy className="w-3.5 h-3.5" />
+                    Copiar enlace
+                  </button>
+                  <button onClick={() => setShowPreviewModal(false)} className="px-4 py-2.5 sm:py-2 text-xs font-semibold text-slate-300 hover:text-white transition-colors">
+                    Cancelar
+                  </button>
+                  <button onClick={descargarPDF} className="px-6 sm:px-8 py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl shadow-lg shadow-indigo-500/30 flex items-center gap-2 transition-transform active:scale-95 w-full sm:w-auto justify-center">
+                    <FileDown className="w-5 h-5" />
+                    Confirmar y Descargar PDF
+                  </button>
+                </>
               )}
-              <button
-                onClick={() => {
-                  if (!paymentLink) return;
-                  if (navigator.clipboard) navigator.clipboard.writeText(paymentLink);
-                  showToast('Enlace de pago Recurrente copiado');
-                }}
-                className="px-4 py-2 text-xs font-semibold text-indigo-300 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-lg flex items-center gap-2 transition-colors"
-                title={paymentLink}
-              >
-                <Copy className="w-3.5 h-3.5" />
-                Copiar enlace
-              </button>
-              <button onClick={() => setShowPreviewModal(false)} className="px-4 py-2 text-xs font-semibold text-slate-300 hover:text-white transition-colors">
-                Cancelar
-              </button>
-              <button onClick={descargarPDF} className="px-8 py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl shadow-lg shadow-indigo-500/30 flex items-center gap-2 transition-transform active:scale-95">
-                <FileDown className="w-5 h-5" />
-                Confirmar y Descargar PDF
-              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* HISTORIAL DE COTIZACIONES GUARDADAS */}
+      {showHistory && (
+        <div className="fixed inset-0 z-[55] flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm p-0 sm:p-4 animate-in fade-in duration-200">
+          <div className={`w-full max-w-2xl h-[92dvh] sm:h-auto sm:max-h-[85vh] rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden border ${darkMode ? 'bg-slate-900 border-slate-700' : 'bg-white border-slate-200'}`}>
+            <div className={`p-4 sm:p-6 border-b shrink-0 ${darkMode ? 'border-slate-800 bg-slate-950/50' : 'border-slate-200 bg-slate-50'}`}>
+              <div className="flex justify-between items-center gap-3">
+                <div>
+                  <h3 className="text-lg sm:text-xl font-bold flex items-center gap-2">
+                    <Database className="w-5 h-5 text-indigo-500" />
+                    Cotizaciones guardadas
+                  </h3>
+                  <p className="text-[11px] sm:text-sm opacity-60">Se re-genera el PDF al momento; no se guardan archivos pesados.</p>
+                </div>
+                <button onClick={() => setShowHistory(false)} className="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition shrink-0">
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+              <div className="relative mt-3">
+                <Search className="w-4 h-4 absolute left-3.5 top-1/2 transform -translate-y-1/2 opacity-40" />
+                <input
+                  type="text"
+                  inputMode="search"
+                  placeholder="Buscar por clave (COT-...) o cliente..."
+                  value={historyQuery}
+                  onChange={e => setHistoryQuery(e.target.value)}
+                  className={`w-full pl-10 pr-4 py-2.5 text-sm border rounded-full focus:ring-2 focus:ring-indigo-500 outline-none ${darkMode ? 'bg-slate-950 border-slate-700 text-white' : 'bg-slate-50 border-slate-300'}`}
+                />
+              </div>
+            </div>
+
+            <div className="flex-1 overflow-auto p-3 sm:p-4 space-y-2">
+              {historyLoading && <p className="text-center text-sm opacity-60 py-8">Cargando…</p>}
+              {!historyLoading && historyError && (
+                <div className="flex items-start gap-2 p-3 rounded-xl bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-300 text-xs font-medium">
+                  <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+                  <span>{historyError}</span>
+                </div>
+              )}
+              {!historyLoading && !historyError && historyFiltrada.length === 0 && (
+                <p className="text-center text-sm opacity-50 py-8">Todavía no hay cotizaciones guardadas.</p>
+              )}
+              {!historyLoading && historyFiltrada.map(q => (
+                <div key={q.cot_num} className={`flex items-center gap-3 p-3 rounded-xl border ${darkMode ? 'bg-slate-800/50 border-slate-700/50' : 'bg-white border-slate-100 shadow-sm'}`}>
+                  <div className="flex-1 min-w-0">
+                    <p className="font-mono text-xs font-bold truncate">{q.cot_num}</p>
+                    <p className="text-[13px] font-semibold truncate mt-0.5">{q.cliente || 'Cliente de Mostrador'}</p>
+                    <p className="text-[10px] opacity-60 mt-0.5">
+                      {fechaCorta(q.creado)} · {q.envio === 'ciudad' ? 'Capital' : 'Interior'} · {q.nit || 'C/F'}
+                    </p>
+                  </div>
+                  <p className="font-black text-sm shrink-0">Q{Number(q.total).toFixed(2)}</p>
+                  <button onClick={() => verCotizacion(q.cot_num)} className="px-3 py-2 rounded-lg bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-500 transition-colors shrink-0">
+                    Ver
+                  </button>
+                  <button onClick={() => borrarCotizacion(q.cot_num)} className="p-2 text-red-400 hover:text-red-500 transition shrink-0" title="Eliminar">
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
+              ))}
             </div>
           </div>
         </div>
       )}
 
       {/* TOAST NOTIFICATION */}
-      <div className={`fixed bottom-4 right-4 bg-slate-800 text-white px-4 py-3 rounded-xl shadow-2xl transition-all duration-300 transform flex items-center gap-2 ${toast.visible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0 pointer-events-none'}`}>
+      <div className={`fixed bottom-20 xl:bottom-4 right-4 bg-slate-800 text-white px-4 py-3 rounded-xl shadow-2xl transition-all duration-300 transform flex items-center gap-2 max-w-[90vw] ${toast.visible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0 pointer-events-none'}`}>
         <Save className="w-4 h-4 text-indigo-400" />
         <span className="text-sm font-semibold">{toast.msg}</span>
       </div>

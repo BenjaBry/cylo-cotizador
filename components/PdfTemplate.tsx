@@ -9,13 +9,15 @@ interface PdfTemplateProps {
   total: number;
   shippingType: 'ciudad' | 'interior';
   cotNumber: string;
+  /** Fecha de la cotizacion (para re-prints del historial). Default: hoy. */
+  fechaTexto?: string;
   /** Enlace dinamico de Recurrente con el total exacto de la cotizacion. */
   paymentLink?: string;
   /** QR (data URL) del mismo enlace de pago. */
   paymentQr?: string;
 }
 
-export const PdfTemplate: React.FC<PdfTemplateProps> = ({ client, cart, subtotal, discount, iva, total, shippingType, cotNumber, paymentLink, paymentQr }) => {
+export const PdfTemplate: React.FC<PdfTemplateProps> = ({ client, cart, subtotal, discount, iva, total, shippingType, cotNumber, fechaTexto, paymentLink, paymentQr }) => {
   const getCloudinaryUrl = (codigo: string, producto: string) => {
     const formattedCode = codigo.toLowerCase().replace(/-/g, '_');
     const formattedName = producto.toLowerCase()
@@ -156,7 +158,7 @@ export const PdfTemplate: React.FC<PdfTemplateProps> = ({ client, cart, subtotal
                 </div>
                 <div className="space-y-1 text-right">
                   <p className="text-[10px] uppercase font-bold text-slate-400 tracking-widest">Detalles</p>
-                  <p className="text-xs text-slate-600"><span className="font-semibold text-slate-900">Fecha:</span> {new Date().toLocaleDateString('es-GT')}</p>
+                  <p className="text-xs text-slate-600"><span className="font-semibold text-slate-900">Fecha:</span> {fechaTexto || new Date().toLocaleDateString('es-GT')}</p>
                   <p className="text-xs text-slate-600"><span className="font-semibold text-slate-900">Asesor:</span> CYLO GUATEMALA</p>
                   <p className="text-xs text-slate-600"><span className="font-semibold text-slate-900">Entrega:</span> {client.deliveryTime || 'Inmediato'}</p>
                 </div>
