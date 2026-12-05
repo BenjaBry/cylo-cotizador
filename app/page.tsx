@@ -43,6 +43,11 @@ export default function Home() {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [toast, setToast] = useState<{ msg: string, visible: boolean }>({ msg: '', visible: false });
   const [showPreviewModal, setShowPreviewModal] = useState(false);
+  const [payUrl, setPayUrl] = useState('');
+  const [payForTotal, setPayForTotal] = useState<number | null>(null);
+  const [payLoading, setPayLoading] = useState(false);
+  const [payError, setPayError] = useState('');
+  const [payQr, setPayQr] = useState('');
 
   // --- INIT & PERSISTENCE ---
   useEffect(() => {
@@ -193,10 +198,64 @@ export default function Home() {
   const iva = hasNit ? neto * 0.05 : 0;
   const total = neto + iva;
 
-  // Enlace dinamico de Recurrente con el total exacto de esta cotizacion.
-  const paymentLink = total > 0
+  // Recurrente: enlace dinamico de respaldo (funciona aunque no haya API configurada).
+  const enlaceRecurrente = total > 0
     ? `https://app.recurrente.com/s/ac_x4al09jr/pagar/${total.toFixed(2)}/GTQ`
     : '';
+  const paymentLink = payUrl || enlaceRecurrente;
+
+  // QR del enlace de pago (para escanear sin escribir la URL y evitar el 404).
+  useEffect(() => {
+    let cancelado = false;
+    if (!paymentLink) { setPayQr(''); return; }
+    import('qrcode')
+      .then(QR => QR.toDataURL(paymentLink, { margin: 0, width: 360, errorCorrectionLevel: 'M' }))
+      .then(url => { if (!cancelado) setPayQr(url); })
+      .catch(() => { if (!cancelado) setPayQr(''); });
+    return () => { cancelado = true; };
+  }, [paymentLink]);
+
+  /**
+   * Crea un checkout de Recurrente via Cloudflare Pages Function para que el
+   * cliente vea el desglose (productos, IVA 5% y comision 5.25% + Q2).
+   * Si la funcion no tiene la clave configurada, se usa el enlace dinamico.
+   */
+  const generarCheckout = async () => {
+    if (cart.length === 0 || total <= 0) return;
+    if (payUrl && payForTotal === total) return;
+    setPayLoading(true);
+    setPayError('');
+    try {
+      const items = cartExport.map(it => {
+        const netoLinea = Math.max(0.01, lineUnit(it) - (shippingType === 'ciudad' ? lineDiscount(it) : 0));
+        return {
+          name: it.producto.producto,
+          description: `${it.producto.codigo} · ${it.cantidad} ${it.modo === 'uds' ? 'unidad(es)' : 'paquete(s)'}`,
+          // Precio neto unitario: ya aplica descuento ciudad y modo paq/uds.
+          price: Math.round(netoLinea * 100) / 100,
+          qty: it.cantidad,
+        };
+      });
+      const res = await fetch('/api/recurrente-checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ items, skip_iva: !hasNit, expires_in_hours: 720 }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (data && data.checkout_url) {
+        setPayUrl(data.checkout_url);
+        setPayForTotal(total);
+      } else {
+        setPayUrl('');
+        setPayError(data && data.error ? data.error : 'recurrente');
+      }
+    } catch (e) {
+      setPayUrl('');
+      setPayError('red');
+    } finally {
+      setPayLoading(false);
+    }
+  };
 
   const cotNumber = useMemo(() => {
     const d = new Date();
@@ -519,6 +578,7 @@ export default function Home() {
             <button 
               onClick={() => {
                 setShowPreviewModal(true);
+                generarCheckout();
               }}
               disabled={cart.length === 0}
               className="w-full py-2.5 bg-indigo-600 hover:bg-indigo-500 disabled:bg-slate-500 disabled:opacity-50 text-white font-black rounded-xl shadow-lg shadow-indigo-500/30 flex items-center justify-center gap-2 transition-all"
@@ -568,25 +628,47 @@ export default function Home() {
                   shippingType={shippingType}
                   cotNumber={cotNumber}
                   paymentLink={paymentLink}
+                  paymentQr={payQr}
                 />
               </div>
             </div>
             
             {/* Footer Modal */}
-            <div className="p-6 border-t border-slate-800 bg-slate-950 flex justify-end gap-4">
+            <div className="px-6 py-4 border-t border-slate-800 bg-slate-950 flex items-center gap-3 flex-wrap">
+              <div className="flex-1 min-w-[240px] text-[10px] leading-snug">
+                {payLoading && <span className="text-slate-400">Generando checkout de Recurrente con desglose…</span>}
+                {!payLoading && payUrl && (
+                  <span className="text-emerald-400">Checkout listo: productos + IVA + comisión 5.25% + Q2.</span>
+                )}
+                {!payLoading && !payUrl && payError && (
+                  <span className="text-amber-400">
+                    No se pudo generar el checkout con desglose ({payError}). Se usa el enlace de pago directo.
+                  </span>
+                )}
+              </div>
+              {payUrl && (
+                <a
+                  href={payUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-500 rounded-lg transition-colors"
+                >
+                  Abrir checkout
+                </a>
+              )}
               <button
                 onClick={() => {
                   if (!paymentLink) return;
                   if (navigator.clipboard) navigator.clipboard.writeText(paymentLink);
                   showToast('Enlace de pago Recurrente copiado');
                 }}
-                className="px-5 py-3 font-semibold text-indigo-300 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-xl flex items-center gap-2 transition-colors"
+                className="px-4 py-2 text-xs font-semibold text-indigo-300 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-lg flex items-center gap-2 transition-colors"
                 title={paymentLink}
               >
-                <Copy className="w-4 h-4" />
-                Copiar enlace Recurrente
+                <Copy className="w-3.5 h-3.5" />
+                Copiar enlace
               </button>
-              <button onClick={() => setShowPreviewModal(false)} className="px-6 py-3 font-semibold text-slate-300 hover:text-white transition-colors">
+              <button onClick={() => setShowPreviewModal(false)} className="px-4 py-2 text-xs font-semibold text-slate-300 hover:text-white transition-colors">
                 Cancelar
               </button>
               <button onClick={() => {

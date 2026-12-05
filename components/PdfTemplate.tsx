@@ -11,9 +11,11 @@ interface PdfTemplateProps {
   cotNumber: string;
   /** Enlace dinamico de Recurrente con el total exacto de la cotizacion. */
   paymentLink?: string;
+  /** QR (data URL) del mismo enlace de pago. */
+  paymentQr?: string;
 }
 
-export const PdfTemplate: React.FC<PdfTemplateProps> = ({ client, cart, subtotal, discount, iva, total, shippingType, cotNumber, paymentLink }) => {
+export const PdfTemplate: React.FC<PdfTemplateProps> = ({ client, cart, subtotal, discount, iva, total, shippingType, cotNumber, paymentLink, paymentQr }) => {
   const getCloudinaryUrl = (codigo: string, producto: string) => {
     const formattedCode = codigo.toLowerCase().replace(/-/g, '_');
     const formattedName = producto.toLowerCase()
@@ -37,39 +39,67 @@ export const PdfTemplate: React.FC<PdfTemplateProps> = ({ client, cart, subtotal
     return '';
   };
 
-  // SISTEMA DE PAGINACIÓN INTELIGENTE Y SEGURO
-  const ITEMS_FIRST_ONLY_PAGE = 7; // Si solo hay 1 página (tiene header grande, totales y footer)
-  const ITEMS_FIRST_PAGE = 12; // Si hay múltiples páginas, la primera tiene header grande pero NO footer
-  const ITEMS_MIDDLE_PAGE = 16; // Páginas intermedias (mini header, sin footer)
-  const ITEMS_LAST_PAGE = 6; // Última página (mini header, totales, footer)
+  // SISTEMA DE PAGINACIÓN MEDIDO EN CHROME (A4 = 1123 px reales)
+  // Altura real de cada fila = 53 px (1 línea), 67 px (2 líneas), 81 px (3 líneas).
+  // El nombre del producto ocupa ~34 caracteres por línea en la columna del 35%.
+  const CHARS_PER_LINE = 34;
+  const rowH = (item: any) => {
+    const len = String(item?.producto?.producto || '').length;
+    const lines = Math.max(1, Math.ceil(len / CHARS_PER_LINE));
+    return 57 + (lines - 1) * 14; // +4 px de seguridad sobre la altura real
+  };
+  const blockH = (arr: any[]) => arr.reduce((s, it) => s + rowH(it), 0);
 
-  const cartChunks = [];
+  // Alturas fijas medidas en Chrome (sin el zoom de la vista previa):
+  // header 131 + cliente 124 + tabla (64 padding + 41 thead),
+  // totales 172 (con IVA) + margen 24 + footer 162 + mini header 56.
+  const CAP_SINGLE = 400;  // una sola pagina (incluye totales y footer)
+  const CAP_FIRST = 755;   // primera pagina (header grande), sin totales
+  const CAP_MIDDLE = 954;  // paginas intermedias
+  const CAP_LAST = 596;    // ultima pagina (mini header + totales + footer)
+
+  const takeRows = (arr: any[], cap: number, leave: number) => {
+    let h = 0;
+    let n = 0;
+    while (n < arr.length - leave && h + rowH(arr[n]) <= cap) {
+      h += rowH(arr[n]);
+      n++;
+    }
+    return Math.max(1, n);
+  };
+
+  const cartChunks: any[][] = [];
   let remaining = [...cart];
 
-  // Caso 1: Todo cabe en una sola página (Primera y Última a la vez)
-  if (remaining.length <= ITEMS_FIRST_ONLY_PAGE) {
+  if (blockH(remaining) <= CAP_SINGLE) {
     cartChunks.push(remaining);
     remaining = [];
-  } 
-  // Caso 2: Múltiples páginas
-  else {
-    // Llenar la primera página. Aseguramos dejar al menos 1 item para las siguientes páginas.
-    let takeFirst = Math.min(ITEMS_FIRST_PAGE, remaining.length - 1);
-    cartChunks.push(remaining.slice(0, takeFirst));
-    remaining = remaining.slice(takeFirst);
+  } else {
+    const nFirst = takeRows(remaining, CAP_FIRST, 1);
+    cartChunks.push(remaining.slice(0, nFirst));
+    remaining = remaining.slice(nFirst);
 
-    // Llenar páginas intermedias y la última
     while (remaining.length > 0) {
-      if (remaining.length <= ITEMS_LAST_PAGE) {
-        // Cabe perfectamente en la última página
+      if (blockH(remaining) <= CAP_LAST) {
         cartChunks.push(remaining);
         break;
-      } else {
-        // Llenar una página intermedia. Aseguramos dejar al menos 1 item para la última página.
-        let takeMiddle = Math.min(ITEMS_MIDDLE_PAGE, remaining.length - 1);
-        cartChunks.push(remaining.slice(0, takeMiddle));
-        remaining = remaining.slice(takeMiddle);
       }
+      const nMid = takeRows(remaining, CAP_MIDDLE, 1);
+      cartChunks.push(remaining.slice(0, nMid));
+      remaining = remaining.slice(nMid);
+    }
+
+    // Equilibrar: si la ultima pagina queda con muy pocas lineas, se le pasan
+    // filas desde la anterior (respetando el orden) en vez de imprimir 1-2 filas.
+    const last = cartChunks[cartChunks.length - 1];
+    const prev = cartChunks[cartChunks.length - 2];
+    while (
+      cartChunks.length > 1 &&
+      prev.length > 1 &&
+      last.length < prev.length &&
+      blockH(last) + rowH(prev[prev.length - 1]) <= CAP_LAST
+    ) {
+      last.unshift(prev.pop() as any);
     }
   }
 
@@ -134,7 +164,7 @@ export const PdfTemplate: React.FC<PdfTemplateProps> = ({ client, cart, subtotal
             )}
 
             {/* TABLA DE PRODUCTOS */}
-            <div className="px-10 py-8 flex-grow">
+            <div className="px-10 py-8 flex-grow flex flex-col">
               <table className="w-full text-sm text-left">
                 <thead>
                   <tr className="border-b-2 border-slate-900 text-xs uppercase tracking-wider text-slate-900">
@@ -162,18 +192,19 @@ export const PdfTemplate: React.FC<PdfTemplateProps> = ({ client, cart, subtotal
 
               {/* TOTALES (Solo última página) */}
               {isLastPage && (
-                <div className="flex justify-end mt-6">
-                  <div className="w-[280px] bg-slate-50 p-4 rounded-xl border border-slate-200">
-                    {discount > 0 && (
-                      <>
-                        <div className="flex justify-between py-1 text-xs">
-                          <span className="text-slate-500">Subtotal</span>
-                          <span className="font-semibold">Q{subtotal.toFixed(2)}</span>
-                        </div><div className="flex justify-between py-1 text-xs text-emerald-600">
-                          <span className="font-bold">Descuento</span>
-                          <span className="font-bold">- Q{discount.toFixed(2)}</span>
-                        </div>
-                      </>
+                <div className="flex justify-end mt-auto pt-6">
+                  <div className="w-[300px] bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <div className="flex justify-between py-1 text-xs">
+                      <span className="text-slate-500">Subtotal (sin IVA)</span>
+                      <span className="font-semibold">Q{subtotal.toFixed(2)}</span>
+                    </div>
+                    {Math.abs(discount) > 0.005 && (
+                      <div className={`flex justify-between py-1 text-xs ${discount > 0 ? 'text-emerald-600' : 'text-amber-600'}`}>
+                        <span className="font-bold">{discount > 0 ? 'Descuento Ciudad' : 'Ajuste Ciudad'}</span>
+                        <span className="font-bold">
+                          {discount > 0 ? '- ' : '+ '}Q{Math.abs(discount).toFixed(2)}
+                        </span>
+                      </div>
                     )}
                     {iva > 0 && (
                       <div className="flex justify-between py-1 text-xs">
@@ -181,12 +212,16 @@ export const PdfTemplate: React.FC<PdfTemplateProps> = ({ client, cart, subtotal
                         <span className="font-semibold">Q{iva.toFixed(2)}</span>
                       </div>
                     )}
+                    <div className="flex justify-between py-1 text-xs text-emerald-600">
+                      <span className="font-bold">Envío</span>
+                      <span className="font-bold">GRATIS</span>
+                    </div>
                     <div className="flex justify-between pt-3 mt-2 border-t border-slate-300 text-lg font-black text-slate-900">
                       <span>TOTAL</span>
                       <span>Q{total.toFixed(2)}</span>
                     </div>
                     <p className="text-[9px] text-right text-slate-400 mt-1 uppercase">
-                      {iva > 0 ? '* Factura con IVA 5% - Env\u00EDo gratis' : '* Env\u00EDo gratis incluido'}
+                      {iva > 0 ? '* Factura con IVA 5% - Envío gratis' : '* Envío gratis incluido'}
                     </p>
                   </div>
                 </div>
@@ -267,13 +302,23 @@ export const PdfTemplate: React.FC<PdfTemplateProps> = ({ client, cart, subtotal
             <div className="border border-slate-200 rounded-2xl p-6 flex flex-col bg-slate-50/60">
               <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-indigo-500">Pago con tarjeta</p>
               <h4 className="text-xl font-black text-slate-900 mt-1 mb-2">Recurrente</h4>
-              <p className="text-[11px] text-slate-600 leading-relaxed">
-                Abre este enlace (o escribelo en tu navegador) para pagar el total exacto con tarjeta de
-                credito o debito:
+              <div className="flex items-start gap-3">
+                {paymentQr ? (
+                  <img src={paymentQr} alt="QR del enlace de pago Recurrente" className="w-[104px] h-[104px] shrink-0 bg-white" />
+                ) : (
+                  <div className="w-[104px] h-[104px] shrink-0 bg-slate-100 rounded-lg" />
+                )}
+                <p className="text-[10px] text-slate-600 leading-relaxed flex-1">
+                  Escanea el QR con la camara de tu celular para abrir el pago con tarjeta.
+                </p>
+              </div>
+              <p className="mt-2 text-[6.5px] font-mono text-indigo-700 bg-white border border-indigo-100 rounded-lg px-2 py-2 leading-none whitespace-nowrap overflow-hidden">
+                {paymentLink || 'https://app.recurrente.com/s/ac_x4al09jr/pagar/' + total.toFixed(2) + '/GTQ'}
               </p>
-              <p className="mt-3 mb-3 text-[9px] font-mono text-indigo-700 bg-white border border-indigo-100 rounded-lg p-3 leading-relaxed">
-                <span className="block">https://app.recurrente.com/s/ac_x4al09jr/pagar/</span>
-                <span className="block font-bold">{total.toFixed(2)}/GTQ</span>
+              <p className="text-[9px] text-slate-500 leading-relaxed mt-2 mb-2">
+                Tambien puedes escribir el enlace completo. El checkout muestra el desglose:
+                productos comprados, IVA 5% (cuando aplica) y comision de pago en linea
+                <strong> 5.25% + Q2</strong>.
               </p>
               <p className="mt-auto text-[9px] text-slate-500 leading-relaxed">
                 Pago procesado por Recurrente. Al finalizar, envia tu comprobante al
